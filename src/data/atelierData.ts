@@ -1,0 +1,574 @@
+export type ServicePageId =
+  | '1bhk'
+  | '2bhk'
+  | '3bhk'
+  | '4bhk'
+  | 'kitchen'
+  | 'bathroom'
+  | 'bedroom';
+
+export type PageRoute =
+  | 'home'
+  | 'about'
+  | 'services'
+  | 'portfolio'
+  | 'contact'
+  | 'blog'
+  | 'faq'
+  | 'terms'
+  | 'privacy'
+  | 'disclaimer'
+  | 'cookies'
+  | ServicePageId;
+
+export const IMAGES = {
+  heroMain: '/images/heroMain.webp',
+  heroDetail: '/images/heroDetail.webp',
+  studio: '/images/studio.webp',
+  casa: '/images/casa.webp',
+  still: '/images/still.webp',
+  architecture: '/images/architecture.webp',
+  processWide: '/images/processWide.webp',
+  processMaterial: '/images/processMaterial.webp',
+  processDetail: '/images/processDetail.webp',
+  serviceInterior: '/images/serviceInterior.webp',
+  serviceArchitecture: '/images/serviceArchitecture.webp',
+  serviceTurnkey: '/images/serviceTurnkey.webp',
+  beforeRoom: '/images/beforeRoom.webp',
+  afterRoom: '/images/afterRoom.webp',
+  clientMayaTom: '/images/clientMayaTom.webp',
+  clientKelly: '/images/clientKelly.webp',
+  clientKerry: '/images/clientKerry.webp',
+  contactBuilding: '/images/contactBuilding.webp',
+  contactServicesRoom: '/images/contactServicesRoom.webp',
+  bathroom: '/images/bathroom.webp',
+  bathroom2: '/images/bathroom2.webp',
+  bedroom: '/images/bedroom.webp',
+} as const;
+
+export const NAV_LINKS = [
+  { label: 'Home', href: '#top', page: 'home' as const },
+  { label: 'About Us', href: '#about-us', page: 'about' as const },
+  { label: 'Services', href: '#services-overview', page: 'services' as const },
+  { label: 'Portfolio', href: '#portfolio', page: 'portfolio' as const },
+  { label: 'Contact Us', href: '#contact-us', page: 'contact' as const },
+] as const;
+
+export const FOOTER_SERVICE_LINKS: {
+  label: string;
+  href: string;
+  page: ServicePageId;
+}[] = [
+  { label: '1 BHK Design', href: '#1bhk-design', page: '1bhk' },
+  { label: '2 BHK Design', href: '#2bhk-design', page: '2bhk' },
+  { label: '3 BHK Design', href: '#3bhk-design', page: '3bhk' },
+  { label: '4 BHK Design', href: '#4bhk-design', page: '4bhk' },
+  { label: 'Kitchen Design', href: '#kitchen-design', page: 'kitchen' },
+  { label: 'Bathroom Design', href: '#bathroom-design', page: 'bathroom' },
+  { label: 'Bedroom Design', href: '#bedroom-design', page: 'bedroom' },
+];
+
+export interface ServicePageContent {
+  id: ServicePageId;
+  category: 'home-type' | 'room';
+  eyebrow: string;
+  title: string;
+  shortLabel: string;
+  intro: string;
+  mainImage: string;
+  mainImageAlt: string;
+  secondaryImage: string;
+  secondaryImageAlt: string;
+  highlights: { index: string; title: string; body: string }[];
+  specs: [string, string][];
+}
+
+export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
+  '1bhk': {
+    id: '1bhk',
+    category: 'home-type',
+    eyebrow: 'Residential Interiors',
+    title: '1 BHK Interior Design',
+    shortLabel: '1 BHK Homes',
+    intro:
+      'Smart, uncluttered layouts that make compact apartments feel airy, generous and effortless to live in every day.',
+    mainImage: IMAGES.heroMain,
+    mainImageAlt: 'Sunlit compact 1 BHK living room with linen curtains and sofa',
+    secondaryImage: IMAGES.processDetail,
+    secondaryImageAlt: 'Minimalist ceramic and surface styling detail',
+    highlights: [
+      {
+        index: '01',
+        title: 'Intelligent zoning',
+        body: 'Clear separation between living, dining and work-from-home corners without closing off natural daylight.',
+      },
+      {
+        index: '02',
+        title: 'Built-in storage',
+        body: 'Floor-to-ceiling wardrobes, concealed utility niches and dual-purpose joinery that keep floors clear.',
+      },
+      {
+        index: '03',
+        title: 'Light palette',
+        body: 'Mineral wall tones, sheer textiles and warm timber accents chosen to expand the sense of depth.',
+      },
+    ],
+    specs: [
+      ['Typical floor area', '450 – 700 sq ft'],
+      ['Design & handover timeline', '6 – 8 weeks'],
+      ['Scope', 'Space planning, modular joinery, lighting, soft furnishings'],
+    ],
+  },
+  '2bhk': {
+    id: '2bhk',
+    category: 'home-type',
+    eyebrow: 'Residential Interiors',
+    title: '2 BHK Interior Design',
+    shortLabel: '2 BHK Homes',
+    intro:
+      'Balanced, liveable homes designed for young families, couples and show apartments — pairing everyday storage with calm materials.',
+    mainImage: IMAGES.casa,
+    mainImageAlt: 'Warm 2 BHK open living and dining apartment interior',
+    secondaryImage: IMAGES.serviceInterior,
+    secondaryImageAlt: 'Reading corner with armchair and side table',
+    highlights: [
+      {
+        index: '01',
+        title: 'Flowing living & dining',
+        body: 'Coordinated seating, dining and TV console proportions that keep circulation smooth throughout the home.',
+      },
+      {
+        index: '02',
+        title: 'Two distinct bedrooms',
+        body: 'A restful primary suite paired with a flexible guest bedroom or dedicated home study.',
+      },
+      {
+        index: '03',
+        title: 'Ready-to-live finish',
+        body: 'Complete lighting layers, curtains, hardware and custom cabinetry delivered in one cohesive scheme.',
+      },
+    ],
+    specs: [
+      ['Typical floor area', '800 – 1,200 sq ft'],
+      ['Design & handover timeline', '8 – 12 weeks'],
+      ['Scope', 'Full home concept, kitchen & wardrobes, lighting, styling'],
+    ],
+  },
+  '3bhk': {
+    id: '3bhk',
+    category: 'home-type',
+    eyebrow: 'Residential Interiors',
+    title: '3 BHK Interior Design',
+    shortLabel: '3 BHK Homes',
+    intro:
+      'Considered family residences where shared entertaining zones and private bedroom suites carry one quiet architectural thread.',
+    mainImage: IMAGES.processWide,
+    mainImageAlt: 'Spacious 3 BHK open-plan living and dining interior',
+    secondaryImage: IMAGES.heroDetail,
+    secondaryImageAlt: 'Marble kitchen island and pale oak cabinetry',
+    highlights: [
+      {
+        index: '01',
+        title: 'Entertaining & quiet zones',
+        body: 'Generous dining and lounge layouts balanced with acoustic separation for bedrooms and study spaces.',
+      },
+      {
+        index: '02',
+        title: 'Bespoke millwork',
+        body: 'Custom wardrobes, dresser units, kitchen islands and hallway storage tailored to each room.',
+      },
+      {
+        index: '03',
+        title: 'Curated materiality',
+        body: 'Natural stone countertops, brushed brass hardware and tactile upholstery built for long-term daily wear.',
+      },
+    ],
+    specs: [
+      ['Typical floor area', '1,300 – 1,900 sq ft'],
+      ['Design & handover timeline', '10 – 14 weeks'],
+      ['Scope', 'Architecture coordination, custom joinery, FF&E, handover'],
+    ],
+  },
+  '4bhk': {
+    id: '4bhk',
+    category: 'home-type',
+    eyebrow: 'Residential Interiors',
+    title: '4 BHK Interior Design',
+    shortLabel: '4 BHK & Penthouses',
+    intro:
+      'Expansive residences and penthouses shaped from architectural plan to final art placement — tailored for multi-generational living and hospitality.',
+    mainImage: IMAGES.afterRoom,
+    mainImageAlt: 'Luxury 4 BHK living room with timber paneling and open kitchen',
+    secondaryImage: IMAGES.serviceArchitecture,
+    secondaryImageAlt: 'Double-height residential staircase and entrance',
+    highlights: [
+      {
+        index: '01',
+        title: 'Architectural presence',
+        body: 'Feature staircases, panelled foyers and long sightlines resolved alongside your structural and lighting plans.',
+      },
+      {
+        index: '02',
+        title: 'Private suites & lounges',
+        body: 'Four individual bedroom suites, walk-in dressing rooms and secondary family lounges with distinct character.',
+      },
+      {
+        index: '03',
+        title: 'Turnkey execution',
+        body: 'End-to-end site supervision, procurement, art curation and white-glove installation before move-in.',
+      },
+    ],
+    specs: [
+      ['Typical floor area', '2,200 – 3,800+ sq ft'],
+      ['Design & handover timeline', '14 – 20 weeks'],
+      ['Scope', 'Full interior architecture, bespoke furniture, turnkey delivery'],
+    ],
+  },
+  kitchen: {
+    id: 'kitchen',
+    category: 'room',
+    eyebrow: 'Specialist Spaces',
+    title: 'Kitchen Interior Design',
+    shortLabel: 'Kitchen Design',
+    intro:
+      'Hard-working kitchens designed around natural workflow, durable stone worktops and warm timber cabinetry that anchors the entire home.',
+    mainImage: IMAGES.serviceTurnkey,
+    mainImageAlt: 'Modern kitchen with marble island and warm timber joinery',
+    secondaryImage: IMAGES.processMaterial,
+    secondaryImageAlt: 'Kitchen bar seating and marble countertop detail',
+    highlights: [
+      {
+        index: '01',
+        title: 'Ergonomic work triangle',
+        body: 'Prep, cooking, sink and refrigeration zones arranged for effortless movement whether cooking solo or hosting.',
+      },
+      {
+        index: '02',
+        title: 'Honest surfaces',
+        body: 'Honed marble or quartz worktops, matte lacquered or oak cabinetry and integrated appliance housing.',
+      },
+      {
+        index: '03',
+        title: 'Layered task lighting',
+        body: 'Warm under-cabinet strips paired with statement island pendants for both precision prep and evening ambience.',
+      },
+    ],
+    specs: [
+      ['Layouts covered', 'L-shaped, parallel, U-shaped & island kitchens'],
+      ['Design & installation', '4 – 7 weeks'],
+      ['Scope', '3D elevations, MEP points, cabinetry, stone & hardware'],
+    ],
+  },
+  bathroom: {
+    id: 'bathroom',
+    category: 'room',
+    eyebrow: 'Specialist Spaces',
+    title: 'Bathroom Design',
+    shortLabel: 'Bathroom Design',
+    intro:
+      'Calm, spa-like bathrooms built with crisp waterproofing details, concealed storage and timeless stone and ceramic finishes.',
+    mainImage: IMAGES.bathroom2,
+    mainImageAlt: 'Minimalist bathroom with freestanding tub and vessel basin',
+    secondaryImage: IMAGES.bathroom,
+    secondaryImageAlt: 'Walk-in glass shower and double vanity bathroom',
+    highlights: [
+      {
+        index: '01',
+        title: 'Dry & wet zoning',
+        body: 'Thoughtful shower screens, floor slopes and drainage layouts that keep vanity areas dry and uncluttered.',
+      },
+      {
+        index: '02',
+        title: 'Vanity & mirror storage',
+        body: 'Floating stone vanities, recessed mirror cabinets and wall niches for daily essentials.',
+      },
+      {
+        index: '03',
+        title: 'Moisture-safe finishes',
+        body: 'Slip-resistant porcelain tiles, PVD-coated brassware and soft indirect mirror lighting.',
+      },
+    ],
+    specs: [
+      ['Spaces covered', 'Master ensuites, family bathrooms & powder rooms'],
+      ['Design & fit-out', '3 – 5 weeks'],
+      ['Scope', 'Tile layouts, plumbing schedule, vanity joinery & fixtures'],
+    ],
+  },
+  bedroom: {
+    id: 'bedroom',
+    category: 'room',
+    eyebrow: 'Specialist Spaces',
+    title: 'Bedroom Interior Design',
+    shortLabel: 'Bedroom Design',
+    intro:
+      'Restful private suites shaped around quiet acoustics, custom wardrobes, warm bedside lighting and soft natural textiles.',
+    mainImage: IMAGES.bedroom,
+    mainImageAlt:
+      'Neutral luxury bedroom with upholstered bed, fluted panelling and warm sconce lighting',
+    secondaryImage: IMAGES.still,
+    secondaryImageAlt: 'Sunlit bedroom window nook with crisp white linen bedding',
+    highlights: [
+      {
+        index: '01',
+        title: 'Fitted wardrobe walls',
+        body: 'Floor-to-ceiling joinery with internal drawers, linen organisers and integrated dressing mirrors.',
+      },
+      {
+        index: '02',
+        title: 'Warm evening lighting',
+        body: 'Dimmable reading sconces, cove accents and blackout drapery channels built cleanly into the ceiling.',
+      },
+      {
+        index: '03',
+        title: 'Tactile rest palette',
+        body: 'Fluted timber headboards, breathable cotton-linen bedding and plush underfoot rugs for calm mornings.',
+      },
+    ],
+    specs: [
+      ['Spaces covered', 'Primary suites, guest bedrooms & kids’ rooms'],
+      ['Design & handover', '3 – 6 weeks'],
+      ['Scope', 'Bed backdrops, wardrobe elevations, lighting & soft furnishings'],
+    ],
+  },
+};
+
+export const HERO_STATS = [
+  { value: '1–4', label: 'BHK homes' },
+  { value: '3', label: 'Specialist room types' },
+  { value: 'Full', label: 'Developer schemes' },
+] as const;
+
+export const STUDIO_ROWS: [string, string][] = [
+  ['Residential & mixed-use', 'Apartments, townhomes, build-to-rent'],
+  ['Developer partnerships', 'Concept through to handover'],
+  ['Every property type', 'New build, retrofit, show homes'],
+];
+
+export const SERVICES: {
+  index: string;
+  pageId: ServicePageId;
+  title: string;
+  body: string;
+  image: string;
+  imageAlt: string;
+}[] = [
+  {
+    index: '01',
+    pageId: 'kitchen',
+      title: 'Kitchen Interior Design',
+      body: 'See how a modern kitchen can make everyday cooking easier, more comfortable and enjoyable.',
+    image: IMAGES.serviceTurnkey,
+    imageAlt:
+      'Modern kitchen with marble island, integrated cabinetry and warm pendant lighting',
+  },
+  {
+    index: '02',
+    pageId: 'bathroom',
+      title: 'Bathroom Design',
+      body: 'See how a modern bathroom can make your daily routine more relaxing and refreshing.',
+    image: IMAGES.bathroom2,
+    imageAlt:
+      'Serene modern bathroom with freestanding tub, timber tray and ceramic basin',
+  },
+  {
+    index: '03',
+    pageId: 'bedroom',
+      title: 'Bedroom Design',
+      body: 'See how a beautiful bedroom can give you a peaceful space to relax and enjoy your personal time.',
+    image: IMAGES.bedroom,
+    imageAlt:
+      'Neutral luxury bedroom with upholstered bed, fluted panelling and warm sconce lighting',
+  },
+];
+
+export const PROJECTS = [
+  {
+    title: 'Casa Sol',
+    meta: '12 residences · Lisbon',
+    image: IMAGES.casa,
+  },
+  {
+    title: 'Still House',
+    meta: '6 townhomes · Copenhagen',
+    image: IMAGES.architecture,
+  },
+] as const;
+
+export interface PortfolioCaseStudy {
+  id: string;
+  title: string;
+  location: string;
+  category: 'Full Homes' | 'Kitchen & Dining' | 'Bathrooms & Suites';
+  typology: string;
+  relatedService: ServicePageId;
+  area: string;
+  summary: string;
+  image: string;
+  alt: string;
+}
+
+export const PORTFOLIO_CASE_STUDIES: PortfolioCaseStudy[] = [
+  {
+    id: 'casa-sol',
+    title: 'Casa Sol Residences',
+    location: 'Lisbon',
+    category: 'Full Homes',
+    typology: '3 BHK Apartments · 12 Units',
+    relatedService: '3bhk',
+    area: '1,550 sq ft avg',
+    summary:
+      'Warm riverfront apartments pairing tall natural light, linen-draped living spaces and timeless oak joinery across twelve layouts.',
+    image: IMAGES.casa,
+    alt: 'Casa Sol sunlit living room with tan leather sofa and oak table',
+  },
+  {
+    id: 'still-house',
+    title: 'Still House Townhomes',
+    location: 'Copenhagen',
+    category: 'Full Homes',
+    typology: '4 BHK Courtyard Homes · 6 Units',
+    relatedService: '4bhk',
+    area: '2,650 sq ft avg',
+    summary:
+      'Architectural timber-clad townhomes connecting serene indoor entertaining rooms with private garden terraces.',
+    image: IMAGES.architecture,
+    alt: 'Still House modern timber and glass residential courtyard',
+  },
+  {
+    id: 'harbour-view-2bhk',
+    title: 'Harbour View Show Flat',
+    location: 'Porto',
+    category: 'Full Homes',
+    typology: '2 BHK Show Apartment',
+    relatedService: '2bhk',
+    area: '1,080 sq ft',
+    summary:
+      'Complete turnkey show residence designed to boost off-plan sales — balanced open living, custom dining millwork and calm neutrals.',
+    image: IMAGES.processWide,
+    alt: 'Open-plan 2 BHK living room with neutral sectional sofa',
+  },
+  {
+    id: 'marina-compact-1bhk',
+    title: 'Marina Studio Residence',
+    location: 'London',
+    category: 'Full Homes',
+    typology: '1 BHK City Apartment',
+    relatedService: '1bhk',
+    area: '620 sq ft',
+    summary:
+      'Smart compact apartment layout with concealed storage walls, bright daylight flow and tailored study corner.',
+    image: IMAGES.heroMain,
+    alt: 'Compact sunlit 1 BHK apartment interior',
+  },
+  {
+    id: 'nordic-marble-kitchen',
+    title: 'Alameda Residence Kitchen',
+    location: 'Madrid',
+    category: 'Kitchen & Dining',
+    typology: 'Custom Island Kitchen',
+    relatedService: 'kitchen',
+    area: '240 sq ft',
+    summary:
+      'Honed veined stone island, matte lacquered tall units and minimalist pendant lighting planned for daily family cooking.',
+    image: IMAGES.serviceTurnkey,
+    alt: 'Modern marble kitchen island with dining chairs and pendant bar light',
+  },
+  {
+    id: 'suite-sanctuary-bath',
+    title: 'Avenida Suite & Bath',
+    location: 'Lisbon',
+    category: 'Bathrooms & Suites',
+    typology: 'Primary Suite & Spa Bath',
+    relatedService: 'bathroom',
+    area: '360 sq ft combined',
+    summary:
+      'Freestanding soaking tub, crisp dry-wet shower zoning and fluted oak vanity cabinetry beside a peaceful master bedroom.',
+    image: IMAGES.bathroom2,
+    alt: 'Spa-like bathroom with freestanding soaking tub and floating vanity',
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    index: '01',
+    title: 'Talk About Your Home',
+    body: 'We talk with you about the kind of interior you want and what matters most to you.',
+  },
+  {
+    index: '02',
+    title: 'Plan Your Home',
+    body: 'We use your needs and ideas to make a plan for your rooms.',
+  },
+  {
+    index: '03',
+    title: 'Review the Design Together',
+    body: 'We show you the design and explain it. We make changes based on your feedback then finalize it after you approve.',
+  },
+] as const;
+
+export const TESTIMONIALS = [
+  {
+    quote:
+      'Our home finally feels like a reflection of us — calm, warm and completely ours. They listened to how we actually live.',
+    name: 'Maya & Tom',
+    role: 'Homeowners, Porto',
+    image: IMAGES.clientMayaTom,
+    imageAlt: 'Portrait of Maya and Tom at home',
+  },
+  {
+    quote:
+      'Every detail was considered. We walked into a finished apartment that felt effortless, and the sales team felt it too.',
+    name: 'Kelly Garcia',
+    role: 'Development Director, Madrid',
+    image: IMAGES.clientKelly,
+    imageAlt: 'Portrait of Kelly Garcia',
+  },
+  {
+    quote:
+      'They understood the brief faster than we did. Two schemes sold out before the show home had even opened.',
+    name: 'Kerry Frank',
+    role: 'Property Developer, London',
+    image: IMAGES.clientKerry,
+    imageAlt: 'Portrait of Kerry Frank',
+  },
+] as const;
+
+export const FAQS = [
+  {
+    q: 'How do I start a project?',
+    a: 'Send us a note with the site, unit count and project stage. We can then arrange a conversation about your brief and the support you need.',
+  },
+  {
+    q: 'Can I enquire about full home design?',
+    a: 'Yes. We take on whole-home interiors as well as developer portfolios — from a single apartment to a full scheme of twelve residences.',
+  },
+  {
+    q: 'When will I hear back from the studio?',
+    a: 'Timing depends on the project scope and information available. Share any important launch or handover dates when you get in touch so we can discuss a suitable approach.',
+  },
+  {
+    q: 'How do you charge for a project?',
+    a: 'A fixed design fee for the concept and drawing stages, then a percentage of the furniture and joinery budget for procurement. You get the full breakdown in writing before anything starts — no hidden extras.',
+  },
+  {
+    q: 'How long does a scheme take?',
+    a: 'A show home usually takes twelve to sixteen weeks from brief to installation. A full multi-unit scheme runs longer, and we plan the phases around your launch or sales dates.',
+  },
+  {
+    q: 'Do you work with our architect?',
+    a: 'Often. We join the design team early so layouts, lighting and finishes are resolved together, or we work from an existing drawing set if the architecture is already fixed.',
+  },
+  {
+    q: 'Can you furnish and style the space too?',
+    a: 'Yes. We source, procure and install furniture, lighting, textiles and styling — including photography-ready dressing for show homes and marketing suites.',
+  },
+] as const;
+
+export const INTEREST_OPTIONS = [
+  '1 BHK / 2 BHK Interior Design',
+  '3 BHK / 4 BHK Interior Design',
+  'Kitchen & Bathroom Design',
+  'Bedroom Suite Design',
+  'Multi-unit developer scheme',
+  'Something else',
+] as const;

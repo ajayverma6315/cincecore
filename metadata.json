@@ -1,6 +1,6 @@
 {
-  "name": "Cinecore Interior Design",
-  "description": "Parisian-inspired contemporary European interior architecture and bespoke residential design. Crafting timeless spaces with modern elegance.",
+  "name": "Atelier Verde — Interior Design for Property Developers",
+  "description": "Atelier Verde is an interior design studio for property developers and private clients. Every property type, from single apartments to full schemes, designed from concept to handover.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

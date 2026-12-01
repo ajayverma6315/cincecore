@@ -1,154 +1,188 @@
-import React, { useState } from 'react';
-import { ArrowUpRight, Check } from 'lucide-react';
+import { type FormEvent, useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import {
+  FOOTER_SERVICE_LINKS,
+  NAV_LINKS,
+  type PageRoute,
+} from '../data/atelierData';
 
 interface FooterProps {
-  onNavClick: (id: string) => void;
-  onOpenContact: () => void;
+  onNavigate: (page: PageRoute, sectionId?: string) => void;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavClick, onOpenContact }) => {
+export function Footer({ onNavigate }: FooterProps) {
   const [email, setEmail] = useState('');
-  const [subscribed, setSubscribed] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'draft'>('idle');
 
-  const handleSubscribe = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (email && email.includes('@')) {
-      setSubscribed(true);
-      setEmail('');
-    }
+    const subject = encodeURIComponent('Newsletter signup request');
+    const body = encodeURIComponent(`Please add ${email} to the Atelier Verde newsletter.`);
+    window.location.href = `mailto:hello@atelierverde.com?subject=${subject}&body=${body}`;
+    setStatus('draft');
   };
 
   return (
-    <footer className="border-t border-white/10 bg-neutral-950 text-neutral-300 py-16 px-6 md:px-12">
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Top Call to Action Banner */}
-        <div className="rounded-3xl p-8 md:p-12 bg-gradient-to-br from-neutral-900 to-neutral-950 border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-8">
-          <div className="max-w-xl">
-            <span className="text-xs uppercase tracking-widest text-emerald-400 font-semibold block mb-2">
-              Ready to Transform Your Residence?
-            </span>
-            <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white tracking-tight">
-              Let&rsquo;s craft a timeless space tailored to your daily ritual.
-            </h3>
-          </div>
-          <button
-            onClick={onOpenContact}
-            className="self-start md:self-center inline-flex items-center gap-3 px-8 py-4 rounded-full bg-white text-neutral-950 font-semibold text-sm hover:bg-neutral-100 transition-all shadow-xl cursor-pointer"
-          >
-            <span>Begin Commission</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </button>
-        </div>
-
-        {/* Multi-column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
-          {/* Brand Col */}
-          <div className="lg:col-span-2 space-y-4">
-            <h4 className="text-xl font-bold text-white font-sans">Aura Spaces</h4>
-            <p className="text-xs md:text-sm text-neutral-400 max-w-sm leading-relaxed">
-              Crafting timeless interiors with modern elegance. Blending contemporary architectural discipline with classic organic comfort.
-            </p>
-            <div className="pt-2 text-xs text-neutral-500">
-              Licensed Architectural Interior Studio &middot; London &middot; New York
+    <footer className="cv-auto bg-primary text-primary-foreground">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 lg:px-0">
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.35fr_0.85fr_0.95fr_1.2fr] lg:gap-10">
+          <div className="col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground font-display text-[13px] text-primary">
+                AV
+              </span>
+              <span className="font-display text-[17px] tracking-[0.14em] text-primary-foreground">
+                ATELIER VERDE
+              </span>
             </div>
-          </div>
-
-          {/* Navigation Links */}
-          <div className="space-y-3">
-            <h5 className="text-xs font-semibold text-white uppercase tracking-wider">Explore</h5>
-            <ul className="space-y-2 text-xs md:text-sm text-neutral-400">
-              <li>
-                <button
-                  onClick={() => onNavClick('home')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Home Showcase
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavClick('projects')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Architectural Projects
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavClick('gallery')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Spatial Gallery
-                </button>
-              </li>
-              <li>
-                <button
-                  onClick={() => onNavClick('about')}
-                  className="hover:text-white transition-colors cursor-pointer"
-                >
-                  Studio Ethos & Method
-                </button>
-              </li>
-            </ul>
-          </div>
-
-          {/* Ateliers */}
-          <div className="space-y-3">
-            <h5 className="text-xs font-semibold text-white uppercase tracking-wider">Ateliers</h5>
-            <div className="space-y-3 text-xs text-neutral-400">
-              <div>
-                <strong className="text-white block font-medium">London Atelier</strong>
-                <span>42 Kensington Church Street, London W8</span>
-              </div>
-              <div>
-                <strong className="text-white block font-medium">New York Atelier</strong>
-                <span>184 Franklin Street, Tribeca, NY</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Gazette Newsletter */}
-          <div className="space-y-3">
-            <h5 className="text-xs font-semibold text-white uppercase tracking-wider">Aura Journal</h5>
-            <p className="text-xs text-neutral-400">
-              Quarterly reflections on materials, light, and architectural craft.
+            <p className="mt-6 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
+              Interior design for property developers and private clients. Every
+              property type, every stage, considered in detail.
             </p>
-            {subscribed ? (
-              <div className="flex items-center gap-2 text-xs text-emerald-400 py-2">
-                <Check className="w-4 h-4" />
-                <span>Subscribed to Aura Journal.</span>
-              </div>
-            ) : (
-              <form onSubmit={handleSubscribe} className="space-y-2">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Enter email address"
-                  className="w-full bg-neutral-900 border border-white/10 rounded-xl px-3 py-2 text-xs text-white placeholder-neutral-500 focus:outline-none focus:border-white/30"
-                  required
-                />
-                <button
-                  type="submit"
-                  className="w-full py-2 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-medium transition-colors cursor-pointer"
+          </div>
+
+          <div>
+            <p className="eyebrow text-primary-foreground/60">Explore</p>
+            <nav className="mt-5 flex flex-col gap-3">
+              {NAV_LINKS.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(
+                      link.page,
+                      link.page === 'home' ? link.href : undefined,
+                    );
+                  }}
+                  className="text-[13.5px] text-primary-foreground/75 transition-colors hover:text-primary-foreground"
                 >
-                  Subscribe
-                </button>
-              </form>
+                  {link.label}
+                </a>
+              ))}
+              <a
+                href="#blog"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('blog');
+                }}
+                className="text-[13.5px] text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+              >
+                Blog
+              </a>
+              <a
+                href="#faq"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('faq');
+                }}
+                className="text-[13.5px] text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+              >
+                FAQ
+              </a>
+            </nav>
+          </div>
+
+          <div>
+            <p className="eyebrow text-primary-foreground/60">Services</p>
+            <nav className="mt-5 flex flex-col gap-3">
+              {FOOTER_SERVICE_LINKS.map((link) => (
+                <a
+                  key={link.page}
+                  href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate(link.page);
+                  }}
+                  className="text-[13.5px] text-primary-foreground/75 transition-colors hover:text-primary-foreground"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          <div className="col-span-2 lg:col-span-1">
+            <p className="eyebrow text-primary-foreground/60">Newsletter</p>
+            <p className="mt-5 text-[13.5px] leading-[1.8] text-primary-foreground/75">
+              Sign up for our newsletter — new projects and studio notes, a few
+              times a year.
+            </p>
+            <form
+              onSubmit={handleSubmit}
+              className="mt-5 flex items-center gap-2 border-b border-primary-foreground/25 pb-2"
+            >
+              <input
+                type="email"
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Your email address"
+                aria-label="Your email address"
+                className="w-full bg-transparent py-1 text-[13.5px] text-primary-foreground placeholder:text-primary-foreground/60 focus:outline-none"
+              />
+              <button
+                type="submit"
+                aria-label="Sign up for the newsletter"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-primary transition-colors hover:bg-white disabled:opacity-60"
+              >
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </form>
+            {status === 'draft' && (
+              <p role="status" className="mt-2 text-[12px] text-primary-foreground">
+                Send the email draft to request a signup.
+              </p>
             )}
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
-          <p>&copy; {new Date().getFullYear()} Aura Spaces Studio Ltd. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span className="hover:text-neutral-400 transition-colors cursor-pointer">Privacy Charter</span>
-            <span className="hover:text-neutral-400 transition-colors cursor-pointer">Terms of Engagement</span>
-            <span className="hover:text-neutral-400 transition-colors cursor-pointer">Press Inquiries</span>
+        <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-[12px] text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} Atelier Verde. All rights reserved.</p>
+          <div className="flex flex-wrap gap-6">
+            <a
+              href="#privacy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('privacy');
+              }}
+              className="transition-colors hover:text-primary-foreground"
+            >
+              Privacy Policy
+            </a>
+            <a
+              href="#terms"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('terms');
+              }}
+              className="transition-colors hover:text-primary-foreground"
+            >
+              Terms &amp; Conditions
+            </a>
+            <a
+              href="#disclaimer"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('disclaimer');
+              }}
+              className="transition-colors hover:text-primary-foreground"
+            >
+              Disclaimer
+            </a>
+            <a
+              href="#cookie-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('cookies');
+              }}
+              className="transition-colors hover:text-primary-foreground"
+            >
+              Cookie Policy
+            </a>
           </div>
         </div>
       </div>
     </footer>
   );
-};
+}
