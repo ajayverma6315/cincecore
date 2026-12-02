@@ -1,4 +1,4 @@
-# Allow all search engines and AI crawlers full access to crawl and index Atelier Verde.
+# Allow search engines to crawl the Cinecore website.
 # LLM discovery summary available at /llms.txt
 
 User-agent: GPTBot
@@ -70,4 +70,5 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: /sitemap.xml
+Sitemap: https://cinecoreinteriordesign.in/sitemap.xml
+
