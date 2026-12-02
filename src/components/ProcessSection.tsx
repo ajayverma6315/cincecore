@@ -49,7 +49,7 @@ const processSteps = [
 
 export function ProcessSection() {
   return (
-    <section id="process" className="cv-auto overflow-hidden bg-secondary py-20 md:py-28">
+    <section id="process" className="cv-auto overflow-hidden bg-secondary pt-12 pb-20 md:pt-16 md:pb-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8 lg:px-0">
         <Reveal className="mx-auto max-w-[680px] text-center">
           <p className="eyebrow text-primary/70">How we work</p>
