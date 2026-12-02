@@ -69,8 +69,8 @@ export function ProcessSection() {
                   <span className="font-display text-[34px] font-medium leading-none tracking-[-0.04em] text-primary/40 transition-colors group-hover:text-primary/70">
                     {number}
                   </span>
-                  <span className="grid size-12 place-items-center rounded-full bg-accent text-primary">
-                    <Icon aria-hidden="true" size={21} strokeWidth={1.5} />
+                  <span className="grid size-[72px] place-items-center rounded-full bg-accent text-primary">
+                    <Icon aria-hidden="true" size={36} strokeWidth={1.5} />
                   </span>
                 </div>
                 <h3 className="mt-8 font-display text-[22px] font-medium leading-[1.2] text-foreground md:text-[24px]">
