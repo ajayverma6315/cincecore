@@ -1,69 +1,96 @@
-import { IMAGES, PROCESS_STEPS } from '../data/atelierData';
+import {
+  ClipboardList,
+  House,
+  LayoutDashboard,
+  MessageCircleMore,
+  Palette,
+  Ruler,
+} from 'lucide-react';
 import { Reveal } from './Reveal';
-import { SiteImage } from './SiteImage';
+
+const processSteps = [
+  {
+    number: '01',
+    title: 'Start with a conversation',
+    body: 'We talk about your home, your family, and the changes you have in mind.',
+    Icon: MessageCircleMore,
+  },
+  {
+    number: '02',
+    title: 'Understand your space',
+    body: 'We look at your floor plan and room measurements to understand what will work.',
+    Icon: Ruler,
+  },
+  {
+    number: '03',
+    title: 'Plan each room',
+    body: 'We shape the layout around your needs and the way you use each room.',
+    Icon: LayoutDashboard,
+  },
+  {
+    number: '04',
+    title: 'Choose the details',
+    body: 'We bring together furniture, colours, materials, and finishes for your home.',
+    Icon: Palette,
+  },
+  {
+    number: '05',
+    title: 'Review it together',
+    body: 'You share what feels right. We make changes and finalise the design after your approval.',
+    Icon: House,
+  },
+  {
+    number: '06',
+    title: 'Get your final drawings',
+    body: 'We give you the approved design and drawings to share with your contractor. Construction is handled separately.',
+    Icon: ClipboardList,
+  },
+];
 
 export function ProcessSection() {
   return (
-    <section id="process" className="cv-auto bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 lg:px-0">
-        <Reveal>
-          <p className="eyebrow text-primary/70">How it works</p>
-          <h2 className="mt-5 max-w-[560px] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
-            Our process, shaped
-            <br />
-            around you.
+    <section id="process" className="cv-auto overflow-hidden bg-secondary py-20 md:py-28">
+      <div className="mx-auto max-w-[1240px] px-5 md:px-8 lg:px-0">
+        <Reveal className="mx-auto max-w-[680px] text-center">
+          <p className="eyebrow text-primary/70">How we work</p>
+          <h2 className="mt-5 font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
+            From your first idea to a clear design plan.
           </h2>
+          <p className="mx-auto mt-5 max-w-[580px] text-[15px] leading-[1.8] text-muted-foreground md:text-[16px]">
+            We work through each room with you, make changes together, and share the final drawings for your contractor.
+          </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
-          <div className="lg:col-span-5">
-            {PROCESS_STEPS.map((step, idx) => (
-              <Reveal key={step.index} delay={idx * 0.08}>
-                <div className="border-t border-primary/15 py-7 first:border-t-0 first:pt-0 last:pb-0">
-                  <p className="font-display text-[14px] font-medium tracking-[0.18em] text-primary/70">
-                    {step.index}
-                  </p>
-                  <h3 className="mt-2.5 font-display text-[24px] font-medium leading-[1.25] text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2.5 text-[15px] leading-[1.75] text-muted-foreground">
-                    {step.body}
-                  </p>
+        <div className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-6">
+          {processSteps.map(({ number, title, body, Icon }, idx) => (
+            <Reveal key={number} delay={(idx % 3) * 0.07} className="h-full">
+              <article className="group relative flex h-full min-h-[244px] flex-col rounded-[18px] border border-primary/10 bg-background/75 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-background hover:shadow-[0_18px_50px_-34px_hsl(var(--primary)/0.45)] md:p-7">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-display text-[34px] font-medium leading-none tracking-[-0.04em] text-primary/40 transition-colors group-hover:text-primary/70">
+                    {number}
+                  </span>
+                  <span className="grid size-12 place-items-center rounded-full bg-accent text-primary">
+                    <Icon aria-hidden="true" size={21} strokeWidth={1.5} />
+                  </span>
                 </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal delay={0.1} className="lg:col-span-7 lg:-mt-14">
-            <div className="grid grid-cols-2 gap-4 md:gap-5">
-              <div className="group col-span-2 overflow-hidden rounded-[16px]">
-                <SiteImage
-                  src={IMAGES.processWide}
-                  alt="Sunlit living room with layered textiles"
-                  imgClassName="object-[50%_58%]"
-                  className="aspect-[16/9] w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] lg:aspect-[21/10]"
-                />
-              </div>
-              <div className="group overflow-hidden rounded-[16px]">
-                <SiteImage
-                  src={IMAGES.processMaterial}
-                  alt="Kitchen materials and surfaces"
-                  className="aspect-[430/286] w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] lg:aspect-[16/10]"
-                />
-              </div>
-              <div className="group overflow-hidden rounded-[16px]">
-                <SiteImage
-                  src={IMAGES.processDetail}
-                  alt="Layered interior detail"
-                  className="aspect-[407/283] w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] lg:aspect-[16/10]"
-                />
-              </div>
-            </div>
-            <p className="mt-4 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
-              Considered details. Beautifully lived spaces.
-            </p>
-          </Reveal>
+                <h3 className="mt-8 font-display text-[22px] font-medium leading-[1.2] text-foreground md:text-[24px]">
+                  {title}
+                </h3>
+                <p className="mt-3 max-w-[340px] text-[14px] leading-[1.75] text-muted-foreground md:text-[15px]">
+                  {body}
+                </p>
+                <span className="absolute bottom-0 left-6 right-6 h-px origin-left scale-x-0 bg-primary/35 transition-transform duration-500 group-hover:scale-x-100 md:left-7 md:right-7" />
+              </article>
+            </Reveal>
+          ))}
         </div>
+
+        <Reveal className="mt-8 flex items-start gap-3 rounded-xl border border-primary/10 bg-background/40 px-5 py-4 md:mx-auto md:mt-10 md:max-w-[760px] md:items-center">
+          <span className="mt-0.5 size-2 shrink-0 rounded-full bg-primary/60 md:mt-0" />
+          <p className="text-[13px] leading-[1.7] text-muted-foreground md:text-center md:text-[14px]">
+            Our work covers the interior design and drawings. Construction is completed separately by your contractor.
+          </p>
+        </Reveal>
       </div>
     </section>
   );
