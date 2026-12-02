@@ -536,11 +536,11 @@ export const TESTIMONIALS = [
 export const HOME_FAQS = [
   {
     q: 'How much does it cost to hire an interior designer in Jaipur?',
-    a: 'The cost depends on your home, the rooms you want designed, and the work you need. Tell us about your space and we will share a clear quote before work begins.',
+    a: 'The cost depends on your home size and which rooms you want designed. Tell us about your space and we will share a clear cost estimate before work begins.',
   },
   {
     q: 'What is included in your interior design fee?',
-    a: 'We plan the room layouts, help you choose furniture, colours, materials and finishes, and prepare the final design and drawings. We will confirm the agreed work in your written proposal.',
+    a: 'We plan room layouts and help you choose furniture, colours, materials and finishes. We also prepare the final design and drawings. We confirm the agreed work in your written proposal.',
   },
   {
     q: 'How do you charge for a home interior project?',
