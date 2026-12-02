@@ -27,14 +27,11 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 lg:px-0">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.35fr_0.85fr_0.95fr_1.2fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-foreground font-display text-[13px] text-primary">
-                AV
-              </span>
-              <span className="font-display text-[17px] tracking-[0.14em] text-primary-foreground">
-                ATELIER VERDE
-              </span>
-            </div>
+            <img
+              src="/images/cinecore-secondary.webp"
+              alt="Cinecore Interior Design — We design for the life inside the building."
+              className="w-[240px] max-w-full rounded-[4px]"
+            />
             <p className="mt-6 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
               Interior design for property developers and private clients. Every
               property type, every stage, considered in detail.
@@ -186,3 +183,4 @@ export function Footer({ onNavigate }: FooterProps) {
     </footer>
   );
 }
+
