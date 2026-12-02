@@ -1,3 +1,11 @@
+import {
+  ClipboardList,
+  House,
+  LayoutDashboard,
+  MessageCircleMore,
+  Palette,
+  Ruler,
+} from 'lucide-react';
 import { Reveal } from './Reveal';
 
 const processSteps = [
@@ -5,31 +13,37 @@ const processSteps = [
     number: '01',
     title: 'Start with a conversation',
     body: 'We talk about your home, your family, and the changes you have in mind.',
+    Icon: MessageCircleMore,
   },
   {
     number: '02',
     title: 'Understand your space',
     body: 'We look at your floor plan and room measurements to understand what will work.',
+    Icon: Ruler,
   },
   {
     number: '03',
     title: 'Plan each room',
     body: 'We shape the layout around your needs and the way you use each room.',
+    Icon: LayoutDashboard,
   },
   {
     number: '04',
     title: 'Choose the details',
     body: 'We bring together furniture, colours, materials, and finishes for your home.',
+    Icon: Palette,
   },
   {
     number: '05',
     title: 'Review it together',
     body: 'You share what feels right. We make changes and finalise the design after your approval.',
+    Icon: House,
   },
   {
     number: '06',
     title: 'Get your final drawings',
     body: 'We give you the approved design and drawings to share with your contractor. Construction is handled separately.',
+    Icon: ClipboardList,
   },
 ];
 
@@ -48,13 +62,18 @@ export function ProcessSection() {
         </Reveal>
 
         <div className="relative mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-6">
-          {processSteps.map(({ number, title, body }, idx) => (
+          {processSteps.map(({ number, title, body, Icon }, idx) => (
             <Reveal key={number} delay={(idx % 3) * 0.07} className="h-full">
               <article className="group relative flex h-full min-h-[244px] flex-col rounded-[18px] border border-primary/10 bg-background/75 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/25 hover:bg-background hover:shadow-[0_18px_50px_-34px_hsl(var(--primary)/0.45)] md:p-7">
-                <span className="font-display text-[34px] font-medium leading-none tracking-[-0.04em] text-primary/45 transition-colors group-hover:text-primary/70">
-                  {number}
-                </span>
-                <h3 className="mt-7 font-display text-[22px] font-medium leading-[1.2] text-foreground md:text-[24px]">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="font-display text-[34px] font-medium leading-none tracking-[-0.04em] text-primary/40 transition-colors group-hover:text-primary/70">
+                    {number}
+                  </span>
+                  <span className="grid size-12 place-items-center rounded-full bg-accent text-primary">
+                    <Icon aria-hidden="true" size={21} strokeWidth={1.5} />
+                  </span>
+                </div>
+                <h3 className="mt-8 font-display text-[22px] font-medium leading-[1.2] text-foreground md:text-[24px]">
                   {title}
                 </h3>
                 <p className="mt-3 max-w-[340px] text-[14px] leading-[1.75] text-muted-foreground md:text-[15px]">
