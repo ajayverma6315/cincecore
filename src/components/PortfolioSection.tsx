@@ -10,7 +10,7 @@ interface PortfolioSectionProps {
 export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
   return (
     <section id="work" className="cv-auto bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 lg:px-0">
+      <div className="mx-auto max-w-[1240px] px-5 pb-10 md:px-8 md:pb-16 lg:px-0">
         <Reveal>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
