@@ -23,7 +23,7 @@ export function AboutBannerSection() {
               walls and layout already in place.
             </p>
             <a
-              href="#contact-us"
+              href="/contact"
               className="mt-9 inline-flex h-[52px] items-center justify-center rounded-full bg-white px-8 text-[13px] font-medium text-primary transition-colors hover:bg-secondary"
             >
               Talk about your home
@@ -34,8 +34,8 @@ export function AboutBannerSection() {
             <div className="relative">
               <div className="overflow-hidden rounded-[18px]">
                 <SiteImage
-                  src={IMAGES.studio}
-                  alt="Warm living room interior with considered furniture and finishes"
+                  src={IMAGES.homeHeroMain}
+                  alt="Sunlit Indian living room with open space and natural light"
                   className="aspect-[479/439] w-full"
                 />
               </div>

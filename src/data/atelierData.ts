@@ -22,6 +22,11 @@ export type PageRoute =
   | ServicePageId;
 
 export const IMAGES = {
+  homeHeroMain: '/images/homeHeroMain.webp',
+  homeHeroDetail: '/images/homeHeroDetail.webp',
+  homeKitchen: '/images/homeKitchen.webp',
+  homeBathroom: '/images/homeBathroom.webp',
+  homeBedroom: '/images/homeBedroom.webp',
   heroMain: '/images/heroMain.webp',
   heroDetail: '/images/heroDetail.webp',
   studio: '/images/studio.webp',
@@ -36,6 +41,7 @@ export const IMAGES = {
   serviceTurnkey: '/images/serviceTurnkey.webp',
   beforeRoom: '/images/beforeRoom.webp',
   afterRoom: '/images/afterRoom.webp',
+  afterRoomJaipur: '/images/afterRoom-jaipur.webp',
   clientMayaTom: '/images/clientMayaTom.webp',
   clientKelly: '/images/clientKelly.webp',
   clientKerry: '/images/clientKerry.webp',
@@ -47,11 +53,11 @@ export const IMAGES = {
 } as const;
 
 export const NAV_LINKS = [
-  { label: 'Home', href: '#top', page: 'home' as const },
-  { label: 'About Us', href: '#about-us', page: 'about' as const },
-  { label: 'Services', href: '#services-overview', page: 'services' as const },
-  { label: 'Portfolio', href: '#portfolio', page: 'portfolio' as const },
-  { label: 'Contact Us', href: '#contact-us', page: 'contact' as const },
+  { label: 'Home', href: '/', page: 'home' as const },
+  { label: 'About Us', href: '/about', page: 'about' as const },
+  { label: 'Services', href: '/services', page: 'services' as const },
+  { label: 'Portfolio', href: '/portfolio', page: 'portfolio' as const },
+  { label: 'Contact Us', href: '/contact', page: 'contact' as const },
 ] as const;
 
 export const FOOTER_SERVICE_LINKS: {
@@ -59,13 +65,13 @@ export const FOOTER_SERVICE_LINKS: {
   href: string;
   page: ServicePageId;
 }[] = [
-  { label: '1 BHK Design', href: '#1bhk-design', page: '1bhk' },
-  { label: '2 BHK Design', href: '#2bhk-design', page: '2bhk' },
-  { label: '3 BHK Design', href: '#3bhk-design', page: '3bhk' },
-  { label: '4 BHK Design', href: '#4bhk-design', page: '4bhk' },
-  { label: 'Kitchen Design', href: '#kitchen-design', page: 'kitchen' },
-  { label: 'Bathroom Design', href: '#bathroom-design', page: 'bathroom' },
-  { label: 'Bedroom Design', href: '#bedroom-design', page: 'bedroom' },
+  { label: '1 BHK Design', href: '/1-bhk-interior-design', page: '1bhk' },
+  { label: '2 BHK Design', href: '/2-bhk-interior-design', page: '2bhk' },
+  { label: '3 BHK Design', href: '/3-bhk-interior-design', page: '3bhk' },
+  { label: '4 BHK Design', href: '/4-bhk-interior-design', page: '4bhk' },
+  { label: 'Kitchen Design', href: '/kitchen-interior-design', page: 'kitchen' },
+  { label: 'Bathroom Design', href: '/bathroom-interior-design', page: 'bathroom' },
+  { label: 'Bedroom Design', href: '/bedroom-interior-design', page: 'bedroom' },
 ];
 
 export interface ServicePageContent {
@@ -357,40 +363,37 @@ export const SERVICES: {
     pageId: 'kitchen',
       title: 'Kitchen Interior Design',
       body: 'See how a modern kitchen can make everyday cooking easier, more comfortable and enjoyable.',
-    image: IMAGES.serviceTurnkey,
-    imageAlt:
-      'Modern kitchen with marble island, integrated cabinetry and warm pendant lighting',
+    image: IMAGES.homeKitchen,
+    imageAlt: 'Bright modern kitchen in an Indian home with white cabinets and wood flooring',
   },
   {
     index: '02',
     pageId: 'bathroom',
       title: 'Bathroom Design',
       body: 'See how a modern bathroom can make your daily routine more relaxing and refreshing.',
-    image: IMAGES.bathroom2,
-    imageAlt:
-      'Serene modern bathroom with freestanding tub, timber tray and ceramic basin',
+    image: IMAGES.homeBathroom,
+    imageAlt: 'Contemporary Gurugram bathroom with marble walls, a vanity and glass shower',
   },
   {
     index: '03',
     pageId: 'bedroom',
       title: 'Bedroom Design',
       body: 'See how a beautiful bedroom can give you a peaceful space to relax and enjoy your personal time.',
-    image: IMAGES.bedroom,
-    imageAlt:
-      'Neutral luxury bedroom with upholstered bed, fluted panelling and warm sconce lighting',
+    image: IMAGES.homeBedroom,
+    imageAlt: 'Modern bedroom in Kerala with an upholstered bed and a large window',
   },
 ];
 
 export const PROJECTS = [
   {
-    title: 'Casa Sol',
-    meta: '12 residences · Lisbon',
-    image: IMAGES.casa,
+    title: 'Living Room Design',
+    meta: 'Indian home inspiration',
+    image: IMAGES.homeHeroMain,
   },
   {
-    title: 'Still House',
-    meta: '6 townhomes · Copenhagen',
-    image: IMAGES.architecture,
+    title: 'Family Home Interior',
+    meta: 'Indian home inspiration',
+    image: IMAGES.homeHeroDetail,
   },
 ] as const;
 

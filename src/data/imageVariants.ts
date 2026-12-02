@@ -8,11 +8,47 @@ export interface ImageVariantInfo {
 }
 
 export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
+  '/images/homeBathroom.webp': {
+    width: 960,
+    height: 600,
+    smWidth: 480,
+    smSrc: '/images/homeBathroom-sm.webp',
+  },
+  '/images/homeBedroom.webp': {
+    width: 960,
+    height: 600,
+    smWidth: 480,
+    smSrc: '/images/homeBedroom-sm.webp',
+  },
+  '/images/homeHeroDetail.webp': {
+    width: 960,
+    height: 620,
+    smWidth: 480,
+    smSrc: '/images/homeHeroDetail-sm.webp',
+  },
+  '/images/homeHeroMain.webp': {
+    width: 960,
+    height: 822,
+    smWidth: 520,
+    smSrc: '/images/homeHeroMain-sm.webp',
+  },
+  '/images/homeKitchen.webp': {
+    width: 960,
+    height: 600,
+    smWidth: 480,
+    smSrc: '/images/homeKitchen-sm.webp',
+  },
   '/images/afterRoom.webp': {
     width: 960,
     height: 653,
     smWidth: 480,
     smSrc: '/images/afterRoom-sm.webp',
+  },
+  '/images/afterRoom-jaipur.webp': {
+    width: 1086,
+    height: 1536,
+    smWidth: 480,
+    smSrc: '/images/afterRoom-jaipur-sm.webp',
   },
   '/images/architecture.webp': {
     width: 960,

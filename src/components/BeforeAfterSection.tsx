@@ -54,9 +54,8 @@ export function BeforeAfterSection() {
               </h2>
             </div>
             <p className="max-w-[340px] text-[14px] leading-[1.75] text-muted-foreground">
-              One room, two lives. Drag the handle to move between the stripped
-              shell we were handed and the finished, saleable home we handed
-              back.
+              See how one room can change from a bare shell into a finished
+              home. Drag the handle to compare the same space.
             </p>
           </div>
         </Reveal>
@@ -95,8 +94,8 @@ export function BeforeAfterSection() {
             }`}
           >
             <SiteImage
-              src={IMAGES.afterRoom}
-              alt="Finished living room after the interior design scheme"
+              src={IMAGES.afterRoomJaipur}
+              alt="Illustrative finished Jaipur living room based on the same room layout"
               draggable={false}
               className="pointer-events-none absolute inset-0 h-full w-full"
             />
@@ -106,7 +105,7 @@ export function BeforeAfterSection() {
             >
               <SiteImage
                 src={IMAGES.beforeRoom}
-                alt="The same living room before renovation"
+                alt="Unfinished room before interior work"
                 draggable={false}
                 className="absolute inset-0 h-full w-full"
               />
@@ -132,7 +131,7 @@ export function BeforeAfterSection() {
           </div>
 
           <p className="mt-3 text-center text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
-            Drag to compare
+            Illustrative design · Drag to compare
           </p>
         </Reveal>
       </div>

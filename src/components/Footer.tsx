@@ -58,7 +58,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 </a>
               ))}
               <a
-                href="#blog"
+                href="/blog"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('blog');
@@ -68,7 +68,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 Blog
               </a>
               <a
-                href="#faq"
+                href="/faq"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('faq');
@@ -138,7 +138,7 @@ export function Footer({ onNavigate }: FooterProps) {
           <p>© {new Date().getFullYear()} Atelier Verde. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
             <a
-              href="#privacy"
+              href="/privacy-policy"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('privacy');
@@ -148,7 +148,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Privacy Policy
             </a>
             <a
-              href="#terms"
+              href="/terms"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('terms');
@@ -158,7 +158,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Terms &amp; Conditions
             </a>
             <a
-              href="#disclaimer"
+              href="/disclaimer"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('disclaimer');
@@ -168,7 +168,7 @@ export function Footer({ onNavigate }: FooterProps) {
               Disclaimer
             </a>
             <a
-              href="#cookie-policy"
+              href="/cookie-policy"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('cookies');
@@ -183,4 +183,3 @@ export function Footer({ onNavigate }: FooterProps) {
     </footer>
   );
 }
-

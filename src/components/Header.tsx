@@ -26,10 +26,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     <header className="sticky top-0 z-50 bg-primary text-primary-foreground">
       <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 md:h-[88px] md:px-8 lg:px-0">
         <a
-          href="#top"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
-            handleNavClick('home', '#top');
+            handleNavClick('home', '/');
           }}
           className="flex items-center gap-2 md:gap-3"
         >
@@ -77,10 +77,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
         <div className="flex items-center gap-3">
           <a
-            href="#contact-us"
+            href="/contact"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick('contact', '#contact-us');
+              handleNavClick('contact', '/contact');
             }}
             className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-7 py-[13px] text-[13px] font-medium text-primary transition-colors hover:bg-white md:inline-flex"
           >
@@ -118,10 +118,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             ))}
           </nav>
           <a
-            href="#contact-us"
+            href="/contact"
             onClick={(e) => {
               e.preventDefault();
-              handleNavClick('contact', '#contact-us');
+              handleNavClick('contact', '/contact');
             }}
             className="mt-5 inline-flex rounded-full bg-secondary px-6 py-3 text-[13px] font-medium text-primary"
           >
@@ -132,4 +132,3 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     </header>
   );
 }
-

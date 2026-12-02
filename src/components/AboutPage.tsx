@@ -136,13 +136,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   ))}
                 </dl>
 
-                <a
-                  href="#story-behind-studio"
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('story-behind-studio')?.scrollIntoView({ behavior: 'smooth' })}
                   className="mt-8 hidden items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors hover:text-deep lg:inline-flex"
                 >
                   <span>Discover our story</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </button>
               </div>
 
               <div>
@@ -156,13 +157,14 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                   />
                 </div>
 
-                <a
-                  href="#story-behind-studio"
+                <button
+                  type="button"
+                  onClick={() => document.getElementById('story-behind-studio')?.scrollIntoView({ behavior: 'smooth' })}
                   className="mt-5 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary transition-colors hover:text-deep lg:hidden"
                 >
                   <span>Discover our story</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                </button>
               </div>
             </div>
           </div>

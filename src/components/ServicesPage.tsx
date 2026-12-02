@@ -48,12 +48,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                     <span>Book a consultation</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
-                  <a
-                    href="#home-configurations"
+                  <button
+                    type="button"
+                    onClick={() => document.getElementById('home-configurations')?.scrollIntoView({ behavior: 'smooth' })}
                     className="inline-flex h-[50px] items-center justify-center rounded-full border border-primary/25 px-7 text-[13px] font-medium text-primary transition-colors hover:border-primary hover:bg-white"
                   >
                     Explore 1–4 BHK
-                  </a>
+                  </button>
                 </div>
               </div>
 

@@ -14,7 +14,7 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
         <Reveal>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="eyebrow text-primary/70">Selected projects</p>
+              <p className="eyebrow text-primary/70">Design inspiration</p>
               <h2 className="mt-5 max-w-[640px] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
                 Spaces shaped around real lives.
               </h2>

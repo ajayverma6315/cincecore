@@ -43,7 +43,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           {SERVICES.map((service, idx) => (
             <Reveal key={service.title} delay={idx * 0.08}>
               <a
-                href={`#${service.pageId}-design`}
+                href={`/${service.pageId}-interior-design`}
                 onClick={(event) => {
                   if (onNavigate) {
                     event.preventDefault();
@@ -83,4 +83,3 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
     </section>
   );
 }
-

@@ -19,20 +19,21 @@ export function HeroSection() {
               feel good with fresh vibes in your home in Jaipur.
             </p>
 
-            <a
-              href="#work"
+            <button
+              type="button"
+              onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
               className="mt-7 inline-flex h-[46px] items-center justify-center bg-primary px-8 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-deep"
             >
               Explore our work
-            </a>
+            </button>
           </div>
 
           {/* Right Column (Desktop) / Middle (Mobile): Overlapping Dual Photos + Scroll Arrow */}
           <div className="relative order-2 pr-10 pb-6 md:pb-0 md:pr-10 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:pr-12">
             <div className="group ml-auto w-[70%] overflow-hidden">
               <SiteImage
-                src={IMAGES.heroMain}
-                alt="Sunlit living room with cream sofa and linen curtains"
+                src={IMAGES.homeHeroMain}
+                alt="Sunlit Indian living room with warm wood details and a patterned rug"
                 eager
                 priority="high"
                 sizes="(max-width: 767px) 66vw, 420px"
@@ -43,8 +44,8 @@ export function HeroSection() {
 
             <div className="group relative z-10 -mt-[28%] w-[74%] overflow-hidden">
               <SiteImage
-                src={IMAGES.heroDetail}
-                alt="Warm kitchen with pale oak cabinetry and stone worktop"
+                src={IMAGES.homeHeroDetail}
+                alt="Bright Indian living room with neutral chairs and soft daylight"
                 eager
                 priority="auto"
                 sizes="(max-width: 767px) 70vw, 440px"
@@ -53,13 +54,14 @@ export function HeroSection() {
               />
             </div>
 
-            <a
-              href="#statement"
+            <button
+              type="button"
+              onClick={() => document.getElementById('statement')?.scrollIntoView({ behavior: 'smooth' })}
               aria-label="Scroll to next section"
               className="absolute bottom-0 right-0 flex h-12 w-12 items-center justify-center bg-primary text-primary-foreground transition-colors hover:bg-deep md:h-14 md:w-14"
             >
               <ArrowDown className="h-5 w-5 stroke-[1.75]" />
-            </a>
+            </button>
           </div>
 
           {/* Stats: Below images on mobile in a single 3-column row; bottom-left on desktop */}

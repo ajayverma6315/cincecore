@@ -65,24 +65,25 @@ const ServiceDetailPage = lazy(() =>
   })),
 );
 
-const PAGE_HASHES: Record<Exclude<PageRoute, 'home'>, string> = {
-  contact: '#contact-us',
-  about: '#about-us',
-  services: '#services-overview',
-  portfolio: '#portfolio',
-  blog: '#blog',
-  faq: '#faq',
-  terms: '#terms',
-  privacy: '#privacy',
-  disclaimer: '#disclaimer',
-  cookies: '#cookie-policy',
-  '1bhk': '#1bhk-design',
-  '2bhk': '#2bhk-design',
-  '3bhk': '#3bhk-design',
-  '4bhk': '#4bhk-design',
-  kitchen: '#kitchen-design',
-  bathroom: '#bathroom-design',
-  bedroom: '#bedroom-design',
+const PAGE_PATHS: Record<PageRoute, string> = {
+  home: '/',
+  contact: '/contact',
+  about: '/about',
+  services: '/services',
+  portfolio: '/portfolio',
+  blog: '/blog',
+  faq: '/faq',
+  terms: '/terms',
+  privacy: '/privacy-policy',
+  disclaimer: '/disclaimer',
+  cookies: '/cookie-policy',
+  '1bhk': '/1-bhk-interior-design',
+  '2bhk': '/2-bhk-interior-design',
+  '3bhk': '/3-bhk-interior-design',
+  '4bhk': '/4-bhk-interior-design',
+  kitchen: '/kitchen-interior-design',
+  bathroom: '/bathroom-interior-design',
+  bedroom: '/bedroom-interior-design',
 };
 
 function isBhkPage(page: PageRoute): page is '1bhk' | '2bhk' | '3bhk' | '4bhk' {
@@ -115,40 +116,62 @@ function getPageFromHash(): PageRoute {
   return 'home';
 }
 
+function getPageFromLocation(): PageRoute {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const match = Object.entries(PAGE_PATHS).find(([, routePath]) => routePath === path);
+  return (match?.[0] as PageRoute | undefined) ?? getPageFromHash();
+}
+
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<PageRoute>(getPageFromHash);
+  const [currentPage, setCurrentPage] = useState<PageRoute>(getPageFromLocation);
 
   useEffect(() => {
-    const onHashChange = () => {
-      const nextPage = getPageFromHash();
+    const syncLocation = () => {
+      const nextPage = getPageFromLocation();
       setCurrentPage(nextPage);
       if (nextPage !== 'home') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    const removeLegacyHash = () => {
+      if (!window.location.hash) return;
+      const targetId = window.location.hash.slice(1);
+      const nextPage = getPageFromLocation();
+      window.history.replaceState(null, '', PAGE_PATHS[nextPage]);
+      setCurrentPage(nextPage);
+      if (nextPage === 'home' && targetId !== 'top') {
+        requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView());
+      } else if (nextPage !== 'home') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      }
+    };
+    removeLegacyHash();
+    window.addEventListener('popstate', syncLocation);
+    window.addEventListener('hashchange', removeLegacyHash);
+    return () => {
+      window.removeEventListener('popstate', syncLocation);
+      window.removeEventListener('hashchange', removeLegacyHash);
+    };
   }, []);
 
   const handleNavigate = (page: PageRoute, sectionId?: string) => {
     if (page !== 'home') {
-      const targetHash = PAGE_HASHES[page];
       setCurrentPage(page);
-      if (window.location.hash !== targetHash) {
-        window.history.pushState(null, '', targetHash);
+      if (window.location.pathname !== PAGE_PATHS[page] || window.location.hash) {
+        window.history.pushState(null, '', PAGE_PATHS[page]);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     setCurrentPage('home');
+    if (window.location.pathname !== PAGE_PATHS.home || window.location.hash) {
+      window.history.pushState(null, '', PAGE_PATHS.home);
+    }
     if (sectionId) {
-      if (window.location.hash !== sectionId) {
-        window.history.pushState(null, '', sectionId);
-      }
       requestAnimationFrame(() => {
         setTimeout(() => {
-          const el = document.querySelector(sectionId);
+          const el = document.getElementById(sectionId.replace(/^#/, ''));
           if (el) {
             el.scrollIntoView({ behavior: 'smooth' });
           } else {
@@ -157,7 +180,6 @@ export default function App() {
         }, 40);
       });
     } else {
-      window.history.pushState(null, '', '#top');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
