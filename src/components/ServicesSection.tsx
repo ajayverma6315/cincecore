@@ -42,11 +42,15 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
         <div className="mt-12 grid gap-5 md:grid-cols-3">
           {SERVICES.map((service, idx) => (
             <Reveal key={service.title} delay={idx * 0.08}>
-              <article
-                onClick={() => onNavigate?.(service.pageId)}
-                className={`group flex h-full flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(11,85,117,0.45)] ${
-                  onNavigate ? 'cursor-pointer' : ''
-                }`}
+              <a
+                href={`#${service.pageId}-design`}
+                onClick={(event) => {
+                  if (onNavigate) {
+                    event.preventDefault();
+                    onNavigate(service.pageId);
+                  }
+                }}
+                className="group flex h-full flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(11,85,117,0.45)]"
               >
                 <div className="overflow-hidden bg-accent">
                   <SiteImage
@@ -71,7 +75,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                     {service.body}
                   </p>
                 </div>
-              </article>
+              </a>
             </Reveal>
           ))}
         </div>
@@ -79,3 +83,4 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
     </section>
   );
 }
+
