@@ -9,24 +9,24 @@ export function AboutBannerSection() {
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_479px] lg:gap-20">
           <Reveal>
             <p className="eyebrow text-primary-foreground/60">
-              Vastu and interior design
+              Vastu for your home
             </p>
             <h2 className="mt-5 max-w-[560px] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] md:text-[46px]">
-              Vastu preferences, planned around your home.
+              We plan your home with Vastu in mind.
             </h2>
             <p className="mt-6 max-w-[500px] text-[15px] leading-[1.8] text-primary-foreground/75">
-              If your family follows Vastu, tell us what matters. We will
-              consider your preferences while planning each room.
+              Tell us what your family wants. We will look at your floor plan
+              and plan each room around your needs.
             </p>
             <p className="mt-4 max-w-[500px] text-[15px] leading-[1.8] text-primary-foreground/75">
-              We will explain what works with your floor plan and where the
-              existing layout limits a change.
+              We will explain which changes can work and which depend on the
+              walls and layout already in place.
             </p>
             <a
               href="#contact-us"
               className="mt-9 inline-flex h-[52px] items-center justify-center rounded-full bg-white px-8 text-[13px] font-medium text-primary transition-colors hover:bg-secondary"
             >
-              Discuss your home
+              Talk about your home
             </a>
           </Reveal>
 
@@ -42,7 +42,7 @@ export function AboutBannerSection() {
               <div className="absolute -bottom-6 left-5 w-[240px] rounded-[12px] bg-deep p-5">
                 <p className="font-display text-[21px] leading-none">Room by room</p>
                 <p className="mt-2 text-[11px] uppercase tracking-[0.14em] text-primary-foreground/60">
-                  Your Vastu preferences
+                  Vastu in your room plan
                 </p>
               </div>
             </div>
