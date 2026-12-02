@@ -33,15 +33,17 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           }}
           className="flex items-center gap-2 md:gap-3"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground font-display text-[12px] tracking-tight text-primary md:h-10 md:w-10 md:text-[13px]">
-            AV
-          </span>
+          <img
+            src="/images/cinecore-mark.webp"
+            alt=""
+            className="h-10 w-[76px] object-contain md:h-12 md:w-[92px]"
+          />
           <span className="leading-none">
             <span className="block font-display text-[14px] tracking-[0.1em] md:text-[17px] md:tracking-[0.14em]">
-              ATELIER VERDE
+              CINECORE
             </span>
             <span className="mt-1 block text-[8px] uppercase tracking-[0.2em] text-primary-foreground/60 md:text-[9px] md:tracking-[0.28em]">
-              Interiors for developers
+              Interior Design
             </span>
           </span>
         </a>
@@ -130,3 +132,4 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
     </header>
   );
 }
+
