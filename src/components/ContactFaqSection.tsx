@@ -1,6 +1,6 @@
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 import { Plus } from 'lucide-react';
-import { FAQS, IMAGES, INTEREST_OPTIONS } from '../data/atelierData';
+import { HOME_FAQS, IMAGES, INTEREST_OPTIONS } from '../data/atelierData';
 import { Reveal } from './Reveal';
 import { SiteImage } from './SiteImage';
 
@@ -130,7 +130,7 @@ export function ContactFaqSection() {
           </h2>
 
           <div className="mt-10">
-            {FAQS.map((item) => {
+            {HOME_FAQS.map((item) => {
               const isOpen = openFaq === item.q;
               return (
                 <div
