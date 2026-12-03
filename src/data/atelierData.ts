@@ -539,7 +539,7 @@ export const TESTIMONIALS = [
 export const HOME_FAQS = [
   {
     q: 'How much does it cost to hire an interior designer in Jaipur?',
-    a: 'The cost depends on your home size and which rooms you want designed. Tell us about your space and we will share a clear cost estimate before work begins.',
+    a: 'Fees depend on your home size, rooms and design work. Tell us what you need and we will share the fee before work starts.',
   },
   {
     q: 'What is included in your interior design fee?',
@@ -606,3 +606,4 @@ export const INTEREST_OPTIONS = [
   'Multi-unit developer scheme',
   'Something else',
 ] as const;
+
