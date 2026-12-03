@@ -43,7 +43,7 @@ export function Reveal({
   className = '',
 }: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     const el = ref.current;
@@ -59,16 +59,15 @@ export function Reveal({
 
     const rect = el.getBoundingClientRect();
     if (rect.top < window.innerHeight + 60) {
-      setVisible(true);
       return;
     }
 
     const observer = getObserver();
     if (!observer) {
-      setVisible(true);
       return;
     }
 
+    setVisible(false);
     callbacks.set(el, () => setVisible(true));
     observer.observe(el);
 
@@ -96,3 +95,4 @@ export function Reveal({
     </div>
   );
 }
+
