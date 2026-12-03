@@ -15,7 +15,6 @@ export function ContactFaqSection() {
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'draft'>('idle');
-  const [openFaq, setOpenFaq] = useState<string | null>(null);
 
   const handleField =
     (field: keyof typeof form) =>
@@ -130,44 +129,21 @@ export function ContactFaqSection() {
           </h2>
 
           <div className="mt-10">
-            {HOME_FAQS.map((item) => {
-              const isOpen = openFaq === item.q;
-              return (
-                <div
-                  key={item.q}
-                  className="border-b border-primary/20 border-t-0"
-                >
-                  <h3>
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      data-state={isOpen ? 'open' : 'closed'}
-                      onClick={() =>
-                        setOpenFaq((prev) => (prev === item.q ? null : item.q))
-                      }
-                      className="group flex w-full items-center justify-between gap-6 py-6 text-left font-display text-[18px] font-normal text-foreground transition-all md:text-[21px]"
-                    >
-                      <span className="flex w-full items-center justify-between gap-6">
-                        {item.q}
-                        <Plus
-                          className={`h-4 w-4 shrink-0 text-primary transition-transform duration-300 ${
-                            isOpen ? 'rotate-45' : ''
-                          }`}
-                        />
-                      </span>
-                    </button>
-                  </h3>
-                  {isOpen && (
-                    <div className="max-w-[760px] pb-6 text-[14px] leading-[1.8] text-muted-foreground">
-                      {item.a}
-                    </div>
-                  )}
+            {HOME_FAQS.map((item) => (
+              <details key={item.q} className="group border-b border-primary/20">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left font-display text-[18px] font-normal text-foreground md:text-[21px]">
+                  <span>{item.q}</span>
+                  <Plus className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45" />
+                </summary>
+                <div className="max-w-[760px] pb-6 text-[14px] leading-[1.8] text-muted-foreground">
+                  {item.a}
                 </div>
-              );
-            })}
+              </details>
+            ))}
           </div>
         </Reveal>
       </div>
     </section>
   );
 }
+
