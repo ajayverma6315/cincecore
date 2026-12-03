@@ -543,7 +543,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'What is included in your interior design fee?',
-    a: 'We plan room layouts and help you choose furniture, colours, materials and finishes. We also prepare the final design and drawings. We confirm the agreed work in your written proposal.',
+    a: 'We provide complete interior and exterior design services based on your needs. We listen to your requirements and work with you to create a design that suits your space.',
   },
   {
     q: 'How do you charge for a home interior project?',
