@@ -94,8 +94,7 @@ function isServicePage(page: PageRoute): page is ServicePageId {
   return page in SERVICE_PAGES;
 }
 
-function getPageFromHash(): PageRoute {
-  const hash = window.location.hash;
+function getPageFromHash(hash: string): PageRoute {
   if (hash === '#contact-us') return 'contact';
   if (hash === '#about-us') return 'about';
   if (hash === '#services-overview') return 'services';
@@ -116,10 +115,14 @@ function getPageFromHash(): PageRoute {
   return 'home';
 }
 
-function getPageFromLocation(): PageRoute {
-  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+function getPageFromLocation(pathname?: string, hash?: string): PageRoute {
+  const currentPath =
+    pathname ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
+  const currentHash =
+    hash ?? (typeof window === 'undefined' ? '' : window.location.hash);
+  const path = currentPath.replace(/\/+$/, '') || '/';
   const match = Object.entries(PAGE_PATHS).find(([, routePath]) => routePath === path);
-  return (match?.[0] as PageRoute | undefined) ?? getPageFromHash();
+  return (match?.[0] as PageRoute | undefined) ?? getPageFromHash(currentHash);
 }
 
 const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
