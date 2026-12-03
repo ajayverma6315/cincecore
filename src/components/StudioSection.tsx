@@ -28,7 +28,7 @@ export function StudioSection({ onOpenAbout }: StudioSectionProps) {
               A Studio That Listens Before It Designs
             </h2>
             <p className="mt-6 max-w-[580px] text-[15px] leading-[1.8] text-muted-foreground">
-              We do not help to build home we make your home best throw interior to family live good vibe. We decide with your custom home interior to build you want.
+              We plan interiors around your needs. We listen to what you want for your home and help create a space where your family can feel comfortable and at ease.
             </p>
             <button
               type="button"
@@ -44,3 +44,4 @@ export function StudioSection({ onOpenAbout }: StudioSectionProps) {
     </section>
   );
 }
+
