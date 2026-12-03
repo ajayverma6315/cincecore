@@ -54,6 +54,50 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
+
+          const sitemapPath = path.resolve(__dirname, 'public', 'sitemap.xml');
+          const appHtmlPath = path.resolve(distDir, 'index.html');
+          if (!fs.existsSync(sitemapPath) || !fs.existsSync(appHtmlPath)) {
+            return;
+          }
+
+          const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+          const appHtml = fs.readFileSync(appHtmlPath, 'utf8');
+          const routeUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+          const routeTitle = (pathname: string) => {
+            const titles: Record<string, string> = {
+              '/about': 'About Cinecore | Interior Design in Jaipur',
+              '/services': 'Interior Design Services in Jaipur | Cinecore',
+              '/portfolio': 'Interior Design Portfolio | Cinecore Jaipur',
+              '/contact': 'Contact Cinecore | Interior Designer in Jaipur',
+              '/blog': 'Interior Design Tips for Jaipur Homes | Cinecore',
+              '/faq': 'Interior Design FAQs | Cinecore Jaipur',
+            };
+            if (titles[pathname]) return titles[pathname];
+            const label = pathname
+              .split('/')
+              .filter(Boolean)
+              .join(' ')
+              .replace(/(\d) bhk/i, '$1 BHK')
+              .replace(/\b\w/g, (letter) => letter.toUpperCase());
+            return `${label} | Interior Design in Jaipur | Cinecore`;
+          };
+          for (const routeUrl of routeUrls) {
+            const route = new URL(routeUrl);
+            const pathname = route.pathname.replace(/\/$/, '') || '/';
+            if (pathname === '/') continue;
+
+            const title = routeTitle(pathname);
+            const routeHtml = appHtml
+              .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+              .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, `$1${routeUrl}$2`)
+              .replace(/(property="og:url" content=")[^"]+(")/, `$1${routeUrl}$2`)
+              .replace(/(property="og:title"\s+content=")[^"]+(")/, `$1${title}$2`)
+              .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`);
+            const routeDir = path.join(distDir, pathname.slice(1));
+            fs.mkdirSync(routeDir, {recursive: true});
+            fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml, 'utf8');
+          }
         },
       },
     ],
@@ -85,3 +129,4 @@ export default defineConfig(() => {
     },
   };
 });
+
