@@ -563,7 +563,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Can you plan my home around my Vastu needs?',
-    a: 'Tell us what you have in mind. We will review your floor plan and explain what can work within the existing layout and walls.',
+    a: 'Yes, we can plan your interiors with your Vastu needs in mind. We will review your floor plan and suggest options that work with your home’s existing layout.',
   },
 ] as const;
 
