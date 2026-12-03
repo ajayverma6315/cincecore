@@ -14,9 +14,7 @@ export function HeroSection() {
             </h1>
 
             <p className="mt-8 max-w-[390px] text-[15px] leading-[1.7] text-muted-foreground lg:mt-16">
-              Make your home look new and fresh with our interior design
-              services. Make your home modern and beautiful and make your family
-              feel good with fresh vibes in your home in Jaipur.
+              We plan Jaipur homes around your family, your needs and how you use each room.
             </p>
 
             <button
@@ -82,3 +80,4 @@ export function HeroSection() {
     </section>
   );
 }
+
