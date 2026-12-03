@@ -122,8 +122,66 @@ function getPageFromLocation(): PageRoute {
   return (match?.[0] as PageRoute | undefined) ?? getPageFromHash();
 }
 
+const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
+  home: {
+    title: 'Looking for the best interior designer to design your home in Jaipur?',
+    description: 'Cinecore plans Jaipur home interiors around how your family uses each room. We agree on the fee before work starts and share final drawings for your contractor.',
+  },
+  contact: {
+    title: 'Contact Cinecore | Interior Designer in Jaipur',
+    description: 'Contact Cinecore to discuss your home interior design needs in Jaipur. Tell us about your space and the rooms you want to plan.',
+  },
+  about: {
+    title: 'About Cinecore | Interior Design in Jaipur',
+    description: 'Meet Cinecore, an interior design studio planning homes around the needs of the people who live in them in Jaipur.',
+  },
+  services: {
+    title: 'Interior Design Services in Jaipur | Cinecore',
+    description: 'Explore Cinecore interior design services in Jaipur, from complete 1–4 BHK homes to kitchens, bathrooms and bedrooms.',
+  },
+  portfolio: {
+    title: 'Interior Design Portfolio | Cinecore Jaipur',
+    description: 'View interior design work by Cinecore, including home interiors, kitchens, bedrooms and bathrooms.',
+  },
+  blog: {
+    title: 'Interior Design Tips for Jaipur Homes | Cinecore',
+    description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.',
+  },
+  faq: {
+    title: 'Interior Design FAQs | Cinecore Jaipur',
+    description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.',
+  },
+  terms: { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
+  privacy: { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
+  disclaimer: { title: 'Disclaimer | Cinecore Interior Design', description: 'Read the website and design information disclaimer for Cinecore Interior Design.' },
+  cookies: { title: 'Cookie Policy | Cinecore Interior Design', description: 'Read how this website uses cookies and similar browser technologies.' },
+  '1bhk': { title: '1 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 1 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
+  '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 2 BHK home in Jaipur with practical room layouts and interior design choices for your family.' },
+  '3bhk': { title: '3 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
+  '4bhk': { title: '4 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 4 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
+  kitchen: { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
+  bathroom: { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Explore bathroom design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
+  bedroom: { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Explore bedroom interior design in Jaipur, with layouts and details planned around how you use the room.' },
+};
+
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(getPageFromLocation);
+
+  useEffect(() => {
+    const seo = PAGE_SEO[currentPage];
+    const canonicalUrl = new URL(PAGE_PATHS[currentPage], window.location.origin).href;
+    document.title = seo.title;
+    const setMeta = (selector: string, content: string) => {
+      document.querySelector<HTMLMetaElement>(selector)?.setAttribute('content', content);
+    };
+    document.querySelector<HTMLLinkElement>('link[rel="canonical"]')?.setAttribute('href', canonicalUrl);
+    setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[property="og:title"]', seo.title);
+    setMeta('meta[property="og:description"]', seo.description);
+    setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[name="twitter:title"]', seo.title);
+    setMeta('meta[name="twitter:description"]', seo.description);
+  }, [currentPage]);
 
   useEffect(() => {
     const syncLocation = () => {
@@ -270,3 +328,4 @@ export default function App() {
     </div>
   );
 }
+
