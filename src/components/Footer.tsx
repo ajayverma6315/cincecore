@@ -17,7 +17,7 @@ export function Footer({ onNavigate }: FooterProps) {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const subject = encodeURIComponent('Newsletter signup request');
-    const body = encodeURIComponent(`Please add ${email} to the Atelier Verde newsletter.`);
+    const body = encodeURIComponent(`Please add ${email} to the Cinecore newsletter.`);
     window.location.href = `mailto:hello@atelierverde.com?subject=${subject}&body=${body}`;
     setStatus('draft');
   };
@@ -135,7 +135,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-[12px] text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Atelier Verde. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Cinecore Interior Design. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
             <a
               href="/privacy-policy"
@@ -183,3 +183,4 @@ export function Footer({ onNavigate }: FooterProps) {
     </footer>
   );
 }
+
