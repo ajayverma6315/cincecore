@@ -56,7 +56,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-        <nav className={`hidden items-center gap-1 rounded-full border p-1.5 transition-all duration-300 lg:flex ${scrolled ? 'border-white/20 bg-[#0b2348]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl' : 'border-white/15 bg-transparent shadow-none'}`}>
+<nav className={`hidden items-center gap-1 rounded-full border p-1.5 transition-all duration-300 lg:flex ${scrolled ? 'border-white/25 bg-[#081b3a]/75 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl' : 'border-white/20 bg-[#081b3a]/60 shadow-[0_8px_30px_rgba(0,0,0,0.14)] backdrop-blur-md'}`}>
           {NAV_LINKS.map((link) => {
             const isServiceRoute =
               currentPage === 'services' || currentPage in SERVICE_PAGES;
@@ -83,14 +83,14 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 lg:justify-end">
           <a
             href="/contact"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('contact', '/contact');
             }}
-            className="hidden -translate-x-3 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-[13px] text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)] transition-colors hover:bg-primary/90 md:inline-flex"
+            className="hidden lg:-translate-x-6 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-[13px] text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)] transition-colors hover:bg-primary/90 md:inline-flex"
           >
             <span>Book a consultation</span>
             {currentPage === 'contact' && <ArrowUpRight className="h-3.5 w-3.5" />}
