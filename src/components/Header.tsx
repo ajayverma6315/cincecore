@@ -24,7 +24,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
   return (
     <header className="sticky top-0 z-50 bg-primary text-primary-foreground">
-      <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-5 md:h-[88px] md:px-8 lg:px-0">
+      <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] lg:px-0">
         <a
           href="/"
           onClick={(e) => {
@@ -48,7 +48,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-9 lg:flex">
+        <nav className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl lg:flex">
           {NAV_LINKS.map((link) => {
             const isServiceRoute =
               currentPage === 'services' || currentPage in SERVICE_PAGES;
@@ -63,10 +63,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleNavClick(link.page, link.href);
                 }}
-                className={`whitespace-nowrap text-[13px] transition-colors ${
+                className={`whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] transition-colors ${
                   isActive
-                    ? 'font-medium text-primary-foreground underline underline-offset-4'
-                    : 'text-primary-foreground/80 hover:text-primary-foreground'
+                    ? 'bg-white/15 font-medium text-primary-foreground'
+                    : 'text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground'
                 }`}
               >
                 {link.label}
@@ -82,7 +82,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleNavClick('contact', '/contact');
             }}
-            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-secondary px-7 py-[13px] text-[13px] font-medium text-primary transition-colors hover:bg-white md:inline-flex"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-[13px] text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)] transition-colors hover:bg-primary/90 md:inline-flex"
           >
             <span>Book a consultation</span>
             {currentPage === 'contact' && <ArrowUpRight className="h-3.5 w-3.5" />}
@@ -101,7 +101,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className="border-t border-primary-foreground/15 bg-primary px-5 pb-6 pt-4 lg:hidden">
+        <div id="mobile-navigation" className="border-t border-primary-foreground/15 bg-primary px-5 pb-6 pt-4 backdrop-blur-xl lg:hidden">
           <nav className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <a
@@ -111,7 +111,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleNavClick(link.page, link.href);
                 }}
-                className="border-b border-primary-foreground/10 py-3 text-[15px] text-primary-foreground/85"
+                className="border-b border-primary-foreground/10 py-3 text-[15px] text-primary-foreground/85 transition-colors hover:text-primary-foreground"
               >
                 {link.label}
               </a>
@@ -123,7 +123,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleNavClick('contact', '/contact');
             }}
-            className="mt-5 inline-flex rounded-full bg-secondary px-6 py-3 text-[13px] font-medium text-primary"
+            className="mt-5 inline-flex rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)]"
           >
             Book a consultation
           </a>
