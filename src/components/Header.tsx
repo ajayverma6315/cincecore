@@ -56,7 +56,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-<nav className={`hidden items-center gap-1 rounded-full border p-1.5 transition-all duration-300 lg:flex ${scrolled ? 'border-white/25 bg-[#081b3a]/75 shadow-[0_8px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl' : 'border-white/20 bg-[#081b3a]/60 shadow-[0_8px_30px_rgba(0,0,0,0.14)] backdrop-blur-md'}`}>
+<nav className={`hidden items-center gap-1 rounded-full border border-white/20 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-colors duration-300 lg:flex ${scrolled ? 'bg-[#26394d]/90' : 'bg-[#26394d]/78'}`}>
           {NAV_LINKS.map((link) => {
             const isServiceRoute =
               currentPage === 'services' || currentPage in SERVICE_PAGES;
@@ -71,10 +71,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                   e.preventDefault();
                   handleNavClick(link.page, link.href);
                 }}
-                className={`whitespace-nowrap rounded-full px-4 py-2.5 text-[13px] transition-colors ${
+                className={`whitespace-nowrap px-4 py-2.5 text-[13px] transition-colors ${
                   isActive
-                    ? 'bg-white/15 font-medium text-primary-foreground'
-                    : 'text-primary-foreground/80 hover:bg-white/10 hover:text-primary-foreground'
+                    ? 'font-semibold text-primary-foreground'
+                    : 'text-primary-foreground/85 hover:text-primary-foreground'
                 }`}
               >
                 {link.label}
