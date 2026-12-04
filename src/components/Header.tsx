@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import {
   NAV_LINKS,
   type PageRoute,
@@ -93,7 +93,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             className="hidden lg:-translate-x-6 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-[13px] text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)] transition-colors hover:bg-primary/90 md:inline-flex"
           >
             <span>Book a consultation</span>
-            {currentPage === 'contact' && <ArrowUpRight className="h-3.5 w-3.5" />}
+            <ArrowRight className="h-4 w-4" />
           </a>
           <button
             type="button"
@@ -131,9 +131,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleNavClick('contact', '/contact');
             }}
-            className="mt-5 inline-flex rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)]"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)]"
           >
-            Book a consultation
+            <span>Book a consultation</span>
+            <ArrowRight className="h-4 w-4" />
           </a>
         </div>
       )}
