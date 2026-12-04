@@ -5,6 +5,7 @@ import {
   ChevronDown,
   Info,
   Mail,
+  Phone,
   User,
 } from 'lucide-react';
 import { IMAGES, type PageRoute } from '../data/atelierData';
@@ -16,19 +17,23 @@ interface ContactPageProps {
 }
 
 const COUNTRY_CODES = [
-  { code: 'GB', placeholder: '+44 (000) 000-0000' },
-  { code: 'US', placeholder: '+1 (000) 000-0000' },
-  { code: 'PT', placeholder: '+351 000 000 000' },
-  { code: 'DK', placeholder: '+45 00 00 00 00' },
-  { code: 'ES', placeholder: '+34 000 000 000' },
+  { country: 'IN', callingCode: '+91', placeholder: '00000 00000' },
+  { country: 'GB', callingCode: '+44', placeholder: '0000 000000' },
+  { country: 'US', callingCode: '+1', placeholder: '(000) 000-0000' },
+  { country: 'PT', callingCode: '+351', placeholder: '000 000 000' },
+  { country: 'DK', callingCode: '+45', placeholder: '00 00 00 00' },
+  { country: 'ES', callingCode: '+34', placeholder: '000 000 000' },
 ] as const;
+
+const CONTACT_EMAIL = 'Kajay005005@gmail.com';
+const CONTACT_PHONE = '+919660389898';
 
 export function ContactPage({ onNavigate }: ContactPageProps) {
   const [form, setForm] = useState({
     firstName: '',
     lastName: '',
     email: '',
-    country: 'GB',
+    country: 'IN',
     phone: '',
     message: '',
   });
@@ -37,7 +42,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
   const [newsletterSent, setNewsletterSent] = useState(false);
 
   const selectedCountry =
-    COUNTRY_CODES.find((c) => c.code === form.country) ?? COUNTRY_CODES[0];
+    COUNTRY_CODES.find((c) => c.country === form.country) ?? COUNTRY_CODES[0];
 
   const handleChange =
     (field: keyof typeof form) =>
@@ -51,20 +56,20 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent('Atelier Verde project enquiry');
+    const subject = encodeURIComponent(`Cinecore home design enquiry from ${form.firstName} ${form.lastName}`);
     const body = encodeURIComponent(
-      `Name: ${form.firstName} ${form.lastName}\nEmail: ${form.email}\nPhone: ${form.phone || 'Not provided'}\n\n${form.message}`,
+      `Name: ${form.firstName} ${form.lastName}\nEmail: ${form.email}\nPhone: ${form.phone ? `${selectedCountry.callingCode} ${form.phone}` : 'Not provided'}\n\n${form.message}`,
     );
-    window.location.href = `mailto:hello@atelierverde.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setStatus('draft');
   };
 
   const handleNewsletter = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
-    const subject = encodeURIComponent('Newsletter signup request');
-    const body = encodeURIComponent(`Please add ${newsletterEmail} to the Atelier Verde newsletter.`);
-    window.location.href = `mailto:hello@atelierverde.com?subject=${subject}&body=${body}`;
+    const subject = encodeURIComponent('Cinecore newsletter signup');
+    const body = encodeURIComponent(`Please add ${newsletterEmail} to the Cinecore newsletter.`);
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
     setNewsletterSent(true);
   };
 
@@ -85,15 +90,15 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
             <div>
               <h1 className="font-display text-[38px] font-medium leading-[1.08] tracking-[-0.02em] text-foreground sm:text-[46px] md:text-[52px]">
-                Let’s Get In Touch.
+                Book Your Free First Home Design Consultation.
               </h1>
               <p className="mt-3 text-[14px] text-muted-foreground">
-                Or just reach out manually to{' '}
+                Planning a home in Jaipur? Tell us about your rooms and design needs. You can also email us at{' '}
                 <a
-                  href="mailto:hello@atelierverde.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="font-medium text-primary hover:underline"
                 >
-                  hello@atelierverde.com.
+                  {CONTACT_EMAIL}.
                 </a>
               </p>
 
@@ -177,8 +182,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                         className="appearance-none bg-transparent py-3 pl-4 pr-8 text-[13.5px] font-medium text-foreground focus:outline-none"
                       >
                         {COUNTRY_CODES.map((c) => (
-                          <option key={c.code} value={c.code}>
-                            {c.code}
+                          <option key={c.country} value={c.country}>
+                            {c.callingCode}
                           </option>
                         ))}
                       </select>
@@ -214,7 +219,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       rows={4}
                       value={form.message}
                       onChange={handleChange('message')}
-                      placeholder="Enter your main text here..."
+                      placeholder="Tell us about your home and the rooms you want to change..."
                       className="w-full resize-none bg-transparent text-[13.5px] text-foreground placeholder:text-muted-foreground/75 focus:outline-none"
                     />
                     <span className="pointer-events-none absolute bottom-3 left-5 text-[12px] tabular-nums text-muted-foreground/75">
@@ -233,10 +238,20 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                 {status === 'draft' && (
                   <p role="status" className="text-[13px] font-medium text-primary">
-                    Your email app should open with your enquiry. Send the draft to contact the studio. If it does not open, email{' '}
-                    <a className="underline" href="mailto:hello@atelierverde.com">hello@atelierverde.com</a>.
+                    Your email app should open with your enquiry. Send the draft to contact Cinecore, or call{' '}
+                    <a className="underline" href={`tel:${CONTACT_PHONE}`}>+91 96603 89898</a>.
                   </p>
                 )}
+                <p className="text-[12px] leading-[1.6] text-muted-foreground">
+                  We’ll use your details to reply to your enquiry.{' '}
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('privacy')}
+                    className="underline underline-offset-2"
+                  >
+                    Privacy Policy
+                  </button>
+                </p>
               </form>
             </div>
           </div>
@@ -251,16 +266,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             We’d Love to Hear From You.
           </h2>
           <p className="mt-3 text-[14px] text-muted-foreground">
-            Or just reach out manually to{' '}
+            Email us or call{' '}
             <a
-              href="mailto:hello@atelierverde.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="font-medium text-primary hover:underline"
             >
-              hello@atelierverde.com.
+              {CONTACT_EMAIL}
             </a>
           </p>
 
-          <div className="mt-12 grid gap-8 md:grid-cols-3">
+          <div className="mt-12 grid gap-8 md:grid-cols-2">
             <div className="flex items-start gap-4 md:block">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Mail className="h-4 w-4" />
@@ -273,10 +288,30 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   Email us with a few details about your project.
                 </p>
                 <a
-                  href="mailto:hello@atelierverde.com"
+                  href={`mailto:${CONTACT_EMAIL}`}
                   className="mt-2 inline-block text-[13px] font-medium text-primary hover:underline"
                 >
-                  hello@atelierverde.com
+                  {CONTACT_EMAIL}
+                </a>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-4 md:block">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                <Phone className="h-4 w-4" />
+              </span>
+              <div className="md:mt-4">
+                <h3 className="font-body text-[15px] font-semibold tracking-normal text-foreground">
+                  Call the Studio
+                </h3>
+                <p className="mt-1 text-[13px] text-muted-foreground">
+                  Call us to discuss your home design needs.
+                </p>
+                <a
+                  href={`tel:${CONTACT_PHONE}`}
+                  className="mt-2 inline-block text-[13px] font-medium text-primary hover:underline"
+                >
+                  +91 96603 89898
                 </a>
               </div>
             </div>
@@ -342,15 +377,14 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 className="flex items-center gap-3 text-left"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-foreground font-display text-[12px] font-semibold tracking-tight text-primary">
-                  AV
+                  CC
                 </span>
                 <span className="font-display text-[15px] font-semibold tracking-[0.12em]">
-                  ATELIER VERDE
+                  CINECORE
                 </span>
               </button>
               <p className="mt-6 max-w-[230px] text-[13px] leading-[1.7] text-primary-foreground/80">
-                Calm, characterful spaces. Considered from the first sketch to
-                the final detail.
+                Home interiors planned around your family and the way you live.
               </p>
             </div>
 
@@ -467,7 +501,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           </div>
 
           <div className="mt-16 flex items-center justify-between border-t border-primary-foreground/15 pt-6 text-[12px] text-primary-foreground/75">
-            <p>© {new Date().getFullYear()} Atelier Verde. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} Cinecore. All rights reserved.</p>
             <div className="flex flex-wrap gap-7">
               <button
                 type="button"
@@ -504,7 +538,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         {/* Mobile Footer */}
         <div className="px-5 pb-8 pt-12 md:hidden">
           <p className="font-display text-[16px] font-semibold tracking-[0.12em]">
-            ATELIER VERDE
+            CINECORE
           </p>
           <p className="mt-3 max-w-[230px] text-[13px] leading-[1.6] text-primary-foreground/75">
             Interiors with intention. Designing for the way you live.
@@ -528,6 +562,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             />
             <button
               type="submit"
+              disabled={newsletterStatus === 'sending'}
               aria-label="Sign up"
               className="ml-2 shrink-0 text-primary-foreground"
             >
@@ -591,11 +626,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             <a href="https://pinterest.com" target="_blank" rel="noreferrer">
               PIN
             </a>
-            <a href="mailto:hello@atelierverde.com">EMAIL</a>
+            <a href={`mailto:${CONTACT_EMAIL}`}>EMAIL</a>
           </div>
 
           <div className="mt-8 flex items-center justify-between border-t border-primary-foreground/15 pt-5 text-[11px] text-primary-foreground/70">
-            <p>© {new Date().getFullYear()} Atelier Verde</p>
+            <p>© {new Date().getFullYear()} Cinecore</p>
             <p>Mobile experience</p>
           </div>
         </div>
@@ -603,3 +638,4 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     </div>
   );
 }
+
