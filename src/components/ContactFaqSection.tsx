@@ -58,7 +58,7 @@ export function ContactFaqSection() {
 
               <form
                 onSubmit={handleSubmit}
-                className="mt-10 rounded-[11px] bg-white p-4 md:p-5"
+                className="mt-10 rounded-[18px] bg-white p-4 md:p-5"
               >
                 <div className="grid gap-3 md:grid-cols-3">
                   <input
@@ -105,7 +105,7 @@ export function ContactFaqSection() {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-[5px] bg-primary px-8 py-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep disabled:opacity-60 md:w-[220px]"
+                    className="shrink-0 rounded-full bg-primary px-8 py-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep disabled:opacity-60 md:w-[220px]"
                   >
                     Send enquiry
                   </button>
