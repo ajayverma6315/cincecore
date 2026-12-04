@@ -139,11 +139,14 @@ h4 {
 }
 
 .site-theme main .bg-white,
-.site-theme main .bg-secondary,
 .site-theme main .bg-muted,
 .site-theme main .bg-accent,
 .site-theme main .bg-card {
   color: hsl(var(--foreground));
+  background-color: rgb(255 255 255 / 8%);
+}
+
+.site-theme main .bg-secondary {
   background-color: hsl(var(--secondary));
 }
 
