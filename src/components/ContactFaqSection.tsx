@@ -28,7 +28,7 @@ export function ContactFaqSection() {
     const body = encodeURIComponent(
       `Name: ${form.name}\nEmail: ${form.email}\nInterested in: ${form.interest}\n\n${form.message}`,
     );
-    window.location.href = `mailto:hello@atelierverde.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:Kajay005005@gmail.com?subject=${subject}&body=${body}`;
     setStatus('draft');
   };
 
@@ -114,7 +114,7 @@ export function ContactFaqSection() {
                 {status === 'draft' && (
                   <p role="status" className="mt-3 text-[13px] text-primary">
                     Your email app should open with your enquiry. Send the draft to contact the studio. If it does not open, email{' '}
-                    <a className="font-medium underline" href="mailto:hello@atelierverde.com">hello@atelierverde.com</a>.
+                    <a className="font-medium underline" href="mailto:Kajay005005@gmail.com">Kajay005005@gmail.com</a>.
                   </p>
                 )}
               </form>
