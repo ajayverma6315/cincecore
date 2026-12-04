@@ -8,15 +8,15 @@ interface PrivacyPageProps {
 const SECTIONS = [
   {
     title: '1. Information We Collect',
-    body: 'When you submit a project enquiry, contact form or newsletter signup on Atelier Verde, we collect only the details you provide — such as your name, email address, phone number and brief notes about your property.',
+    body: 'When you submit a project enquiry, contact form or newsletter signup on Cinecore, we collect only the details you provide — such as your name, email address, phone number and brief notes about your property.',
   },
   {
     title: '2. How We Use Your Details',
-    body: 'We use your contact details solely to respond to your enquiry, prepare studio proposals, or send occasional studio project notes if you subscribed to our newsletter. We never sell or rent your personal information to third parties.',
+    body: 'We use your contact details to respond to your enquiry or send studio updates if you subscribe. FormSubmit processes contact form and newsletter submissions to deliver them to our inbox. It may retain submitted data for 30 days. We do not sell or rent your personal information.',
   },
   {
     title: '3. Data Storage & Retention',
-    body: 'Enquiry records are retained only for as long as needed to manage active studio conversations or fulfil legal and accounting obligations. You may ask us to update or erase your contact details at any time.',
+    body: 'FormSubmit says it retains form submissions for 30 days. We keep enquiry records only as long as needed to manage studio conversations or meet legal and accounting obligations. You may ask us to update or erase your details.',
   },
   {
     title: '4. Your Rights',
@@ -24,7 +24,7 @@ const SECTIONS = [
   },
   {
     title: '5. Questions',
-    body: 'For any privacy requests or questions, please email hello@atelierverde.com.',
+    body: 'For privacy requests or questions, please email Kajay005005@gmail.com.',
   },
 ] as const;
 
@@ -65,3 +65,4 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
     </div>
   );
 }
+
