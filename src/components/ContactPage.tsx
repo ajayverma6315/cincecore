@@ -93,13 +93,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 Book Your Free First Home Design Consultation.
               </h1>
               <p className="mt-3 text-[14px] text-muted-foreground">
-                Planning a home in Jaipur? Tell us about your rooms and design needs. You can also email us at{' '}
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="font-medium text-primary hover:underline"
-                >
-                  {CONTACT_EMAIL}.
-                </a>
+                Planning a home in Jaipur? Tell us about your rooms and design needs, and book a free first consultation.
               </p>
 
               <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -266,36 +260,16 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             We’d Love to Hear From You.
           </h2>
           <p className="mt-3 text-[14px] text-muted-foreground">
-            Email us or call{' '}
+            Prefer to call? Reach us at{' '}
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href={`tel:${CONTACT_PHONE}`}
               className="font-medium text-primary hover:underline"
             >
-              {CONTACT_EMAIL}
+              +91 96603 89898
             </a>
           </p>
 
           <div className="mt-12 grid gap-8 md:grid-cols-2">
-            <div className="flex items-start gap-4 md:block">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Mail className="h-4 w-4" />
-              </span>
-              <div className="md:mt-4">
-                <h3 className="font-body text-[15px] font-semibold tracking-normal text-foreground">
-                  Email Support
-                </h3>
-                <p className="mt-1 text-[13px] text-muted-foreground">
-                  Email us with a few details about your project.
-                </p>
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="mt-2 inline-block text-[13px] font-medium text-primary hover:underline"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </div>
-            </div>
-
             <div className="flex items-start gap-4 md:block">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
                 <Phone className="h-4 w-4" />
@@ -625,7 +599,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             <a href="https://pinterest.com" target="_blank" rel="noreferrer">
               PIN
             </a>
-            <a href={`mailto:${CONTACT_EMAIL}`}>EMAIL</a>
+            <a href={`tel:${CONTACT_PHONE}`}>CALL</a>
           </div>
 
           <div className="mt-8 flex items-center justify-between border-t border-primary-foreground/15 pt-5 text-[11px] text-primary-foreground/70">
