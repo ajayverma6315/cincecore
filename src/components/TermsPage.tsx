@@ -24,7 +24,7 @@ const SECTIONS = [
   },
   {
     title: '5. Contact',
-    body: 'If you have any questions regarding these terms, please write to us at hello@atelierverde.com or reach out via our Contact Us page.',
+    body: 'If you have any questions regarding these terms, please write to us at Kajay005005@gmail.com or reach out via our Contact Us page.',
   },
 ] as const;
 
