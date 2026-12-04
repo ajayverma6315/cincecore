@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { IMAGES, type PageRoute } from '../data/atelierData';
 import { SiteImage } from './SiteImage';
+import { PageFaqSection } from './PageFaqSection';
 
 interface ContactPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
@@ -326,6 +327,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
           </div>
         </section>
       </main>
+
+      <PageFaqSection />
 
       {/* Contact Page Footer */}
       <footer className="bg-primary text-primary-foreground">
