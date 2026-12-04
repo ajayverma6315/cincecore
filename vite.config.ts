@@ -100,11 +100,11 @@ export default defineConfig(() => {
               .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
               .replace(/(<meta\s+name="description"\s+content=")[^"]+("\s*\/>)/, `$1${description}$2`)
               .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, `$1${routeUrl}$2`)
-              .replace(/(property="og:url" content=")[^"]+(" )/, `$1${routeUrl}$2`)
-              .replace(/(property="og:title"\s+content=")[^"]+(" )/, `$1${title}$2`)
-              .replace(/(property="og:description"\s+content=")[^"]+(" )/, `$1${description}$2`)
-              .replace(/(name="twitter:title"\s+content=")[^"]+(" )/, `$1${title}$2`)
-              .replace(/(name="twitter:description"\s+content=")[^"]+(" )/, `$1${description}$2`);
+              .replace(/(property="og:url" content=")[^"]+(")/, `$1${routeUrl}$2`)
+              .replace(/(property="og:title"\s+content=")[^"]+(")/, `$1${title}$2`)
+              .replace(/(property="og:description"\s+content=")[^"]+(")/, `$1${description}$2`)
+              .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`)
+              .replace(/(name="twitter:description"\s+content=")[^"]+(")/, `$1${description}$2`);
             const routeDir = path.join(distDir, pathname.slice(1));
             fs.mkdirSync(routeDir, {recursive: true});
             fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml, 'utf8');
