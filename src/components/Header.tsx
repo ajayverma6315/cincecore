@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import {
   NAV_LINKS,
@@ -13,6 +13,14 @@ interface HeaderProps {
 
 export function Header({ currentPage, onNavigate }: HeaderProps) {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrolled = () => setScrolled(window.scrollY > 16);
+    updateScrolled();
+    window.addEventListener('scroll', updateScrolled, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrolled);
+  }, []);
 
   const handleNavClick = (
     page: PageRoute,
@@ -23,7 +31,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-primary text-primary-foreground">
+    <header data-scrolled={scrolled} className="sticky top-0 z-50 bg-primary text-primary-foreground transition-colors duration-300">
       <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] lg:px-0">
         <a
           href="/"
@@ -48,7 +56,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-        <nav className="hidden items-center gap-1 rounded-full border border-white/20 bg-white/10 p-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] backdrop-blur-xl lg:flex">
+        <nav className={`hidden items-center gap-1 rounded-full border p-1.5 transition-all duration-300 lg:flex ${scrolled ? 'border-white/20 bg-[#0b2348]/45 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl' : 'border-white/15 bg-transparent shadow-none'}`}>
           {NAV_LINKS.map((link) => {
             const isServiceRoute =
               currentPage === 'services' || currentPage in SERVICE_PAGES;
@@ -82,7 +90,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
               e.preventDefault();
               handleNavClick('contact', '/contact');
             }}
-            className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-[13px] text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)] transition-colors hover:bg-primary/90 md:inline-flex"
+            className="hidden -translate-x-3 items-center gap-2 whitespace-nowrap rounded-full bg-primary px-7 py-[13px] text-[13px] font-medium text-primary-foreground shadow-[0_8px_24px_rgba(255,54,134,0.24)] transition-colors hover:bg-primary/90 md:inline-flex"
           >
             <span>Book a consultation</span>
             {currentPage === 'contact' && <ArrowUpRight className="h-3.5 w-3.5" />}
