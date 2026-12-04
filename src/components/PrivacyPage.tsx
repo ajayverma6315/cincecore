@@ -12,11 +12,11 @@ const SECTIONS = [
   },
   {
     title: '2. How We Use Your Details',
-    body: 'We use your contact details to respond to your enquiry or send studio updates if you subscribe. FormSubmit processes contact form and newsletter submissions to deliver them to our inbox. It may retain submitted data for 30 days. We do not sell or rent your personal information.',
+    body: 'We use your contact details solely to respond to your enquiry, prepare studio proposals, or send occasional studio project notes if you subscribed to our newsletter. We do not sell or rent your personal information.',
   },
   {
     title: '3. Data Storage & Retention',
-    body: 'FormSubmit says it retains form submissions for 30 days. We keep enquiry records only as long as needed to manage studio conversations or meet legal and accounting obligations. You may ask us to update or erase your details.',
+    body: 'Enquiry records are retained only for as long as needed to manage active studio conversations or fulfil legal and accounting obligations. You may ask us to update or erase your contact details at any time.',
   },
   {
     title: '4. Your Rights',
