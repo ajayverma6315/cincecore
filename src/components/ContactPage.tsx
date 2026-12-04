@@ -27,6 +27,22 @@ const COUNTRY_CODES = [
 
 const CONTACT_EMAIL = 'Kajay005005@gmail.com';
 const CONTACT_PHONE = '+919660389898';
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
+async function sendFormSubmission(data: Record<string, string>) {
+  const response = await fetch(FORM_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/json',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(data),
+  });
+  const result = await response.json().catch(() => null);
+  if (!response.ok || result?.success === false || result?.success === 'false') {
+    throw new Error('Form submission failed.');
+  }
+}
 
 export function ContactPage({ onNavigate }: ContactPageProps) {
   const [form, setForm] = useState({
@@ -37,9 +53,9 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     phone: '',
     message: '',
   });
-  const [status, setStatus] = useState<'idle' | 'draft'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [newsletterEmail, setNewsletterEmail] = useState('');
-  const [newsletterSent, setNewsletterSent] = useState(false);
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const selectedCountry =
     COUNTRY_CODES.find((c) => c.country === form.country) ?? COUNTRY_CODES[0];
@@ -54,23 +70,39 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Cinecore home design enquiry from ${form.firstName} ${form.lastName}`);
-    const body = encodeURIComponent(
-      `Name: ${form.firstName} ${form.lastName}\nEmail: ${form.email}\nPhone: ${form.phone ? `${selectedCountry.callingCode} ${form.phone}` : 'Not provided'}\n\n${form.message}`,
-    );
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setStatus('draft');
+    setStatus('sending');
+    try {
+      await sendFormSubmission({
+        _subject: `New Cinecore enquiry from ${form.firstName} ${form.lastName}`,
+        name: `${form.firstName} ${form.lastName}`,
+        email: form.email,
+        phone: form.phone ? `${selectedCountry.callingCode} ${form.phone}` : 'Not provided',
+        message: form.message,
+      });
+      setStatus('sent');
+      setForm({ firstName: '', lastName: '', email: '', country: 'IN', phone: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
-  const handleNewsletter = (e: FormEvent<HTMLFormElement>) => {
+  const handleNewsletter = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!newsletterEmail.trim()) return;
-    const subject = encodeURIComponent('Cinecore newsletter signup');
-    const body = encodeURIComponent(`Please add ${newsletterEmail} to the Cinecore newsletter.`);
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
-    setNewsletterSent(true);
+    setNewsletterStatus('sending');
+    try {
+      await sendFormSubmission({
+        _subject: 'Cinecore newsletter signup',
+        email: newsletterEmail,
+        message: `Newsletter signup request from ${newsletterEmail}`,
+      });
+      setNewsletterStatus('sent');
+      setNewsletterEmail('');
+    } catch {
+      setNewsletterStatus('error');
+    }
   };
 
   return (
@@ -224,15 +256,21 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
                 <button
                   type="submit"
+                  disabled={status === 'sending'}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[14px] font-medium text-primary-foreground transition-colors hover:bg-deep disabled:opacity-60"
                 >
-                  <span>Continue by email</span>
+                  <span>{status === 'sending' ? 'Sending...' : 'Send enquiry'}</span>
                   <ArrowRight className="h-4 w-4" />
                 </button>
 
-                {status === 'draft' && (
+                {status === 'sent' && (
                   <p role="status" className="text-[13px] font-medium text-primary">
-                    Your email app should open with your enquiry. Send the draft to contact Cinecore, or call{' '}
+                    Your enquiry has been sent. We’ll get in touch about your project.
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p role="alert" className="text-[13px] font-medium text-red-700">
+                    We couldn’t send your enquiry. Please try again or call{' '}
                     <a className="underline" href={`tel:${CONTACT_PHONE}`}>+91 96603 89898</a>.
                   </p>
                 )}
@@ -536,15 +574,21 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             />
             <button
               type="submit"
+              disabled={newsletterStatus === 'sending'}
               aria-label="Sign up"
-              className="ml-2 shrink-0 text-primary-foreground"
+              className="ml-2 shrink-0 text-primary-foreground disabled:opacity-60"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
-          {newsletterSent && (
+          {newsletterStatus === 'sent' && (
             <p role="status" className="mt-2 text-[12px] text-primary-foreground/85">
-              Send the email draft to request a signup.
+              Thanks. Your signup has been sent.
+            </p>
+          )}
+          {newsletterStatus === 'error' && (
+            <p role="alert" className="mt-2 text-[12px] text-primary-foreground/85">
+              We couldn’t send that just now. Please try again later.
             </p>
           )}
 
