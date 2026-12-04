@@ -1,31 +1,31 @@
 @import "tailwindcss";
 
 :root {
-  --background: 193 70% 96%;
-  --foreground: 197 62% 13%;
-  --card: 0 0% 100%;
-  --card-foreground: 197 62% 13%;
-  --popover: 0 0% 100%;
-  --popover-foreground: 197 62% 13%;
-  --primary: 198 83% 25%;
-  --primary-foreground: 193 70% 97%;
-  --secondary: 193 59% 92%;
-  --secondary-foreground: 198 60% 18%;
-  --muted: 193 59% 92%;
-  --muted-foreground: 198 20% 41%;
-  --accent: 152 23% 89%;
-  --accent-foreground: 198 60% 20%;
+  --background: 222 57% 10%;
+  --foreground: 0 0% 98%;
+  --card: 221 48% 15%;
+  --card-foreground: 0 0% 98%;
+  --popover: 221 48% 15%;
+  --popover-foreground: 0 0% 98%;
+  --primary: 338 100% 61%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 221 48% 15%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 221 43% 18%;
+  --muted-foreground: 216 24% 78%;
+  --accent: 221 43% 18%;
+  --accent-foreground: 0 0% 98%;
   --destructive: 0 72% 45%;
   --destructive-foreground: 0 0% 100%;
-  --border: 193 41% 85%;
-  --input: 195 44% 97%;
-  --ring: 198 83% 25%;
-  --deep: 199 88% 19%;
-  --banner: 195 51% 89%;
+  --border: 218 32% 28%;
+  --input: 221 48% 15%;
+  --ring: 338 100% 61%;
+  --deep: 222 60% 8%;
+  --banner: 221 48% 15%;
   --radius: 0.75rem;
-  --font-display: "Fraunces", Georgia, serif;
-  --font-heading: "Fraunces", Georgia, serif;
-  --font-body: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", Arial, sans-serif;
+  --font-heading: "Unbounded", Arial, sans-serif;
+  --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -114,4 +114,56 @@ h4 {
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: auto 640px;
+}
+
+
+/* Navy, white and hot-pink site palette */
+.site-theme {
+  color: hsl(var(--foreground));
+  background: linear-gradient(128deg, #071a3d 0%, #123f78 48%, #0b2b5c 100%);
+}
+
+.site-theme main > section {
+  color: hsl(var(--foreground));
+  background-color: transparent;
+}
+
+.site-theme header,
+.site-theme footer {
+  color: hsl(var(--foreground));
+  background-color: #081d40;
+}
+
+.site-theme main > section.bg-primary {
+  background-color: rgb(7 24 54 / 82%);
+}
+
+.site-theme main .bg-white,
+.site-theme main .bg-secondary,
+.site-theme main .bg-muted,
+.site-theme main .bg-accent,
+.site-theme main .bg-card {
+  color: hsl(var(--foreground));
+  background-color: rgb(255 255 255 / 8%);
+}
+
+.site-theme main .text-foreground,
+.site-theme main .text-secondary-foreground,
+.site-theme main .text-muted-foreground {
+  color: hsl(var(--foreground));
+}
+
+.site-theme a.bg-primary,
+.site-theme button.bg-primary,
+.site-theme main a.bg-white,
+.site-theme main button.bg-white {
+  color: #fff;
+  background-color: #ff3686;
+}
+
+.site-theme a.bg-primary:hover,
+.site-theme button.bg-primary:hover,
+.site-theme main a.bg-white:hover,
+.site-theme main button.bg-white:hover {
+  background-color: #e82774;
 }
