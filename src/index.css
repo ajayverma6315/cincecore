@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: 221 48% 15%;
+  --background: 214 38% 26%;
   --foreground: 0 0% 98%;
   --card: 221 48% 15%;
   --card-foreground: 0 0% 98%;
@@ -9,7 +9,7 @@
   --popover-foreground: 0 0% 98%;
   --primary: 338 100% 61%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 221 48% 15%;
+  --secondary: 214 38% 26%;
   --secondary-foreground: 0 0% 98%;
   --muted: 221 43% 18%;
   --muted-foreground: 216 24% 78%;
