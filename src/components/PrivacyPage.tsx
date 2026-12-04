@@ -12,11 +12,11 @@ const SECTIONS = [
   },
   {
     title: '2. How We Use Your Details',
-    body: 'We use your contact details solely to respond to your enquiry, prepare studio proposals, or send occasional studio project notes if you subscribed to our newsletter. We do not sell or rent your personal information.',
+    body: 'We use your contact details to respond to your enquiry or send studio updates if you subscribe. FormSubmit processes contact form and newsletter entries and forwards them to our inbox. We do not sell or rent your personal information.',
   },
   {
     title: '3. Data Storage & Retention',
-    body: 'Enquiry records are retained only for as long as needed to manage active studio conversations or fulfil legal and accounting obligations. You may ask us to update or erase your contact details at any time.',
+    body: 'FormSubmit states that it retains submitted form data for 30 days. We keep enquiry records only as long as needed to manage studio conversations or meet legal and accounting obligations. You may ask us to update or erase your details.',
   },
   {
     title: '4. Your Rights',
@@ -24,7 +24,7 @@ const SECTIONS = [
   },
   {
     title: '5. Questions',
-    body: 'For privacy requests or questions, please email Kajay005005@gmail.com.',
+    body: 'For privacy requests or questions, use the contact form or call Cinecore at +91 96603 89898.',
   },
 ] as const;
 
