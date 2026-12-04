@@ -167,3 +167,18 @@ h4 {
 .site-theme main button.bg-white:hover {
   background-color: #e82774;
 }
+
+
+.site-theme header[data-scrolled="false"] {
+  background-color: transparent;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.site-theme header[data-scrolled="true"] {
+  background-color: rgb(7 26 61 / 72%);
+  border-bottom: 1px solid rgb(255 255 255 / 10%);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 14%);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
