@@ -45,7 +45,7 @@ export function FaqPage({ onNavigate }: FaqPageProps) {
                     onClick={() =>
                       setOpenFaq((prev) => (prev === item.q ? null : item.q))
                     }
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left font-display text-[18px] font-semibold text-foreground md:text-[21px]"
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left font-body text-[18px] font-normal text-foreground md:text-[21px]"
                   >
                     <span>{item.q}</span>
                     <Plus
