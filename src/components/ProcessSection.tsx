@@ -51,7 +51,7 @@ export function ProcessSection() {
   return (
     <section id="process" className="cv-auto overflow-hidden bg-secondary pt-6 pb-20 md:pt-8 md:pb-28">
       <div className="mx-auto max-w-[1240px] px-5 md:px-8 lg:px-0">
-        <Reveal className="mx-auto max-w-[680px] text-center">
+        <Reveal className="mx-auto max-w-[980px] text-center">
           <p className="eyebrow text-primary/70">How we work</p>
           <h2 className="mt-5 font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
             Our interior design process for homes in Jaipur.
