@@ -63,37 +63,48 @@ export default defineConfig(() => {
 
           const sitemap = fs.readFileSync(sitemapPath, 'utf8');
           const appHtml = fs.readFileSync(appHtmlPath, 'utf8');
-          const routeUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
-          const routeTitle = (pathname: string) => {
-            const titles: Record<string, string> = {
-              '/about': 'About Cinecore | Interior Design in Jaipur',
-              '/services': 'Interior Design Services in Jaipur | Cinecore',
-              '/portfolio': 'Interior Design Portfolio | Cinecore Jaipur',
-              '/contact': 'Contact Cinecore | Interior Designer in Jaipur',
-              '/blog': 'Interior Design Tips for Jaipur Homes | Cinecore',
-              '/faq': 'Interior Design FAQs | Cinecore Jaipur',
-            };
-            if (titles[pathname]) return titles[pathname];
-            const label = pathname
-              .split('/')
-              .filter(Boolean)
-              .join(' ')
-              .replace(/(\d) bhk/i, '$1 BHK')
-              .replace(/\b\w/g, (letter) => letter.toUpperCase());
-            return `${label} | Interior Design in Jaipur | Cinecore`;
+          const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+          const baseOrigin = new URL(sitemapUrls[0] ?? 'https://cinecoreinteriordesign.in/').origin;
+          const routeUrls = [...new Set([
+            ...sitemapUrls,
+            ...['/terms', '/privacy-policy', '/disclaimer', '/cookie-policy'].map((routePath) => `${baseOrigin}${routePath}`),
+          ])];
+          const routeSeo: Record<string, { title: string; description: string }> = {
+            '/about': { title: 'About Cinecore | Interior Design in Jaipur', description: 'Meet Cinecore, an interior design studio planning homes around the needs of the people who live in them in Jaipur.' },
+            '/services': { title: 'Interior Design Services in Jaipur | Cinecore', description: 'Explore Cinecore interior design services in Jaipur, from complete 1–4 BHK homes to kitchens, bathrooms and bedrooms.' },
+            '/portfolio': { title: 'Interior Design Portfolio | Cinecore Jaipur', description: 'View interior design work by Cinecore, including home interiors, kitchens, bedrooms and bathrooms.' },
+            '/contact': { title: 'Book a Free First Home Design Consultation | Cinecore', description: 'Planning a home in Jaipur? Book a free first consultation with Cinecore to discuss your room plans, design needs and what you want to change.' },
+            '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
+            '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
+            '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
+            '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
+            '/disclaimer': { title: 'Disclaimer | Cinecore Interior Design', description: 'Read the website and design information disclaimer for Cinecore Interior Design.' },
+            '/cookie-policy': { title: 'Cookie Policy | Cinecore Interior Design', description: 'Read how this website uses cookies and similar browser technologies.' },
+            '/1-bhk-interior-design': { title: '1 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 1 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
+            '/2-bhk-interior-design': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 2 BHK home in Jaipur with practical room layouts and interior design choices for your family.' },
+            '/3-bhk-interior-design': { title: '3 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
+            '/4-bhk-interior-design': { title: '4 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 4 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
+            '/kitchen-interior-design': { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
+            '/bathroom-interior-design': { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Explore bathroom design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
+            '/bedroom-interior-design': { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Explore bedroom interior design in Jaipur, with layouts and details planned around how you use the room.' },
           };
+          const routeTitle = (pathname: string) => routeSeo[pathname]?.title ?? `${pathname.split('/').filter(Boolean).join(' ').replace(/(\d) bhk/i, '$1 BHK').replace(/\b\w/g, (letter) => letter.toUpperCase())} | Interior Design in Jaipur | Cinecore`;
           for (const routeUrl of routeUrls) {
             const route = new URL(routeUrl);
             const pathname = route.pathname.replace(/\/$/, '') || '/';
             if (pathname === '/') continue;
 
             const title = routeTitle(pathname);
+            const description = routeSeo[pathname]?.description ?? 'Explore Cinecore interior design services for homes in Jaipur.';
             const routeHtml = appHtml
               .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+              .replace(/(<meta\s+name="description"\s+content=")[^"]+("\s*\/>)/, `$1${description}$2`)
               .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, `$1${routeUrl}$2`)
-              .replace(/(property="og:url" content=")[^"]+(")/, `$1${routeUrl}$2`)
-              .replace(/(property="og:title"\s+content=")[^"]+(")/, `$1${title}$2`)
-              .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`);
+              .replace(/(property="og:url" content=")[^"]+(" )/, `$1${routeUrl}$2`)
+              .replace(/(property="og:title"\s+content=")[^"]+(" )/, `$1${title}$2`)
+              .replace(/(property="og:description"\s+content=")[^"]+(" )/, `$1${description}$2`)
+              .replace(/(name="twitter:title"\s+content=")[^"]+(" )/, `$1${title}$2`)
+              .replace(/(name="twitter:description"\s+content=")[^"]+(" )/, `$1${description}$2`);
             const routeDir = path.join(distDir, pathname.slice(1));
             fs.mkdirSync(routeDir, {recursive: true});
             fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml, 'utf8');
