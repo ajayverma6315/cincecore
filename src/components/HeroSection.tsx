@@ -9,7 +9,7 @@ export function HeroSection() {
         <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:gap-y-12">
           {/* Intro: Single-line H1, Copy, and CTA */}
           <div className="order-1 lg:col-start-1 lg:row-start-1">
-            <h1 className="max-w-full font-display text-[clamp(2.25rem,10vw,4.875rem)] font-normal leading-[1.02] tracking-[-0.03em] text-foreground sm:text-[54px] lg:text-[58px] xl:text-[70px]">
+            <h1 className="max-w-full font-display text-[clamp(2.25rem,10vw,4.875rem)] font-normal leading-[1.02] tracking-[-0.03em] text-foreground sm:text-[50px] lg:text-[54px] xl:text-[64px]">
               Interiors Designed Around the Way You Live in Jaipur
             </h1>
 
