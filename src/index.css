@@ -169,7 +169,14 @@ h4 {
 }
 
 
-.site-theme header[data-scrolled="false"],
+.site-theme header[data-scrolled="false"] {
+  background-color: #152d52;
+  border-bottom-color: transparent;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
 .site-theme header[data-scrolled="true"] {
   background-color: transparent;
   border-bottom-color: transparent;
@@ -178,11 +185,25 @@ h4 {
   backdrop-filter: none;
 }
 
+.site-theme main > section#top {
+  background-color: #152d52;
+}
+
+.site-theme header > div > nav > a {
+  border-radius: 0;
+  background-color: transparent;
+}
+
+.site-theme footer,
+.site-theme footer * {
+  font-family: var(--font-body) !important;
+}
+
 
 /* Keep legacy page-specific light surfaces inside the global navy theme */
 .site-theme [class~="bg-[#E0F2F7]"],
 .site-theme [class~="bg-[#EAF6F9]"] {
-  background-color: transparent;
+  background-color: transparent !important;
 }
 
 .site-theme [class~="bg-[#F3F9FB]"],
