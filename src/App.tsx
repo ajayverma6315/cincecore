@@ -247,7 +247,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="site-theme min-h-screen bg-background">
       <Header currentPage={currentPage} onNavigate={handleNavigate} />
       {currentPage === 'home' ? (
         <>
