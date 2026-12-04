@@ -14,6 +14,7 @@ import { ProcessSection } from './components/ProcessSection';
 import { AboutBannerSection } from './components/AboutBannerSection';
 import { BeforeAfterSection } from './components/BeforeAfterSection';
 import { ContactFaqSection } from './components/ContactFaqSection';
+import { PageFaqSection } from './components/PageFaqSection';
 import { Footer } from './components/Footer';
 
 const ContactPage = lazy(() =>
@@ -270,21 +271,25 @@ export default function App() {
           ) : currentPage === 'about' ? (
             <>
               <AboutPage onNavigate={handleNavigate} />
+              <PageFaqSection />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'services' ? (
             <>
               <ServicesPage onNavigate={handleNavigate} />
+              <PageFaqSection />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'portfolio' ? (
             <>
               <PortfolioPage onNavigate={handleNavigate} />
+              <PageFaqSection />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'blog' ? (
             <>
               <BlogPage onNavigate={handleNavigate} />
+              <PageFaqSection />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'faq' ? (
