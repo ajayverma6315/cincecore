@@ -46,7 +46,7 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
                     className="aspect-[16/10] w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="mt-5 flex flex-col items-start gap-1 border-b border-primary/15 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <div className="mt-5 flex flex-col items-start gap-1 pb-4 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                   <h3 className="font-display text-[22px] font-light text-foreground">
                     {project.title}
                   </h3>
