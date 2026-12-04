@@ -328,6 +328,7 @@ export default function App() {
                 serviceId={currentPage}
                 onNavigate={handleNavigate}
               />
+              <PageFaqSection />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : null}
