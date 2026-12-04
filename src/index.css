@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: 222 57% 10%;
+  --background: 221 48% 15%;
   --foreground: 0 0% 98%;
   --card: 221 48% 15%;
   --card-foreground: 0 0% 98%;
@@ -120,18 +120,18 @@ h4 {
 /* Navy, white and hot-pink site palette */
 .site-theme {
   color: hsl(var(--foreground));
-  background: linear-gradient(128deg, #071a3d 0%, #123f78 48%, #0b2b5c 100%);
+  background-color: hsl(var(--secondary));
 }
 
 .site-theme main > section {
   color: hsl(var(--foreground));
-  background-color: transparent;
+  background-color: hsl(var(--secondary));
 }
 
 .site-theme header,
 .site-theme footer {
   color: hsl(var(--foreground));
-  background-color: #081d40;
+  background-color: hsl(var(--secondary));
 }
 
 .site-theme main > section.bg-primary {
@@ -144,7 +144,7 @@ h4 {
 .site-theme main .bg-accent,
 .site-theme main .bg-card {
   color: hsl(var(--foreground));
-  background-color: rgb(255 255 255 / 8%);
+  background-color: hsl(var(--secondary));
 }
 
 .site-theme main .text-foreground,
@@ -168,7 +168,7 @@ h4 {
 
 
 .site-theme header[data-scrolled="false"] {
-  background-color: #152d52;
+  background-color: hsl(var(--secondary));
   border-bottom-color: transparent;
   box-shadow: none;
   -webkit-backdrop-filter: none;
@@ -184,7 +184,7 @@ h4 {
 }
 
 .site-theme main > section#top {
-  background-color: #152d52;
+  background-color: hsl(var(--secondary));
 }
 
 .site-theme header > div > nav > a {
