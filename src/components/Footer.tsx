@@ -18,7 +18,7 @@ export function Footer({ onNavigate }: FooterProps) {
     e.preventDefault();
     const subject = encodeURIComponent('Newsletter signup request');
     const body = encodeURIComponent(`Please add ${email} to the Cinecore newsletter.`);
-    window.location.href = `mailto:hello@atelierverde.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:Kajay005005@gmail.com?subject=${subject}&body=${body}`;
     setStatus('draft');
   };
 
