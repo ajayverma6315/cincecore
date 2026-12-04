@@ -5,7 +5,7 @@ import { Reveal } from './Reveal';
 import { SiteImage } from './SiteImage';
 
 const inputClass =
-  'w-full rounded-[5px] border border-primary/10 bg-[#F3F9FB] px-4 py-3 text-[13.5px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:outline-none';
+  'w-full rounded-full border border-primary/10 bg-[#F3F9FB] px-4 py-3 text-[13.5px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:outline-none';
 
 export function ContactFaqSection() {
   const [form, setForm] = useState({
@@ -101,7 +101,7 @@ export function ContactFaqSection() {
                     placeholder="Tell us about your space"
                     aria-label="Tell us about your space"
                     rows={2}
-                    className={`${inputClass} min-h-[48px] resize-y`}
+                    className={`${inputClass} min-h-[48px] resize-y rounded-[18px]`}
                   />
                   <button
                     type="submit"
