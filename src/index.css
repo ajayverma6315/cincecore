@@ -135,7 +135,7 @@ h4 {
 }
 
 .site-theme main > section.bg-primary {
-  background-color: hsl(var(--secondary));
+  background-color: #172f52;
 }
 
 .site-theme main .bg-white,
