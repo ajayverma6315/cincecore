@@ -562,7 +562,6 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
             />
             <button
               type="submit"
-              disabled={newsletterStatus === 'sending'}
               aria-label="Sign up"
               className="ml-2 shrink-0 text-primary-foreground"
             >
