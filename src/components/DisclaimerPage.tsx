@@ -5,7 +5,7 @@ interface DisclaimerPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
 }
 
-const BUSINESS_EMAIL = 'hello@atelierverde.com';
+const BUSINESS_EMAIL = 'Kajay005005@gmail.com';
 
 export function DisclaimerPage({ onNavigate }: DisclaimerPageProps) {
   const siteUrl =
