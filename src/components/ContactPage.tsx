@@ -2,8 +2,6 @@ import { type ChangeEvent, type FormEvent, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
-  Info,
   Mail,
   Phone,
   User,
@@ -15,15 +13,6 @@ import { PageFaqSection } from './PageFaqSection';
 interface ContactPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
 }
-
-const COUNTRY_CODES = [
-  { country: 'IN', callingCode: '+91', placeholder: '00000 00000' },
-  { country: 'GB', callingCode: '+44', placeholder: '0000 000000' },
-  { country: 'US', callingCode: '+1', placeholder: '(000) 000-0000' },
-  { country: 'PT', callingCode: '+351', placeholder: '000 000 000' },
-  { country: 'DK', callingCode: '+45', placeholder: '00 00 00 00' },
-  { country: 'ES', callingCode: '+34', placeholder: '000 000 000' },
-] as const;
 
 const CONTACT_EMAIL = 'Kajay005005@gmail.com';
 const CONTACT_PHONE = '+919660389898';
@@ -49,16 +38,12 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     firstName: '',
     lastName: '',
     email: '',
-    country: 'IN',
     phone: '',
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
-
-  const selectedCountry =
-    COUNTRY_CODES.find((c) => c.country === form.country) ?? COUNTRY_CODES[0];
 
   const handleChange =
     (field: keyof typeof form) =>
@@ -72,17 +57,21 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!/^[6-9]\d{9}$/.test(form.phone)) {
+      e.currentTarget.querySelector<HTMLInputElement>('#contact-phone')?.reportValidity();
+      return;
+    }
     setStatus('sending');
     try {
       await sendFormSubmission({
         _subject: `New Cinecore enquiry from ${form.firstName} ${form.lastName}`,
         name: `${form.firstName} ${form.lastName}`,
         email: form.email,
-        phone: form.phone ? `${selectedCountry.callingCode} ${form.phone}` : 'Not provided',
+        phone: `+91 ${form.phone}`,
         message: form.message,
       });
       setStatus('sent');
-      setForm({ firstName: '', lastName: '', email: '', country: 'IN', phone: '', message: '' });
+      setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
     } catch {
       setStatus('error');
     }
@@ -200,34 +189,33 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     Phone Number
                   </label>
                   <div className="flex items-center overflow-hidden rounded-full border border-primary/10 bg-white focus-within:border-primary/40">
-                    <div className="relative flex items-center border-r border-primary/15">
-                      <select
-                        aria-label="Country code"
-                        value={form.country}
-                        onChange={handleChange('country')}
-                        className="appearance-none bg-transparent py-3 pl-4 pr-8 text-[13.5px] font-medium text-foreground focus:outline-none"
-                      >
-                        {COUNTRY_CODES.map((c) => (
-                          <option key={c.country} value={c.country}>
-                            {c.callingCode}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-muted-foreground" />
-                    </div>
+                    <span className="border-r border-primary/15 px-4 py-3 text-[13.5px] font-medium text-foreground">
+                      +91
+                    </span>
                     <input
                       id="contact-phone"
                       type="tel"
+                      required
+                      minLength={10}
+                      maxLength={10}
+                      pattern="[6-9][0-9]{9}"
+                      inputMode="numeric"
+                      autoComplete="tel-national"
+                      aria-describedby="contact-phone-help"
                       value={form.phone}
-                      onChange={handleChange('phone')}
-                      placeholder={selectedCountry.placeholder}
+                      onChange={(e) =>
+                        setForm((prev) => ({
+                          ...prev,
+                          phone: e.target.value.replace(/\D/g, '').slice(0, 10),
+                        }))
+                      }
+                      placeholder="10-digit mobile number"
                       className="w-full bg-transparent px-4 py-3 text-[13.5px] text-foreground placeholder:text-muted-foreground/75 focus:outline-none"
                     />
-                    <Info
-                      className="mr-4 h-4 w-4 shrink-0 text-muted-foreground/60"
-                      aria-hidden="true"
-                    />
                   </div>
+                  <p id="contact-phone-help" className="mt-2 text-[12px] text-muted-foreground">
+                    Enter 10 digits starting with 6, 7, 8 or 9.
+                  </p>
                 </div>
 
                 <div>
