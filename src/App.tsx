@@ -132,8 +132,8 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
     description: 'Cinecore plans Jaipur home interiors around how your family uses each room. We agree on the fee before work starts and share final drawings for your contractor.',
   },
   contact: {
-    title: 'Contact Cinecore | Interior Designer in Jaipur',
-    description: 'Contact Cinecore to discuss your home interior design needs in Jaipur. Tell us about your space and the rooms you want to plan.',
+    title: 'Book a Free First Home Design Consultation | Cinecore',
+    description: 'Planning a home in Jaipur? Book a free first consultation with Cinecore to discuss your room plans, design needs and what you want to change.',
   },
   about: {
     title: 'About Cinecore | Interior Design in Jaipur',
