@@ -267,7 +267,10 @@ export default function App() {
       ) : (
         <Suspense fallback={<div className="min-h-[60vh] bg-secondary" />}>
           {currentPage === 'contact' ? (
-            <ContactPage onNavigate={handleNavigate} />
+            <>
+              <ContactPage onNavigate={handleNavigate} />
+              <Footer onNavigate={handleNavigate} />
+            </>
           ) : currentPage === 'about' ? (
             <>
               <AboutPage onNavigate={handleNavigate} />
