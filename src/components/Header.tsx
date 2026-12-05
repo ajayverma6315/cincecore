@@ -56,7 +56,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           </span>
         </a>
 
-<nav className={`hidden items-center gap-1 rounded-full border p-2 shadow-[0_8px_30px_rgba(0,0,0,0.18)] transition-all duration-300 lg:flex ${scrolled ? 'border-white/25 bg-[#26394d]/60 backdrop-blur-[60px]' : 'border-white/20 bg-[#26394d]/78'}`}>
+<nav className={`hidden items-center gap-1 rounded-full border p-2 shadow-[0_8px_30px_rgba(0,0,0,0.18)] transition-all duration-300 lg:flex ${scrolled ? 'border-white/25 bg-[#26394d]/60 backdrop-blur-[90px]' : 'border-white/20 bg-[#26394d]/78'}`}>
           {NAV_LINKS.map((link) => {
             const isServiceRoute =
               currentPage === 'services' || currentPage in SERVICE_PAGES;
