@@ -220,7 +220,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 What guides our work · Our motive
               </p>
               <h2 className="mt-4 font-display text-[25px] font-semibold leading-[1.16] tracking-[-0.02em] text-foreground sm:text-[36px] md:text-[42px]">
-                <span className="whitespace-nowrap">
+                <span className="md:whitespace-nowrap">
                   Good design is not about more.
                 </span>
                 <br />
