@@ -1,21 +1,29 @@
 import { Quote } from 'lucide-react';
+import { IMAGES } from '../data/atelierData';
 import { Reveal } from './Reveal';
+import { SiteImage } from './SiteImage';
 
 const PREVIEW_REVIEWS = [
   {
     quote:
       'Seeing the room plan made it easier to decide what to keep and what to change.',
     project: 'Home interior · Jaipur',
+    image: IMAGES.clientMayaTom,
+    imageAlt: 'Demo portrait of a couple at home, not a Cinecore client',
   },
   {
     quote:
       'The design choices felt right for our home and the way we use each room.',
     project: '2 BHK home · Jaipur',
+    image: IMAGES.clientKelly,
+    imageAlt: 'Demo portrait for testimonial layout, not a Cinecore client',
   },
   {
     quote:
       'The drawings gave us a clear plan to share with our contractor.',
     project: 'Room design · Jaipur',
+    image: IMAGES.clientKerry,
+    imageAlt: 'Demo portrait for testimonial layout, not a Cinecore client',
   },
 ] as const;
 
@@ -48,13 +56,22 @@ export function TestimonialsSection() {
                 <blockquote className="mt-5 text-[14px] leading-[1.75] text-foreground/90">
                   “{item.quote}”
                 </blockquote>
-                <figcaption className="mt-6 border-t border-white/10 pt-4">
-                  <p className="text-[13px] font-medium text-foreground">
-                    Client name
-                  </p>
-                  <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
-                    {item.project}
-                  </p>
+                <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">
+                  <SiteImage
+                    src={item.image}
+                    alt={item.imageAlt}
+                    variant="avatar"
+                    className="h-12 w-12 shrink-0 overflow-hidden rounded-full"
+                    imgClassName="object-cover object-top"
+                  />
+                  <div>
+                    <p className="text-[13px] font-medium text-foreground">
+                      Client name
+                    </p>
+                    <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                      {item.project}
+                    </p>
+                  </div>
                 </figcaption>
               </figure>
             </Reveal>
