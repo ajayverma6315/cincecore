@@ -32,7 +32,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
   return (
     <header data-scrolled={scrolled} className="sticky top-0 z-50 bg-primary text-primary-foreground transition-colors duration-300">
-      <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] lg:px-0">
+      <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] xl:px-0">
         <a
           href="/"
           onClick={(e) => {

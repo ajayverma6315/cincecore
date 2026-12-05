@@ -23,6 +23,9 @@
   --deep: 222 60% 8%;
   --banner: 221 48% 15%;
   --radius: 0.75rem;
+  --section-space-mobile: 3.5rem;
+  --section-space-tablet: 4.5rem;
+  --section-space-desktop: 5.5rem;
   --font-display: "Unbounded", Arial, sans-serif;
   --font-heading: "Unbounded", Arial, sans-serif;
   --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
@@ -53,6 +56,19 @@
   --color-banner: hsl(var(--banner));
   --font-display: var(--font-display);
   --font-body: var(--font-body);
+}
+
+/* Shared vertical rhythm for homepage sections. */
+.section-space {
+  padding-block: var(--section-space-mobile);
+}
+
+@media (min-width: 768px) {
+  .section-space { padding-block: var(--section-space-tablet); }
+}
+
+@media (min-width: 1280px) {
+  .section-space { padding-block: var(--section-space-desktop); }
 }
 
 * {

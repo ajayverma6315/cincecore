@@ -5,22 +5,22 @@ import { SiteImage } from './SiteImage';
 export function HeroSection() {
   return (
     <section id="top" className="bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-16 pt-12 md:px-8 md:pt-16 lg:px-0 lg:pb-20">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:gap-y-12">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
+        <div className="grid gap-8 md:gap-10 lg:grid-cols-[1.05fr_1fr] lg:grid-rows-[1fr_auto] lg:gap-x-12 lg:gap-y-12">
           {/* Intro: Single-line H1, Copy, and CTA */}
           <div className="order-1 lg:col-start-1 lg:row-start-1">
             <h1 className="max-w-full font-display text-[clamp(2.25rem,10vw,4.875rem)] font-normal leading-[1.02] tracking-[-0.03em] text-foreground sm:text-[48px] lg:text-[45px] xl:text-[45px]">
               Interiors Designed Around the Way You Live in Jaipur
             </h1>
 
-            <p className="mt-8 max-w-[390px] text-[15px] leading-[1.7] text-muted-foreground lg:mt-16">
+            <p className="mt-5 max-w-[390px] text-[15px] leading-[1.7] text-muted-foreground lg:mt-8">
               We plan Jaipur homes around your family, your needs and how you use each room.
             </p>
 
             <button
               type="button"
               onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-              className="mt-7 inline-flex h-[46px] items-center justify-center bg-primary px-8 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+              className="mt-6 inline-flex h-[46px] items-center justify-center bg-primary px-8 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-deep"
             >
               Explore our work
             </button>

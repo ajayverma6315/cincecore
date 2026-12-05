@@ -30,7 +30,7 @@ const PREVIEW_REVIEWS = [
 export function TestimonialsSection() {
   return (
     <section className="cv-auto border-y border-white/10 bg-[#172f52]">
-      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-20 lg:px-0">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
         <Reveal>
           <p className="eyebrow text-primary">Client reviews · Demo preview</p>
           <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -43,9 +43,9 @@ export function TestimonialsSection() {
           </div>
         </Reveal>
 
-        <div className="mt-9 grid gap-4 md:grid-cols-3 md:gap-5">
+        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {PREVIEW_REVIEWS.map((item, index) => (
-            <Reveal key={item.project} delay={index * 0.08}>
+            <Reveal key={item.project} delay={index * 0.08} className={index === PREVIEW_REVIEWS.length - 1 ? 'md:col-span-2 lg:col-span-1' : ''}>
               <figure className="h-full rounded-[16px] border border-white/10 bg-white/5 p-6">
                 <div className="flex items-center justify-between">
                   <Quote className="h-5 w-5 text-primary" aria-hidden="true" />
@@ -53,7 +53,7 @@ export function TestimonialsSection() {
                     Demo text
                   </span>
                 </div>
-                <blockquote className="mt-5 text-[14px] leading-[1.75] text-foreground/90">
+                <blockquote className="mt-4 text-[14px] leading-[1.75] text-foreground/90">
                   “{item.quote}”
                 </blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-white/10 pt-4">

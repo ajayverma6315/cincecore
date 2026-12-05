@@ -24,7 +24,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
   return (
     <footer className="cv-auto bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 lg:px-0">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.35fr_0.85fr_0.95fr_1.2fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
             <img
@@ -32,7 +32,7 @@ export function Footer({ onNavigate }: FooterProps) {
               alt="Cinecore Interior Design — We design for the life inside the building."
               className="w-[240px] max-w-full rounded-[4px]"
             />
-            <p className="mt-6 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
+            <p className="mt-5 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
               Interior design for property developers and private clients. Every
               property type, every stage, considered in detail.
             </p>
@@ -40,7 +40,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <p className="eyebrow text-primary-foreground/60">Explore</p>
-            <nav className="mt-5 flex flex-col gap-3">
+            <nav className="mt-4 flex flex-col gap-3">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
@@ -82,7 +82,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div>
             <p className="eyebrow text-primary-foreground/60">Services</p>
-            <nav className="mt-5 flex flex-col gap-3">
+            <nav className="mt-4 flex flex-col gap-3">
               {FOOTER_SERVICE_LINKS.map((link) => (
                 <a
                   key={link.page}
@@ -101,13 +101,13 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <div className="col-span-2 lg:col-span-1">
             <p className="eyebrow text-primary-foreground/60">Newsletter</p>
-            <p className="mt-5 text-[13.5px] leading-[1.8] text-primary-foreground/75">
+            <p className="mt-4 text-[13.5px] leading-[1.8] text-primary-foreground/75">
               Sign up for our newsletter — new projects and studio notes, a few
               times a year.
             </p>
             <form
               onSubmit={handleSubmit}
-              className="mt-5 flex items-center gap-2 border-b border-primary-foreground/25 pb-2"
+              className="mt-4 flex items-center gap-2 border-b border-primary-foreground/25 pb-2"
             >
               <input
                 type="email"
@@ -134,7 +134,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-[12px] text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-primary-foreground/15 pt-6 text-[12px] text-primary-foreground/70 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Cinecore Interior Design. All rights reserved.</p>
           <div className="flex flex-wrap gap-6">
             <a

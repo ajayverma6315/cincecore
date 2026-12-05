@@ -3,7 +3,7 @@ import { Reveal } from './Reveal';
 export function StatementSection() {
   return (
     <section id="statement" className="bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-16 pt-2 md:px-8 lg:px-0">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
         <Reveal>
           <div className="mx-auto max-w-[840px] rounded-[24px] bg-white px-6 py-10 text-center sm:px-10 md:rounded-[28px] md:px-14 md:py-12">
             <h2 className="font-display text-[26px] font-semibold leading-[1.18] tracking-[-0.02em] text-foreground sm:text-[32px] md:text-[38px]">

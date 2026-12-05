@@ -44,12 +44,12 @@ export function BeforeAfterSection() {
 
   return (
     <section id="transformations" className="cv-auto bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-10 pt-14 md:px-8 md:pb-12 md:pt-16 lg:px-0">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
         <Reveal>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow text-primary/70">Transformations</p>
-              <h2 className="mt-5 max-w-[560px] font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
+              <h2 className="mt-4 max-w-[560px] font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
                 Before &amp; After
               </h2>
             </div>
@@ -60,7 +60,7 @@ export function BeforeAfterSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08} className="mt-10">
+        <Reveal delay={0.08} className="mt-8 md:mt-10">
           <div
             ref={containerRef}
             role="slider"

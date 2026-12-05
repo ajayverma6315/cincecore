@@ -34,7 +34,7 @@ export function ContactFaqSection() {
 
   return (
     <section id="contact" className="cv-auto bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 lg:px-0">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
         <Reveal>
           <div className="relative overflow-hidden rounded-[18px] bg-banner">
             <div className="absolute inset-0">
@@ -48,7 +48,7 @@ export function ContactFaqSection() {
 
             <div className="relative px-6 py-14 md:px-14 md:py-16">
               <p className="eyebrow text-primary-foreground/60">Enquiries</p>
-              <h2 className="mt-5 max-w-[560px] font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-primary-foreground md:text-[46px]">
+              <h2 className="mt-4 max-w-[560px] font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.02em] text-primary-foreground md:text-[46px]">
                 Let’s shape a home that feels like yours.
               </h2>
               <p className="mt-4 max-w-[420px] text-[14px] leading-[1.75] text-primary-foreground/70">
@@ -58,7 +58,7 @@ export function ContactFaqSection() {
 
               <form
                 onSubmit={handleSubmit}
-                className="mt-10 rounded-[18px] bg-white p-4 md:p-5"
+                className="mt-8 rounded-[18px] bg-white p-4 md:p-5"
               >
                 <div className="grid gap-3 md:grid-cols-3">
                   <input
@@ -122,16 +122,16 @@ export function ContactFaqSection() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.08} className="mt-16">
+        <Reveal delay={0.08} className="mt-12 md:mt-16">
           <p className="eyebrow text-primary/70">FAQ</p>
-          <h2 className="mt-5 max-w-[560px] font-body text-[30px] font-medium leading-[1.14] tracking-[-0.02em] text-foreground md:text-[40px]">
+          <h2 className="mt-4 max-w-[560px] font-body text-[30px] font-medium leading-[1.14] tracking-[-0.02em] text-foreground md:text-[40px]">
             A few things you might be wondering.
           </h2>
 
-          <div className="mt-10">
+          <div className="mt-8 md:mt-10">
             {HOME_FAQS.map((item) => (
               <details key={item.q} className="group border-b border-primary/20">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left font-body text-[18px] font-normal text-foreground md:text-[21px]">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-body md:py-6 text-[18px] font-normal text-foreground md:text-[21px]">
                   <span>{item.q}</span>
                   <Plus className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45" />
                 </summary>

@@ -10,12 +10,12 @@ interface ServicesSectionProps {
 export function ServicesSection({ onNavigate }: ServicesSectionProps) {
   return (
     <section id="services" className="cv-auto bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-24 md:px-8 lg:px-0">
+      <div className="section-space mx-auto max-w-[1240px] px-5 md:px-8 xl:px-0">
         <Reveal>
           <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="eyebrow text-primary/70">What we do</p>
-              <h2 className="mt-5 max-w-[560px] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
+              <h2 className="mt-4 max-w-[560px] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
                 We design your home to look modern and feel good.
               </h2>
             </div>
@@ -39,9 +39,9 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
+        <div className="mt-8 grid gap-4 md:mt-10 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
           {SERVICES.map((service, idx) => (
-            <Reveal key={service.title} delay={idx * 0.08}>
+            <Reveal key={service.title} delay={idx * 0.08} className={idx === SERVICES.length - 1 ? 'md:col-span-2 lg:col-span-1' : ''}>
               <a
                 href={`/${service.pageId}-interior-design`}
                 onClick={(event) => {
@@ -59,7 +59,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                     className="aspect-[16/10] w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
                   />
                 </div>
-                <div className="flex flex-1 flex-col p-8">
+                <div className="flex flex-1 flex-col p-6 md:p-7">
                   <div className="flex items-start justify-between">
                     <span className="font-display text-[13px] tracking-[0.1em] text-primary/50">
                       {service.index}
@@ -68,7 +68,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
                     </span>
                   </div>
-                  <h3 className="mt-8 font-display text-[24px] font-light leading-tight text-foreground">
+                  <h3 className="mt-6 font-display text-[24px] font-light leading-tight text-foreground">
                     {service.title}
                   </h3>
                   <p className="mt-3 text-[13.5px] leading-[1.75] text-muted-foreground">
