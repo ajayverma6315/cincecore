@@ -1,41 +1,60 @@
-import { TESTIMONIALS } from '../data/atelierData';
+import { Quote } from 'lucide-react';
 import { Reveal } from './Reveal';
-import { SiteImage } from './SiteImage';
+
+const PREVIEW_REVIEWS = [
+  {
+    quote:
+      'Seeing the room plan made it easier to decide what to keep and what to change.',
+    project: 'Home interior · Jaipur',
+  },
+  {
+    quote:
+      'The design choices felt right for our home and the way we use each room.',
+    project: '2 BHK home · Jaipur',
+  },
+  {
+    quote:
+      'The drawings gave us a clear plan to share with our contractor.',
+    project: 'Room design · Jaipur',
+  },
+] as const;
 
 export function TestimonialsSection() {
   return (
-    <section className="cv-auto bg-secondary">
-      <div className="mx-auto max-w-[1240px] px-5 pb-20 pt-10 md:px-8 md:pt-12 lg:px-0">
+    <section className="cv-auto border-y border-white/10 bg-[#172f52]">
+      <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-20 lg:px-0">
         <Reveal>
-          <p className="eyebrow text-primary/70">Client stories</p>
-          <h2 className="mt-5 max-w-[560px] font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
-            What our clients say.
-          </h2>
+          <p className="eyebrow text-primary">Client reviews · Demo preview</p>
+          <div className="mt-4 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <h2 className="max-w-[600px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[42px]">
+              A few words from our clients.
+            </h2>
+            <p className="max-w-[420px] text-[13px] leading-[1.7] text-muted-foreground">
+              Sample text for layout preview. We’ll replace it with approved client reviews.
+            </p>
+          </div>
         </Reveal>
 
-        <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {TESTIMONIALS.map((item, idx) => (
-            <Reveal key={item.name} delay={idx * 0.08}>
-              <figure className="flex h-full flex-col justify-between rounded-[16px] bg-white p-6 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1.5 hover:shadow-[0_28px_60px_-32px_rgba(11,85,117,0.45)]">
-                <blockquote className="text-[13.5px] leading-[1.75] text-foreground/85">
+        <div className="mt-9 grid gap-4 md:grid-cols-3 md:gap-5">
+          {PREVIEW_REVIEWS.map((item, index) => (
+            <Reveal key={item.project} delay={index * 0.08}>
+              <figure className="h-full rounded-[16px] border border-white/10 bg-white/5 p-6">
+                <div className="flex items-center justify-between">
+                  <Quote className="h-5 w-5 text-primary" aria-hidden="true" />
+                  <span className="rounded-full border border-white/15 px-2.5 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                    Demo text
+                  </span>
+                </div>
+                <blockquote className="mt-5 text-[14px] leading-[1.75] text-foreground/90">
                   “{item.quote}”
                 </blockquote>
-                <figcaption className="mt-6 flex items-center gap-3 border-t border-primary/10 pt-4">
-                  <SiteImage
-                    src={item.image}
-                    alt={item.imageAlt}
-                    variant="avatar"
-                    imgClassName="object-top"
-                    className="h-10 w-10 shrink-0 overflow-hidden rounded-full"
-                  />
-                  <div>
-                    <p className="text-[13px] font-medium text-foreground">
-                      {item.name}
-                    </p>
-                    <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
-                      {item.role}
-                    </p>
-                  </div>
+                <figcaption className="mt-6 border-t border-white/10 pt-4">
+                  <p className="text-[13px] font-medium text-foreground">
+                    Client name
+                  </p>
+                  <p className="mt-1 text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                    {item.project}
+                  </p>
                 </figcaption>
               </figure>
             </Reveal>
