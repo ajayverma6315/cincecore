@@ -13,6 +13,7 @@ import { PortfolioSection } from './components/PortfolioSection';
 import { ProcessSection } from './components/ProcessSection';
 import { AboutBannerSection } from './components/AboutBannerSection';
 import { BeforeAfterSection } from './components/BeforeAfterSection';
+import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactFaqSection } from './components/ContactFaqSection';
 import { PageFaqSection } from './components/PageFaqSection';
 import { Footer } from './components/Footer';
@@ -260,6 +261,7 @@ export default function App() {
             <ProcessSection />
             <AboutBannerSection />
             <BeforeAfterSection />
+            <TestimonialsSection />
             <ContactFaqSection />
           </main>
           <Footer onNavigate={handleNavigate} />
