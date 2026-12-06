@@ -11,7 +11,7 @@ export function CookiePolicyPage({ onNavigate }: CookiePolicyPageProps) {
   const siteUrl =
     typeof window !== 'undefined'
       ? window.location.origin
-      : 'https://atelierverde.com';
+      : 'https://cinecoreinteriordesign.in';
 
   return (
     <div className="bg-secondary">
@@ -30,12 +30,12 @@ export function CookiePolicyPage({ onNavigate }: CookiePolicyPageProps) {
           Cookie Policy
         </h1>
         <p className="mt-3 text-[13px] text-muted-foreground">
-          Last Updated: November 28, 2026
+          Last Updated: December 6, 2026
         </p>
 
         <div className="mt-10 space-y-8 rounded-[18px] bg-white p-7 md:p-11">
           <p className="border-b border-primary/10 pb-6 text-[14.5px] leading-[1.8] text-muted-foreground">
-            This Cookie Policy explains how Atelier Verde uses cookies and
+            This Cookie Policy explains how Cinecore uses cookies and
             similar browser storage technologies when you visit our website.
           </p>
 
@@ -56,28 +56,12 @@ export function CookiePolicyPage({ onNavigate }: CookiePolicyPageProps) {
               2. How We Use Cookies
             </h2>
             <p className="mt-2.5 text-[14.5px] leading-[1.8] text-muted-foreground">
-              Atelier Verde uses a minimal set of browser technologies strictly
-              needed to operate the site:
+              Cinecore does not currently use analytics or advertising cookies
+              or intentionally store visitor information in browser storage.
             </p>
-            <ul className="mt-3 list-disc space-y-2.5 pl-5 text-[14.5px] leading-[1.8] text-muted-foreground">
-              <li>
-                <span className="font-medium text-foreground">
-                  Essential Cookies &amp; Storage:
-                </span>{' '}
-                Required for core navigation, page routing, and keeping enquiry
-                and newsletter form submissions working smoothly in your browser.
-              </li>
-              <li>
-                <span className="font-medium text-foreground">
-                  Preference Storage:
-                </span>{' '}
-                Used locally in your browser to retain enquiry or subscription
-                confirmations and interface states during your visit.
-              </li>
-            </ul>
             <p className="mt-3 text-[13.5px] leading-[1.7] text-muted-foreground">
-              Atelier Verde does not currently run third-party advertising,
-              cross-site marketing trackers, or behavioural profiling cookies.
+              The website does not currently use cross-site marketing trackers or
+              behavioural profiling tools.
             </p>
           </section>
 
@@ -86,11 +70,11 @@ export function CookiePolicyPage({ onNavigate }: CookiePolicyPageProps) {
               3. Third-Party Cookies
             </h2>
             <p className="mt-2.5 text-[14.5px] leading-[1.8] text-muted-foreground">
-              Some external resources loaded by the website—such as web font
-              providers (Google Fonts) or external social links you choose to
-              visit (Instagram, Pinterest, LinkedIn)—operate independently and
-              may set their own cookies or process standard technical request
-              data.
+              Google Fonts provides the typefaces used on this website. When
+              you submit the contact form, your details are sent to FormSubmit
+              for delivery to Cinecore. The newsletter form opens an email
+              draft; your request is sent only if you choose to send it.
+              External social links open services that operate independently.
             </p>
             <p className="mt-3 text-[14.5px] leading-[1.8] text-muted-foreground">
               Third-party providers are responsible for their own cookie and
@@ -103,15 +87,12 @@ export function CookiePolicyPage({ onNavigate }: CookiePolicyPageProps) {
               4. Managing Cookies
             </h2>
             <p className="mt-2.5 text-[14.5px] leading-[1.8] text-muted-foreground">
-              You can manage, clear, or disable cookies and browser storage at
-              any time through your browser settings.
+              You can manage or block cookies through your browser settings. Blocking
+              external resources may affect how some parts of the site load.
             </p>
             <p className="mt-3 text-[14.5px] leading-[1.8] text-muted-foreground">
-              Please note that disabling essential storage or cookies may affect
-              the functionality or performance of certain interactive features
-              on the website. Where required by applicable law, we will provide
-              appropriate cookie consent and preference controls if optional
-              analytics or marketing tools are introduced in the future.
+              If Cinecore adds analytics or marketing cookies, this policy will be
+              updated and any required preference controls will be provided.
             </p>
           </section>
 
