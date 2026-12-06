@@ -11,7 +11,7 @@ export function DisclaimerPage({ onNavigate }: DisclaimerPageProps) {
   const siteUrl =
     typeof window !== 'undefined'
       ? window.location.origin
-      : 'https://atelierverde.com';
+      : 'https://cinecoreinteriordesign.in';
 
   return (
     <div className="bg-secondary">
@@ -30,13 +30,13 @@ export function DisclaimerPage({ onNavigate }: DisclaimerPageProps) {
           Disclaimer
         </h1>
         <p className="mt-3 text-[13px] text-muted-foreground">
-          Last Updated: November 28, 2026
+          Last Updated: December 6, 2026
         </p>
 
         <div className="mt-10 space-y-8 rounded-[18px] bg-white p-7 md:p-11">
           <div className="space-y-2 border-b border-primary/10 pb-6 text-[14.5px] leading-[1.8] text-muted-foreground">
             <p className="font-medium text-foreground">
-              Welcome to Atelier Verde.
+              Welcome to Cinecore.
             </p>
             <p>
               The information provided on this website is for general
@@ -50,9 +50,8 @@ export function DisclaimerPage({ onNavigate }: DisclaimerPageProps) {
               1. General Information
             </h2>
             <p className="mt-2.5 text-[14.5px] leading-[1.8] text-muted-foreground">
-              Atelier Verde provides information about interior design services,
-              design concepts, project inspiration, and related professional
-              offerings.
+              Cinecore provides information about interior and exterior design
+              services, design ideas, and project inspiration.
             </p>
             <p className="mt-3 text-[14.5px] leading-[1.8] text-muted-foreground">
               While we make reasonable efforts to keep the information accurate
@@ -102,7 +101,7 @@ export function DisclaimerPage({ onNavigate }: DisclaimerPageProps) {
               for additional information.
             </p>
             <p className="mt-3 text-[14.5px] leading-[1.8] text-muted-foreground">
-              Atelier Verde does not control or guarantee the accuracy,
+              Cinecore does not control or guarantee the accuracy,
               availability, or content of external websites. Visiting
               third-party websites is at your own discretion.
             </p>
@@ -113,7 +112,7 @@ export function DisclaimerPage({ onNavigate }: DisclaimerPageProps) {
               5. Limitation of Liability
             </h2>
             <p className="mt-2.5 text-[14.5px] leading-[1.8] text-muted-foreground">
-              To the extent permitted by applicable law, Atelier Verde shall not
+              To the extent permitted by applicable law, Cinecore shall not
               be held responsible for any loss or damage arising from reliance
               on general information published on this website or from the use
               of external websites linked from it.
