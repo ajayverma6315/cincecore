@@ -8,19 +8,19 @@ interface TermsPageProps {
 const SECTIONS = [
   {
     title: '1. Scope of Services',
-    body: 'Atelier Verde provides interior architecture, concept design, technical drawing packages, procurement and styling services for residential developers and private clients. The exact deliverables, programme and fees for each commission are confirmed in a written project proposal before work begins.',
+    body: 'Cinecore provides interior and exterior design services based on your needs. Your written proposal lists the agreed rooms or areas, design work, drawings, fees, and any estimated timeline. Construction is carried out separately by your contractor.',
   },
   {
     title: '2. Fees & Payment',
-    body: 'Design stages are billed at fixed milestone intervals outlined in your proposal. Procurement items, bespoke joinery and third-party supplier orders require cleared payment prior to order placement. All fees are exclusive of applicable local taxes unless stated otherwise.',
+    body: 'Project fees and payment timing are shared in the written proposal before work begins. Any change to the agreed work or fee is discussed and confirmed in writing before it starts.',
   },
   {
-    title: '3. Intellectual Property',
-    body: 'All concept boards, drawings, specifications and schedules created by Atelier Verde remain the intellectual property of the studio until final fees are settled, after which clients hold a licence to use them strictly for the named property or development.',
+    title: '3. Design Materials',
+    body: 'Your written proposal will state how the plans, drawings, and other design materials created for your project may be used.',
   },
   {
     title: '4. Client & Site Responsibilities',
-    body: 'Clients and appointed contractors are responsible for verifying site dimensions, structural conditions and statutory approvals prior to fabrication or installation. Programme dates depend on timely feedback and unobstructed site access.',
+    body: 'Please provide accurate project details and arrange site access when needed. Your contractor is responsible for checking site dimensions and conditions before construction. Construction work is handled separately from Cinecore’s design services.',
   },
   {
     title: '5. Contact',
@@ -46,7 +46,7 @@ export function TermsPage({ onNavigate }: TermsPageProps) {
           Terms &amp; Conditions
         </h1>
         <p className="mt-3 text-[13px] text-muted-foreground">
-          Last updated: November 2026
+          Last updated: December 6, 2026
         </p>
 
         <div className="mt-10 space-y-8 rounded-[18px] bg-white p-7 md:p-11">
