@@ -160,7 +160,7 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   privacy: { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
   disclaimer: { title: 'Disclaimer | Cinecore Interior Design', description: 'Read the website and design information disclaimer for Cinecore Interior Design.' },
   cookies: { title: 'Cookie Policy | Cinecore Interior Design', description: 'Read how this website uses cookies and similar browser technologies.' },
-  '1bhk': { title: 'Design Your Dream 1BHK Flat with Expert Designers', description: 'Transform your compact 1BHK flat with custom layouts, modular wardrobes, and transparent pricing. Book a free interior design consultation today.' },
+  '1bhk': { title: 'Design Your Dream 1BHK Flat with Expert Interior Designers', description: 'Transform your compact 1BHK flat with custom layouts, modular wardrobes, and transparent pricing. Book a free interior design consultation today.' },
   '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 2 BHK home in Jaipur with practical room layouts and interior design choices for your family.' },
   '3bhk': { title: '3 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
   '4bhk': { title: '4 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 4 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
