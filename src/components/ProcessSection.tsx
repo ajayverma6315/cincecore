@@ -54,10 +54,10 @@ export function ProcessSection() {
         <Reveal className="mx-auto max-w-[980px] text-center">
           <p className="eyebrow text-primary/70">How we work</p>
           <h2 className="mt-4 font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
-            Our interior design process for homes in Jaipur.
+            How We Plan Home Interiors in Jaipur
           </h2>
           <p className="mx-auto mt-4 max-w-[580px] text-[15px] leading-[1.8] text-muted-foreground md:text-[16px]">
-            We learn how your family uses each room, plan the interiors around your needs, and share the final drawings with your contractor after you approve the design.
+            We start by learning how your family uses each room. Then we plan the layouts, review design choices with you and share the final drawings after your approval.
           </p>
         </Reveal>
 
