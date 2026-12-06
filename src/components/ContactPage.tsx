@@ -55,6 +55,8 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const honeypot = new FormData(e.currentTarget).get('_honey');
+    if (typeof honeypot === 'string' && honeypot.trim()) return;
     if (!/^[6-9]\d{9}$/.test(form.phone)) {
       e.currentTarget.querySelector<HTMLInputElement>('#contact-phone')?.reportValidity();
       return;
@@ -62,6 +64,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     setStatus('sending');
     try {
       await sendFormSubmission({
+        _honey: '',
         _subject: `New Cinecore enquiry from ${form.firstName} ${form.lastName}`,
         name: `${form.firstName} ${form.lastName}`,
         email: form.email,
@@ -100,6 +103,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </p>
 
               <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+                <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="contact-website">Leave this field empty</label>
+                  <input id="contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
                     <label
