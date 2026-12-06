@@ -8,11 +8,11 @@ interface PrivacyPageProps {
 const SECTIONS = [
   {
     title: '1. Information We Collect',
-    body: 'When you submit a project enquiry, contact form or newsletter signup on Cinecore, we collect only the details you provide — such as your name, email address, phone number and brief notes about your property.',
+    body: 'When you submit a project enquiry or contact form, we collect the details you provide, such as your name, email address, phone number and notes about your property. The newsletter form opens an email draft; we receive your email address only if you choose to send that message.',
   },
   {
     title: '2. How We Use Your Details',
-    body: 'We use your contact details to respond to your enquiry or send studio updates if you subscribe. FormSubmit processes contact form and newsletter entries and forwards them to our inbox. We do not sell or rent your personal information.',
+    body: 'We use your contact details to respond to your enquiry. FormSubmit processes contact form entries and forwards them to our inbox. Newsletter requests reach us only if you send the email draft opened by the website. We do not sell or rent your personal information.',
   },
   {
     title: '3. Data Storage & Retention',
@@ -46,7 +46,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
           Privacy Policy
         </h1>
         <p className="mt-3 text-[13px] text-muted-foreground">
-          Last updated: November 2026
+          Last updated: December 6, 2026
         </p>
 
         <div className="mt-10 space-y-8 rounded-[18px] bg-white p-7 md:p-11">
