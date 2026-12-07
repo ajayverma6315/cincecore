@@ -208,21 +208,21 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     phases: [
       {
         step: 'Phase 01',
-        weeks: 'Weeks 1 – 2',
-        title: 'Laser measure & compact zoning',
-        detail: 'Exact site survey, furniture scaling, storage audit and 3D mood sign-off.',
+        weeks: 'Weeks 1–2',
+        title: 'Site Measurement, 3D Design & BOQ Sign-Off',
+        detail: 'We measure every room, plan furniture placement, finalise finishes and approve your 3D design and itemised Bill of Quantities (BOQ) before work begins.',
       },
       {
         step: 'Phase 02',
-        weeks: 'Weeks 3 – 5',
-        title: 'Factory millwork & site prep',
-        detail: 'Electrical/plumbing adjustments on site while modular joinery is precision-cut off-site.',
+        weeks: 'Weeks 3–5',
+        title: 'Factory Production & On-Site Work',
+        detail: 'Electrical, plumbing and false ceiling work progresses on-site while your modular kitchen and wardrobes are manufactured at the factory.',
       },
       {
         step: 'Phase 03',
-        weeks: 'Weeks 6 – 8',
-        title: 'Installation & snag-free handover',
-        detail: 'Hardware calibration, soft furnishings placement, lighting check and keys returned.',
+        weeks: 'Weeks 6–9',
+        title: 'Installation, Quality Check & Handover',
+        detail: 'Furniture installation, hardware checks, lighting setup and final finishing are completed before a quality inspection and deep-clean handover.',
       },
     ],
     proofQuote: {
@@ -236,16 +236,16 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     },
     faqs: [
       {
-        q: 'Can you finish a 1 BHK without making the living room feel boxed in?',
-        a: 'Yes. We avoid heavy partitions, keep storage flush along perimeter walls, and use low-profile furniture with open leg silhouettes so natural light travels wall-to-wall.',
+        q: 'Can you design a 1 BHK without making the living room feel cramped?',
+        a: 'Yes. We use space-saving furniture, smart storage, and open layouts to keep your living room comfortable without blocking natural light or movement.',
       },
       {
-        q: 'Is modular factory cabinetry better than full on-site carpentry for 1 BHK?',
-        a: 'Factory-pressed carcasses give cleaner edge-banding, tighter 2mm gaps and cut on-site dust and noise by more than half — crucial in occupied apartment buildings.',
+        q: 'Is factory-made modular cabinetry better than on-site carpentry for a 1 BHK?',
+        a: 'Factory-made modular cabinetry offers consistent finishes, precise fitting, and faster installation. It also helps reduce on-site dust and disruption compared with extensive on-site carpentry.',
       },
       {
-        q: 'Do you design 1 BHK units specifically for rental yield or Airbnb?',
-        a: 'Yes. For investor units we specify stain-resistant upholstery, hard-wearing quartz surfaces and timeless neutral styling that photographs sharply and attracts higher monthly rent.',
+        q: 'Can you design a 1 BHK specifically for rental income or Airbnb?',
+        a: 'Yes. We focus on durable materials, easy-to-maintain finishes, and practical furniture that keep the space guest-ready and simple to reset between stays.',
       },
     ],
   },
