@@ -102,7 +102,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-navigation"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-primary-foreground/25 px-3 text-[12px] font-medium lg:hidden"
+            className="inline-flex h-12 w-12 items-center justify-center gap-2 rounded-full border border-primary-foreground/25 text-[12px] font-medium lg:hidden"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
