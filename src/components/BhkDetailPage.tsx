@@ -229,6 +229,11 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     0{idx + 1}
                   </span>
                   <div>
+                    {row.title && (
+                      <h3 className="mb-4 font-display text-[18px] font-semibold leading-[1.25] text-foreground">
+                        {row.title}
+                      </h3>
+                    )}
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                       Common pitfall
                     </p>
