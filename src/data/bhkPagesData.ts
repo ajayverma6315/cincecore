@@ -59,7 +59,7 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     id: '1bhk',
     badge: '1 BHK Compact Residence',
     shortName: '1 BHK',
-    heroTitle: 'Make every square foot work twice as hard — without feeling crowded.',
+    heroTitle: '1BHK Flat Interior Design',
     heroSubtitle:
       'Purpose-built layouts, flush floor-to-ceiling storage and warm daylight palettes that turn compact 1 BHK apartments into airy, high-function homes.',
     primaryCta: 'Book free 1 BHK layout review',
