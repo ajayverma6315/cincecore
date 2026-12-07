@@ -17,6 +17,7 @@ import { TestimonialsSection } from './components/TestimonialsSection';
 import { ContactFaqSection } from './components/ContactFaqSection';
 import { PageFaqSection } from './components/PageFaqSection';
 import { Footer } from './components/Footer';
+import { NotFoundPage } from './components/NotFoundPage';
 
 const ContactPage = lazy(() =>
   import('./components/ContactPage').then((m) => ({ default: m.ContactPage })),
@@ -86,6 +87,7 @@ const PAGE_PATHS: Record<PageRoute, string> = {
   kitchen: '/kitchen-interior-design',
   bathroom: '/bathroom-interior-design',
   bedroom: '/bedroom-interior-design',
+  notfound: '/404.html',
 };
 
 function isBhkPage(page: PageRoute): page is '1bhk' | '2bhk' | '3bhk' | '4bhk' {
@@ -124,7 +126,8 @@ function getPageFromLocation(pathname?: string, hash?: string): PageRoute {
     hash ?? (typeof window === 'undefined' ? '' : window.location.hash);
   const path = currentPath.replace(/\/+$/, '') || '/';
   const match = Object.entries(PAGE_PATHS).find(([, routePath]) => routePath === path);
-  return (match?.[0] as PageRoute | undefined) ?? getPageFromHash(currentHash);
+  if (match) return match[0] as PageRoute;
+  return path === '/' ? getPageFromHash(currentHash) : 'notfound';
 }
 
 const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
@@ -167,6 +170,7 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   kitchen: { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
   bathroom: { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Explore bathroom design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
   bedroom: { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Explore bedroom interior design in Jaipur, with layouts and details planned around how you use the room.' },
+  notfound: { title: 'Page not found | Cinecore', description: 'The page you are looking for could not be found.' },
 };
 
 export default function App() {
@@ -264,6 +268,11 @@ export default function App() {
             <TestimonialsSection />
             <ContactFaqSection />
           </main>
+          <Footer onNavigate={handleNavigate} />
+        </>
+      ) : currentPage === 'notfound' ? (
+        <>
+          <NotFoundPage />
           <Footer onNavigate={handleNavigate} />
         </>
       ) : (
