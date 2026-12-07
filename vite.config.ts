@@ -10,8 +10,7 @@ export default defineConfig(() => {
     plugins: [
       react(),
       tailwindcss(),
-      // Automatically converts newly added .png/.jpg/.jpeg images in
-      // public/images and src/assets/images into .webp during dev and build.
+      // Converts uploaded raster images in the site image folders to WebP under 3 MiB.
       {
         name: 'auto-convert-webp',
         async buildStart() {
@@ -26,7 +25,7 @@ export default defineConfig(() => {
           for (const dir of watchDirs) {
             if (fs.existsSync(dir)) {
               const watcher = fs.watch(dir, (_event, filename) => {
-                if (filename && /\.(png|jpe?g)$/i.test(filename)) {
+                if (filename && /\.(png|jpe?g|gif|avif|tiff?|bmp|webp)$/i.test(filename)) {
                   void convertImagesToWebp(__dirname);
                 }
               });
