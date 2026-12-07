@@ -466,7 +466,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                           : 'border border-primary/25 bg-white text-primary hover:border-primary hover:bg-secondary'
                       }`}
                     >
-                      <span>Select {pkg.name}</span>
+                      <span>{bhkId === '1bhk' ? `Choose ${pkg.name}` : `Select ${pkg.name}`}</span>
                       <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
