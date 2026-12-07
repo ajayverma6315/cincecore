@@ -14,8 +14,7 @@ interface HeaderProps {
 export function Header({ currentPage, onNavigate }: HeaderProps) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const isHomePage = currentPage === 'home';
-  const hasMobileGlass = isHomePage || currentPage === '1bhk';
+
 
   useEffect(() => {
     const updateScrolled = () => setScrolled(window.scrollY > 16);
@@ -33,7 +32,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header data-scrolled={scrolled} className={`sticky top-0 z-50 text-primary-foreground transition-[background-color,backdrop-filter] duration-300 ${hasMobileGlass ? "border-b border-primary-foreground/20 bg-primary/70 backdrop-blur-[32px] lg:border-b-0 lg:bg-primary lg:backdrop-blur-none" : "bg-primary"} ${isHomePage && scrolled ? "lg:border-b lg:border-primary-foreground/10 lg:bg-primary/75 lg:backdrop-blur-md" : ""}`}>
+    <header data-scrolled={scrolled} className={`sticky top-0 z-50 text-primary-foreground transition-[background-color,backdrop-filter] duration-300 ${scrolled ? "border-b border-primary-foreground/20 bg-primary/70 backdrop-blur-[32px]" : "bg-primary"}`}>
       <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] xl:px-0">
         <a
           href="/"
@@ -111,7 +110,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
       </div>
 
       {open && (
-        <div id="mobile-navigation" className={`border-t border-primary-foreground/15 px-5 pb-6 pt-4 lg:hidden ${hasMobileGlass ? "bg-primary/75 backdrop-blur-[32px]" : "bg-primary"}`}>
+        <div id="mobile-navigation" className="border-t border-primary-foreground/15 bg-primary/75 px-5 pb-6 pt-4 backdrop-blur-[32px] lg:hidden">
           <nav className="flex flex-col">
             {NAV_LINKS.map((link) => (
               <a
