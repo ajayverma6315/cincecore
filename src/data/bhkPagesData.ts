@@ -37,7 +37,7 @@ export interface BhkPageConfig {
   detailImageAlt: string;
   metrics: { label: string; value: string }[];
   trustCaption: string;
-  painPoints: { mistake: string; solution: string; detail?: string }[];
+  painPoints: { title: string; mistake: string; solution: string; detail: string }[];
   rooms: BhkRoomSpec[];
   packages: BhkPackage[];
   phases: { step: string; weeks: string; title: string; detail: string }[];
@@ -75,17 +75,22 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     trustCaption: 'Fixed Pricing · Clutter-Free Layouts · Quality-Checked Handover',
     painPoints: [
       {
+        title: '01. Furniture & Walking Space',
         mistake: 'Oversized sofas and bulky cupboards leave little room to move around.',
         solution: 'Furniture that fits, storage that works.',
-        detail: 'We plan furniture around your room size and use smart built-in storage to keep your home open and comfortable.',
+        detail: 'We plan furniture around your room size and add smart built-in storage to keep the space open and comfortable.',
       },
       {
-        mistake: 'No dedicated spot for remote work or luggage.',
-        solution: 'Fold-away desk niche & full-height lofted wardrobe cabinetry.',
+        title: '02. Work & Storage',
+        mistake: 'No dedicated space for working from home or storing luggage.',
+        solution: 'Compact workspaces and smarter wardrobe storage.',
+        detail: 'We integrate fold-away desks and overhead wardrobe storage without taking up valuable floor space.',
       },
       {
-        mistake: 'Single harsh ceiling light making rooms feel flat and small.',
-        solution: 'Three-layer warm lighting (ambient, task & cove) to stretch depth.',
+        title: '03. Lighting & Ambience',
+        mistake: 'A single harsh ceiling light makes rooms feel flat and smaller.',
+        solution: 'Layered lighting that brings depth and warmth.',
+        detail: 'We combine ambient, task and cove lighting to create a more inviting and spacious feel.',
       },
     ],
     rooms: [
