@@ -486,16 +486,21 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <p className="eyebrow text-primary-foreground/65">
-                    Predictable execution
+                    {bhkId === '1bhk' ? 'A clear plan from start to finish' : 'Predictable execution'}
                   </p>
                   <h2 className="mt-4 max-w-[620px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-white md:text-[42px]">
-                    Plan your {page.shortName} timeline from concept to handover.
+                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey, From First Measurements to Final Handover' : `Plan your ${page.shortName} timeline from concept to handover.`}
                   </h2>
+                  {bhkId === '1bhk' && (
+                    <p className="mt-4 max-w-[620px] text-[14px] leading-[1.7] text-primary-foreground/80">
+                      Whether you're starting with a newly handed-over apartment or renovating an existing home, we plan the work around your property's condition and requirements.
+                    </p>
+                  )}
                 </div>
 
                 <div>
                   <p className="text-[11.5px] font-medium uppercase tracking-[0.14em] text-primary-foreground/75">
-                    Your property stage
+                    {bhkId === '1bhk' ? 'Your property stage' : 'Your property stage'}
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {PROPERTY_STAGES.map((stage) => {
@@ -516,6 +521,13 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                       );
                     })}
                   </div>
+                  {bhkId === '1bhk' && (
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>New Handover / Bare Shell:</strong> Layout planning and modular interior installation</p>
+                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>Full Home Renovation:</strong> Dismantling, civil updates and complete redesign</p>
+                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>Developer Show Flat:</strong> Turnkey styling and furnishing for property presentation</p>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -541,6 +553,16 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </div>
                 ))}
               </div>
+              {bhkId === '1bhk' && (
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-primary transition-colors hover:bg-white/90"
+                >
+                  <span>Book Your Free Site Visit &amp; Measurement</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              )}
             </div>
           </div>
         </section>
@@ -588,7 +610,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   {page.shortName} Questions
                 </p>
                 <h2 className="mt-3 font-display text-[28px] font-semibold leading-tight text-foreground md:text-[34px]">
-                  Before you book your call.
+                  {bhkId === '1bhk' ? 'Before You Book Your Call.' : 'Before you book your call.'}
                 </h2>
 
                 <div className="mt-6 divide-y divide-primary/15 rounded-[20px] bg-white px-6 md:px-8">
