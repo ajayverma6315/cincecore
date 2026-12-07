@@ -63,6 +63,15 @@ export default defineConfig(() => {
 
           const sitemap = fs.readFileSync(sitemapPath, 'utf8');
           const appHtml = fs.readFileSync(appHtmlPath, 'utf8');
+          const notFoundHtml = appHtml
+            .replace(/<title>[^<]*<\\/title>/, '<title>Page not found | Cinecore</title>')
+            .replace(/(<meta\\s+name="robots"\\s+content=")[^"]+(")/, '$1noindex, follow$2')
+            .replace(/(<meta\\s+name="description"\\s+content=")[^"]+(")/, '$1The page you are looking for could not be found.$2')
+            .replace(/(<link rel="canonical" href=")[^"]+(" \\/>)/, '$1https://cinecoreinteriordesign.in/404.html$2')
+            .replace(/(property="og:title"\\s+content=")[^"]+(")/, '$1Page not found | Cinecore$2')
+            .replace(/(property="og:url" content=")[^"]+(")/, '$1https://cinecoreinteriordesign.in/404.html$2')
+            .replace(/(name="twitter:title"\\s+content=")[^"]+(")/, '$1Page not found | Cinecore$2');
+          fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
           const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
           const baseOrigin = new URL(sitemapUrls[0] ?? 'https://cinecoreinteriordesign.in/').origin;
           const routeUrls = [...new Set([
