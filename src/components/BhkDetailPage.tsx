@@ -14,6 +14,7 @@ import {
 import { BHK_IDS, BHK_PAGES, type BhkId } from '../data/bhkPagesData';
 import { Reveal } from './Reveal';
 import { SiteImage } from './SiteImage';
+import { BhkWrittenGuide } from './BhkWrittenGuide';
 
 interface BhkDetailPageProps {
   bhkId: BhkId;
@@ -646,6 +647,8 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
             </div>
           </div>
         </section>
+
+        {bhkId === '1bhk' && <BhkWrittenGuide onNavigate={onNavigate} />}
       </main>
 
       {/* Mobile Sticky Bottom CRO Bar */}
