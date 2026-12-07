@@ -14,7 +14,7 @@ export function ContactFaqSection() {
     interest: '',
     message: '',
   });
-  const [status, setStatus] = useState<'idle' | 'draft'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
   const handleField =
     (field: keyof typeof form) =>
@@ -22,14 +22,38 @@ export function ContactFaqSection() {
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Project enquiry — ${form.interest}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nInterested in: ${form.interest}\n\n${form.message}`,
-    );
-    window.location.href = `mailto:Kajay005005@gmail.com?subject=${subject}&body=${body}`;
-    setStatus('draft');
+    const formElement = e.currentTarget;
+    const honeypot = new FormData(formElement).get('_honey');
+    if (typeof honeypot === 'string' && honeypot.trim()) return;
+
+    setStatus('sending');
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/Kajay005005@gmail.com', {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          _honey: '',
+          _subject: `Home enquiry — ${form.interest}`,
+          name: form.name,
+          email: form.email,
+          interest: form.interest,
+          message: form.message,
+        }),
+      });
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.success === false || result?.success === 'false') {
+        throw new Error('Form submission failed.');
+      }
+      setStatus('sent');
+      setForm({ name: '', email: '', interest: '', message: '' });
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -60,6 +84,10 @@ export function ContactFaqSection() {
                 onSubmit={handleSubmit}
                 className="mt-8 rounded-[18px] bg-white p-4 md:p-5"
               >
+                <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+                  <label htmlFor="home-contact-website">Leave this field empty</label>
+                  <input id="home-contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="grid gap-3 md:grid-cols-3">
                   <input
                     required
@@ -105,16 +133,21 @@ export function ContactFaqSection() {
                   />
                   <button
                     type="submit"
+                    disabled={status === 'sending'}
                     className="shrink-0 rounded-full bg-primary px-8 py-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep disabled:opacity-60 md:w-[220px]"
                   >
-                    Send enquiry
+                    {status === 'sending' ? 'Sending…' : 'Send enquiry'}
                   </button>
                 </div>
 
-                {status === 'draft' && (
+                {status === 'sent' && (
                   <p role="status" className="mt-3 text-[13px] text-primary">
-                    Your email app should open with your enquiry. Send the draft to contact the studio. If it does not open, email{' '}
-                    <a className="font-medium underline" href="mailto:Kajay005005@gmail.com">Kajay005005@gmail.com</a>.
+                    Thanks. Your enquiry has been sent.
+                  </p>
+                )}
+                {status === 'error' && (
+                  <p role="alert" className="mt-3 text-[13px] text-primary-foreground">
+                    We could not send your enquiry. Please try again.
                   </p>
                 )}
               </form>
