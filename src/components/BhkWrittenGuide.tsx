@@ -8,7 +8,7 @@ export function BhkWrittenGuide({ onNavigate }: BhkWrittenGuideProps) {
   return (
     <section id="one-bhk-guide" className="bg-secondary">
       <div className="mx-auto max-w-[1240px] px-5 py-14 md:px-8 md:py-20 lg:px-0">
-        <article className="mx-auto max-w-[900px] rounded-[20px] border border-white/10 bg-white/5 px-6 py-8 md:px-12 md:py-12">
+        <article className="mx-auto max-w-[1040px] rounded-[20px] border border-white/10 bg-white/5 px-6 py-8 md:px-12 md:py-12">
           <h2 className="font-display text-[30px] font-semibold leading-[1.15] text-foreground md:text-[40px]">
             1BHK Flat Interior Design
           </h2>
