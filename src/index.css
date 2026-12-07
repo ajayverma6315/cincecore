@@ -183,13 +183,13 @@ h4 {
 .site-theme button.bg-primary,
 .site-theme main a.bg-white:not(.group) {
   color: #fff;
-  background-color: #ff3686;
+  background-color: #d91e68;
 }
 
 .site-theme a.bg-primary:hover,
 .site-theme button.bg-primary:hover,
 .site-theme main a.bg-white:not(.group):hover {
-  background-color: #e82774;
+  background-color: #c8145a;
 }
 
 
