@@ -35,9 +35,15 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
         <div className="mt-8 grid gap-6 md:mt-10 md:grid-cols-2 md:gap-8">
           {PROJECTS.map((project, idx) => (
             <Reveal key={project.title} delay={idx * 0.1}>
-              <article
-                onClick={() => onNavigate?.('portfolio')}
-                className={`group ${onNavigate ? 'cursor-pointer' : ''}`}
+              <a
+                href="/portfolio"
+                onClick={(event) => {
+                  if (onNavigate) {
+                    event.preventDefault();
+                    onNavigate('portfolio');
+                  }
+                }}
+                className="group block"
               >
                 <div className="overflow-hidden rounded-[18px] bg-accent transition-shadow duration-500 group-hover:shadow-[0_30px_70px_-38px_rgba(11,85,117,0.55)]">
                   <SiteImage
@@ -54,7 +60,7 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
                     {project.meta}
                   </p>
                 </div>
-              </article>
+              </a>
             </Reveal>
           ))}
         </div>
