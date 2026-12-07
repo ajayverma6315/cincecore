@@ -202,11 +202,10 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="eyebrow text-primary/70">
-                    Why structured design pays for itself
+                    {bhkId === '1bhk' ? 'Designed around real-life needs' : 'Why structured design pays for itself'}
                   </p>
                   <h2 className="mt-3 max-w-[600px] font-display text-[28px] font-semibold leading-[1.14] tracking-[-0.02em] text-foreground md:text-[38px]">
-                    What typically goes wrong in a {page.shortName} — and how we
-                    prevent it.
+                    {bhkId === '1bhk' ? 'Common 1BHK Design Mistakes and How We Avoid Them' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
                   </h2>
                 </div>
                 <button
@@ -214,7 +213,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   onClick={() => scrollToSection('bhk-packages')}
                   className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-primary transition-colors hover:text-deep md:self-auto"
                 >
-                  <span>Compare {page.shortName} packages</span>
+                  <span>{bhkId === '1bhk' ? 'Compare 1BHK packages' : `Compare ${page.shortName} packages`}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -239,11 +238,16 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </div>
                   <div className="border-t border-primary/10 pt-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                      Atelier Verde fix
+                      {bhkId === '1bhk' ? 'Our design approach' : 'Atelier Verde fix'}
                     </p>
-                    <p className="mt-1.5 text-[14.5px] font-medium leading-[1.65] text-foreground">
+                    <p className="mt-1.5 text-[14.5px] font-semibold leading-[1.65] text-foreground">
                       {row.solution}
                     </p>
+                    {row.detail && (
+                      <p className="mt-1.5 text-[14.5px] leading-[1.65] text-foreground">
+                        {row.detail}
+                      </p>
+                    )}
                   </div>
                 </div>
               ))}
