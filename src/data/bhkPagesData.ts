@@ -157,7 +157,7 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
       },
       {
         id: 'bath',
-        label: 'Bathroom',
+        label: 'Compact Bathroom',
         title: 'A Modern 1 BHK Bathroom with Smart Storage and Separate Dry & Wet Areas',
         image: IMAGES.bathroom,
         imageAlt: 'Modern glass-partitioned shower and compact floating vanity',
