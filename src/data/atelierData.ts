@@ -19,6 +19,7 @@ export type PageRoute =
   | 'privacy'
   | 'disclaimer'
   | 'cookies'
+  | 'notfound'
   | ServicePageId;
 
 export const IMAGES = {
