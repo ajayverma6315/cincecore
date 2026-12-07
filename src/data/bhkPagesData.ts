@@ -138,16 +138,16 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
       {
         id: 'kitchen',
         label: 'Compact Kitchen',
-        title: 'Ergonomic galley or L-shaped kitchen with tall pantry',
+        title: 'A Smart 1 BHK Kitchen with Space-Saving Storage and a Clean, Modern Look',
         image: IMAGES.heroDetail,
         imageAlt: 'Compact oak and pale stone kitchen cabinetry',
         areaFocus: '65 – 95 sq ft',
         summary:
-          'Zero dead corners—pull-out pantry tall units, appliance garages and bright under-cabinet lighting make daily cooking effortless.',
+          "A well-planned kitchen makes everyday cooking easier. Whether it's a galley or L-shaped layout, smart corner storage, organised drawers, and well-placed appliances help make the most of every inch without making the kitchen feel crowded.",
         deliverables: [
-          'Soft-close corner carousel & deep cutlery/pot drawers',
-          'Seamless quartz counter with easy-clean splashback',
-          'Integrated microwave/OTG housing & concealed chimney ducting',
+          'Smart Corner Storage: Pull-out corner units and deep drawers to keep cookware and utensils organised.',
+          'Easy-Clean Countertops: Quartz countertops with a matching backsplash for a seamless, low-maintenance finish.',
+          'Integrated Appliances: Built-in microwave or OTG space with concealed chimney ducting for a neat, clutter-free look.',
         ],
         materials: [
           { name: 'Honed Quartz', hex: '#ECEAE4' },
