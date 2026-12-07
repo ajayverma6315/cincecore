@@ -62,7 +62,7 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     heroTitle: 'Creating Beautiful 1BHK Spaces That Feel Bigger, Warmer and More Like Home',
     heroSubtitle:
       "A well-designed 1BHK is more than just a beautiful space. It's a place where everything feels right, from the way your rooms look to how comfortably you live in them. We bring together thoughtful designs and everyday comfort to make your flat feel like home.",
-    primaryCta: 'Book free 1 BHK layout review',
+    primaryCta: 'Get a Free 1 BHK Design Consultation',
     heroImage: IMAGES.heroMain,
     heroImageAlt: 'Sunlit compact 1 BHK living room with linen curtains and pale sofa',
     detailImage: IMAGES.processDetail,
