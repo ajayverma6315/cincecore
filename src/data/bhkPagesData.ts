@@ -37,7 +37,7 @@ export interface BhkPageConfig {
   detailImageAlt: string;
   metrics: { label: string; value: string }[];
   trustCaption: string;
-  painPoints: { title: string; mistake: string; solution: string; detail: string }[];
+  painPoints: { title?: string; mistake: string; solution: string; detail?: string }[];
   rooms: BhkRoomSpec[];
   packages: BhkPackage[];
   phases: { step: string; weeks: string; title: string; detail: string }[];
