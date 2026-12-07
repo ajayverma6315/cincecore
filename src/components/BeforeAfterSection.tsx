@@ -123,7 +123,7 @@ export function BeforeAfterSection() {
               style={{ left: `${position}%` }}
             >
               <div className="absolute inset-y-0 -left-px w-[2px] bg-white/90 shadow-[0_0_18px_rgba(11,85,117,0.35)]" />
-              <div className="absolute left-0 top-1/2 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary shadow-[0_10px_30px_-8px_rgba(11,85,117,0.6)]">
+              <div className="absolute left-0 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-primary shadow-[0_10px_30px_-8px_rgba(11,85,117,0.6)]">
                 <ChevronLeft className="h-4 w-4" />
                 <ChevronRight className="h-4 w-4" />
               </div>
