@@ -18,10 +18,10 @@ export function BhkWrittenGuide({ onNavigate }: BhkWrittenGuideProps) {
 
           <div className="mt-10 border-t border-white/10 pt-8">
             <h3 className="font-display text-[22px] font-semibold leading-[1.2] text-foreground md:text-[28px]">
-              Designing the interior of a small 1BHK flat
+              Small 1 BHK Interior Design Maximize Space Room by Room
             </h3>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              Good small 1BHK interior design avoids big floor furniture that makes it difficult to move around. "Moving storage to the walls and up and down keeps small rooms open, airy and simple to
+              Although you may live in a small house, with some clever design, organisation and matching décor, it is possible to create a light, cosy and uncluttered 1 BHK property. This guide will show you how to do this within each room – the living room, bedroom, kitchen and bathroom.
             </p>
             <ul className="mt-5 space-y-3 text-[15px] leading-[1.8] text-muted-foreground">
               <li>Living &amp; dining: Wall-mounted TV consoles, nested coffee tables, and wall-mounted folding dining tables keep walkways clear when not in use.</li>
