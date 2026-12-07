@@ -37,7 +37,7 @@ export interface BhkPageConfig {
   detailImageAlt: string;
   metrics: { label: string; value: string }[];
   trustCaption: string;
-  painPoints: { mistake: string; solution: string }[];
+  painPoints: { mistake: string; solution: string; detail?: string }[];
   rooms: BhkRoomSpec[];
   packages: BhkPackage[];
   phases: { step: string; weeks: string; title: string; detail: string }[];
@@ -72,11 +72,12 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
       { label: 'Turnkey delivery', value: '7–9 weeks' },
       { label: 'Storage gain', value: 'Custom Storage Solutions' },
     ],
-    trustCaption: 'Fixed stage pricing · Zero corridor clutter · Snag-checked handover',
+    trustCaption: 'Fixed Pricing · Clutter-Free Layouts · Quality-Checked Handover',
     painPoints: [
       {
-        mistake: 'Oversized sofas & loose cupboards swallowing walking lanes.',
-        solution: 'Scaled seating + recessed wall storage that leaves central floor clear.',
+        mistake: 'Oversized sofas and bulky cupboards leave little room to move around.',
+        solution: 'Furniture that fits, storage that works.',
+        detail: 'We plan furniture around your room size and use smart built-in storage to keep your home open and comfortable.',
       },
       {
         mistake: 'No dedicated spot for remote work or luggage.',
