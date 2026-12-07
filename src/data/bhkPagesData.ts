@@ -68,9 +68,9 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     detailImage: IMAGES.processDetail,
     detailImageAlt: 'Minimalist joinery and warm ceramic styling detail',
     metrics: [
-      { label: 'Typical Footprint', value: '450 – 700 sq ft' },
-      { label: 'Turnkey Delivery', value: '6 – 8 weeks' },
-      { label: 'Storage Gain', value: '+35% usable volume' },
+      { label: 'Footprint', value: '350–700 sq ft' },
+      { label: 'Turnkey delivery', value: '7–9 weeks' },
+      { label: 'Storage gain', value: 'Custom Storage Solutions' },
     ],
     trustCaption: 'Fixed stage pricing · Zero corridor clutter · Snag-checked handover',
     painPoints: [
