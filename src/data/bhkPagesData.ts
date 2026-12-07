@@ -158,16 +158,16 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
       {
         id: 'bath',
         label: 'Bathroom',
-        title: 'Crisp dry-wet zoning with mirrored vanity storage',
+        title: 'A Modern 1 BHK Bathroom with Smart Storage and Separate Dry & Wet Areas',
         image: IMAGES.bathroom,
         imageAlt: 'Modern glass-partitioned shower and compact floating vanity',
         areaFocus: '35 – 50 sq ft',
         summary:
-          'Frameless toughened glass partition and wall-hung vanity keep floors visually continuous and easy to maintain.',
+          'A well-planned bathroom makes everyday routines more comfortable. A clear shower partition, practical vanity storage, and easy-to-maintain finishes help keep the space bright, dry, and clutter-free.',
         deliverables: [
-          'Clear toughened glass shower screen separating dry vanity zone',
-          'Recessed mirror cabinet + floating under-basin drawer',
-          'Anti-skid matte porcelain tiles & warm indirect mirror LED',
+          'Dry & Wet Zoning: A toughened glass partition keeps the shower area distinct from the dry vanity space.',
+          'Smart Vanity Storage: A recessed mirror cabinet and floating under-basin drawer keep daily essentials neatly organised.',
+          'Easy-Maintenance Finishes: Anti-skid matte porcelain tiles and soft mirror lighting bring together safety and comfort.',
         ],
         materials: [
           { name: 'Warm Limestone Tile', hex: '#DFD8CC' },
