@@ -96,18 +96,18 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     rooms: [
       {
         id: 'living',
-        label: 'Living & Work Nook',
-        title: 'Daylight-first lounge with hidden study corner',
+        label: 'Living Room & Workspace',
+        title: 'A Bright 1 BHK Living Room with a Study Corner That Fits Right In',
         image: IMAGES.heroMain,
         imageAlt: '1 BHK sunlit living area with proportioned sofa and shear curtains',
         areaFocus: '180 – 240 sq ft',
         summary:
-          'Clear sightlines from entry to window, anchored by a compact dining-work ledge and floating media unit.',
+          'Make the most of your small 1 BHK flat with a living room that feels open, bright and comfortable. A compact sofa, clever storage and a tucked-away study corner come together to create a space where you can relax, work and unwind without feeling crowded.',
         deliverables: [
-          'Proportioned 2.5-seater sofa & nesting side tables',
-          'Wall-mounted TV console with concealed router & cable routing',
-          'Integrated fold-down or corner study desk with task sconce',
-          'Sheer + blackout linen drapery tracks recessed cleanly',
+          'Comfortable Seating: A compact 2.5-seater sofa with nesting side tables.',
+          'Smart TV Storage: A wall-mounted TV unit with concealed cable and router storage.',
+          'Space-Saving Workspace: A fold-down study desk that fits neatly into the living area.',
+          'Natural Light: Sheer and blackout curtains for flexible lighting and privacy.',
         ],
         materials: [
           { name: 'Chalk Limewash', hex: '#F3EFEA' },
