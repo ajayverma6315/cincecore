@@ -32,7 +32,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
   };
 
   return (
-    <header data-scrolled={scrolled} className={`sticky top-0 z-50 text-primary-foreground transition-[background-color,backdrop-filter] duration-300 ${scrolled ? "border-b border-primary-foreground/20 bg-primary/70 backdrop-blur-[32px]" : "bg-primary"}`}>
+    <header data-scrolled={scrolled} className="sticky top-0 z-50 border-b border-primary-foreground/15 bg-primary/75 text-primary-foreground backdrop-blur-md transition-colors duration-300">
       <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] xl:px-0">
         <a
           href="/"
