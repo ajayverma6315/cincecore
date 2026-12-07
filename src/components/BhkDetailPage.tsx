@@ -646,6 +646,16 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     );
                   })}
                 </div>
+                {bhkId === '1bhk' && (
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('contact')}
+                    className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-[13px] font-semibold text-primary-foreground"
+                  >
+                    <span>Book Your Call</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
               </div>
             </div>
 
