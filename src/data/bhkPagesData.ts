@@ -118,16 +118,16 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
       {
         id: 'bedroom',
         label: 'Bedroom & Wardrobe',
-        title: 'Calm sleep suite with full-height wardrobe wall',
+        title: 'A Calm 1 BHK Bedroom with Smart Storage and a Full-Height Wardrobe',
         image: IMAGES.bedroom,
         imageAlt: 'Calm bedroom suite with upholstered bed and warm wall sconces',
         areaFocus: '120 – 150 sq ft',
         summary:
-          'Flush sliding or hinged wardrobe doors in matte tones keep the room tranquil while storing seasonal luggage overhead.',
+          'Make your bedroom a comfortable place to unwind, with everything neatly organised and within reach. From a hydraulic storage bed to a full-height wardrobe, every detail is planned to make the most of your space while keeping the room calm and clutter-free.',
         deliverables: [
-          'Hydraulic storage bed frame sized for clean side clearance',
-          'Floor-to-ceiling wardrobe with internal drawer & shoe organisers',
-          'Wall-mounted bedside reading sconces to free nightstand tops',
+          'Hydraulic Storage Bed: Extra storage for bedding, blankets and seasonal essentials without taking up additional floor space.',
+          'Full-Height Wardrobe: Floor-to-ceiling storage with internal drawers and dedicated hanging and shoe storage.',
+          'Space-Saving Bedside Lighting: Wall-mounted reading lights that keep bedside tables free and uncluttered.',
         ],
         materials: [
           { name: 'Oatmeal Linen', hex: '#E3DCCF' },
