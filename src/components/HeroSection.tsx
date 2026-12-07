@@ -20,7 +20,7 @@ export function HeroSection() {
             <button
               type="button"
               onClick={() => document.getElementById('work')?.scrollIntoView({ behavior: 'smooth' })}
-              className="mt-6 inline-flex h-[46px] items-center justify-center bg-primary px-8 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+              className="mt-6 inline-flex h-12 items-center justify-center bg-primary px-8 text-[13.5px] font-medium text-primary-foreground transition-colors hover:bg-deep"
             >
               Explore our work
             </button>
