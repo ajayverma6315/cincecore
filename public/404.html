@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#1b3b5e">
+  <title>Page not found | Cinecore</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: "Work Sans", "Segoe UI", Arial, sans-serif;
+      background: #1b3b5e;
+      color: #f8f8f6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(255,255,255,.08), transparent 38%),
+        #1b3b5e;
+    }
+    main {
+      width: min(100%, 680px);
+      padding: clamp(32px, 7vw, 64px);
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 28px;
+      background: rgba(255,255,255,.075);
+      text-align: center;
+      box-shadow: 0 24px 80px rgba(7, 20, 37, .2);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 54px;
+      color: inherit;
+      text-decoration: none;
+      text-align: left;
+    }
+    .brand img { width: 52px; height: 52px; object-fit: contain; }
+    .brand-name { display: block; font-size: 18px; font-weight: 700; letter-spacing: .11em; }
+    .brand-subtitle { display: block; margin-top: 3px; font-size: 9px; letter-spacing: .22em; opacity: .7; }
+    .code { margin: 0; color: #ff3184; font-size: clamp(72px, 15vw, 112px); font-weight: 700; line-height: .9; letter-spacing: -.07em; }
+    h1 { margin: 24px 0 12px; font-size: clamp(28px, 5vw, 40px); line-height: 1.12; letter-spacing: -.04em; }
+    p { margin: 0 auto; max-width: 390px; color: rgba(248,248,246,.78); font-size: 16px; line-height: 1.65; }
+    .actions { display: flex; justify-content: center; margin-top: 30px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 50px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: #ff3184;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #f21d73; }
+    .button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    @media (max-width: 480px) {
+      body { padding: 16px; }
+      main { border-radius: 22px; }
+      .brand { margin-bottom: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/" aria-label="Cinecore Interior Design home">
+      <img src="/images/cinecore-mark.webp" alt="">
+      <span>
+        <span class="brand-name">CINECORE</span>
+        <span class="brand-subtitle">INTERIOR DESIGN</span>
+      </span>
+    </a>
+    <p class="code" aria-hidden="true">404</p>
+    <h1>We can’t find this page</h1>
+    <p>The page may have moved or the address may be wrong. Head back home and keep exploring.</p>
+    <div class="actions">
+      <a class="button" href="/">Back to Home <span aria-hidden="true">&nbsp; →</span></a>
+    </div>
+  </main>
+</body>
+</html>
