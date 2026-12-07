@@ -234,10 +234,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                         {row.title}
                       </h3>
                     )}
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                      Common pitfall
-                    </p>
-                    <p className="mt-1.5 text-[14.5px] leading-[1.65] text-foreground/85">
+                    <p className="text-[14.5px] leading-[1.65] text-foreground/85">
                       {row.mistake}
                     </p>
                   </div>
