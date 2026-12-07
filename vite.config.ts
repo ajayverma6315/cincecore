@@ -22,16 +22,46 @@ export default defineConfig(() => {
             path.resolve(__dirname, 'src', 'assets', 'images'),
           ];
           const watchers: fs.FSWatcher[] = [];
-          for (const dir of watchDirs) {
-            if (fs.existsSync(dir)) {
-              const watcher = fs.watch(dir, (_event, filename) => {
-                if (filename && /\.(png|jpe?g|gif|avif|tiff?|bmp|webp)$/i.test(filename)) {
-                  void convertImagesToWebp(__dirname);
-                }
+          let conversionQueue: Promise<void> = Promise.resolve();
+
+          const queueConversion = () => {
+            conversionQueue = conversionQueue
+              .then(async () => {
+                await convertImagesToWebp(__dirname);
+              })
+              .catch((error: unknown) => {
+                console.error('Image conversion failed:', error);
               });
-              watchers.push(watcher);
+          };
+
+          const watchTree = (dir: string) => {
+            if (!fs.existsSync(dir)) return;
+            const watcher = fs.watch(dir, (_event, filename) => {
+              const name = filename?.toString();
+              if (!name) {
+                queueConversion();
+                return;
+              }
+
+              const changedPath = path.join(dir, name);
+              try {
+                if (fs.statSync(changedPath).isDirectory()) watchTree(changedPath);
+              } catch {
+                // The path can disappear between the filesystem event and stat.
+              }
+
+              if (/\.(png|jpe?g|gif|avif|tiff?|bmp|webp)$/i.test(name)) {
+                queueConversion();
+              }
+            });
+            watchers.push(watcher);
+
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              if (entry.isDirectory()) watchTree(path.join(dir, entry.name));
             }
-          }
+          };
+
+          for (const dir of watchDirs) watchTree(dir);
           server.httpServer?.once('close', () => {
             for (const watcher of watchers) watcher.close();
           });
