@@ -329,12 +329,12 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </p>
 
                   <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    {bhkId === '1bhk' && ['living', 'bedroom', 'kitchen'].includes(activeRoom.id) ? 'Design features' : 'Included in this room'}
+                    {bhkId === '1bhk' && ['living', 'bedroom', 'kitchen', 'bath'].includes(activeRoom.id) ? 'Design features' : 'Included in this room'}
                   </p>
                   <ul className="mt-3 space-y-2.5">
                     {activeRoom.deliverables.map((item) => {
                       const [feature, ...description] = item.split(': ');
-                      const showFeature = bhkId === '1bhk' && ['living', 'bedroom', 'kitchen'].includes(activeRoom.id);
+                      const showFeature = bhkId === '1bhk' && ['living', 'bedroom', 'kitchen', 'bath'].includes(activeRoom.id);
                       return (
                         <li
                           key={item}
@@ -381,7 +381,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     onClick={() => onNavigate('contact')}
                     className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-primary transition-colors hover:text-deep"
                   >
-                    <span>{bhkId === '1bhk' && activeRoom.id === 'living' ? 'Discuss Your Living Room Design' : bhkId === '1bhk' && activeRoom.id === 'bedroom' ? 'Discuss Your Bedroom Design' : bhkId === '1bhk' && activeRoom.id === 'kitchen' ? 'Discuss Your Kitchen Design' : `Discuss ${activeRoom.label} in your ${page.shortName}`}</span>
+                    <span>{bhkId === '1bhk' && activeRoom.id === 'living' ? 'Discuss Your Living Room Design' : bhkId === '1bhk' && activeRoom.id === 'bedroom' ? 'Discuss Your Bedroom Design' : bhkId === '1bhk' && activeRoom.id === 'kitchen' ? 'Discuss Your Kitchen Design' : bhkId === '1bhk' && activeRoom.id === 'bath' ? 'Discuss Your Bathroom Design' : `Discuss ${activeRoom.label} in your ${page.shortName}`}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
