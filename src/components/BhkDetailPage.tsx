@@ -328,18 +328,28 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     {activeRoom.summary}
                   </p>
 
-                  <ul className="mt-6 space-y-2.5">
-                    {activeRoom.deliverables.map((item) => (
-                      <li
-                        key={item}
-                        className="flex items-start gap-2.5 text-[13.5px] leading-[1.6] text-foreground"
-                      >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
-                          <Check className="h-3 w-3 stroke-[2.25]" />
-                        </span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
+                  <p className="mt-6 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                    {bhkId === '1bhk' && activeRoom.id === 'living' ? 'Design features' : 'Included in this room'}
+                  </p>
+                  <ul className="mt-3 space-y-2.5">
+                    {activeRoom.deliverables.map((item) => {
+                      const [feature, ...description] = item.split(': ');
+                      const showFeature = bhkId === '1bhk' && activeRoom.id === 'living';
+                      return (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2.5 text-[13.5px] leading-[1.6] text-foreground"
+                        >
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                            <Check className="h-3 w-3 stroke-[2.25]" />
+                          </span>
+                          <span>
+                            {showFeature && <strong>{feature}: </strong>}
+                            {showFeature ? description.join(': ') : item}
+                          </span>
+                        </li>
+                      );
+                    })}
                   </ul>
 
                   {/* Tactile Finish Swatches */}
@@ -371,7 +381,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     onClick={() => onNavigate('contact')}
                     className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-primary transition-colors hover:text-deep"
                   >
-                    <span>Discuss {activeRoom.label} in your {page.shortName}</span>
+                    <span>{bhkId === '1bhk' && activeRoom.id === 'living' ? 'Discuss Your Living Room Design' : `Discuss ${activeRoom.label} in your ${page.shortName}`}</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
