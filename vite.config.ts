@@ -105,7 +105,7 @@ export default defineConfig(() => {
           const baseOrigin = new URL(sitemapUrls[0] ?? 'https://cinecoreinteriordesign.in/').origin;
           const routeUrls = [...new Set([
             ...sitemapUrls,
-            ...['/terms', '/privacy-policy', '/disclaimer', '/cookie-policy'].map((routePath) => `${baseOrigin}${routePath}`),
+            ...['/terms/', '/privacy-policy/', '/disclaimer/', '/cookie-policy/'].map((routePath) => `${baseOrigin}${routePath}`),
           ])];
           const routeSeo: Record<string, { title: string; description: string }> = {
             '/about': { title: 'About Cinecore | Interior Design in Jaipur', description: 'Meet Cinecore, an interior design studio planning homes around the needs of the people who live in them in Jaipur.' },
@@ -173,6 +173,7 @@ export default defineConfig(() => {
           for (const routeUrl of routeUrls) {
             const route = new URL(routeUrl);
             const pathname = route.pathname.replace(/\/$/, '') || '/';
+            const canonicalUrl = new URL(pathname === '/' ? '/' : `${pathname}/`, route.origin).href;
             if (pathname === '/') continue;
 
             const title = routeTitle(pathname);
@@ -180,15 +181,15 @@ export default defineConfig(() => {
             const routeHtml = appHtml
               .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
               .replace(/(<meta\s+name="description"\s+content=")[^"]+("\s*\/>)/, `$1${description}$2`)
-              .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, `$1${routeUrl}$2`)
-              .replace(/(property="og:url" content=")[^"]+(")/, `$1${routeUrl}$2`)
+              .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, `$1${canonicalUrl}$2`)
+              .replace(/(property="og:url" content=")[^"]+(")/, `$1${canonicalUrl}$2`)
               .replace(/(property="og:title"\s+content=")[^"]+(")/, `$1${title}$2`)
               .replace(/(property="og:description"\s+content=")[^"]+(")/, `$1${description}$2`)
               .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`)
               .replace(/(name="twitter:description"\s+content=")[^"]+(")/, `$1${description}$2`);
             const routeDir = path.join(distDir, pathname.slice(1));
             fs.mkdirSync(routeDir, {recursive: true});
-            const breadcrumbScript = createBreadcrumbScript(pathname, routeUrl);
+            const breadcrumbScript = createBreadcrumbScript(pathname, canonicalUrl);
             const htmlWithBreadcrumb = routeHtml.replace('</head>', `${breadcrumbScript}</head>`);
             fs.writeFileSync(path.join(routeDir, 'index.html'), htmlWithBreadcrumb, 'utf8');
           }

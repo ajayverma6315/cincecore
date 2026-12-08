@@ -70,23 +70,23 @@ const ServiceDetailPage = lazy(() =>
 
 const PAGE_PATHS: Record<PageRoute, string> = {
   home: '/',
-  contact: '/contact',
-  about: '/about',
-  services: '/services',
-  portfolio: '/portfolio',
-  blog: '/blog',
-  faq: '/faq',
-  terms: '/terms',
-  privacy: '/privacy-policy',
-  disclaimer: '/disclaimer',
-  cookies: '/cookie-policy',
-  '1bhk': '/1-bhk-interior-design',
-  '2bhk': '/2-bhk-interior-design',
-  '3bhk': '/3-bhk-interior-design',
-  '4bhk': '/4-bhk-interior-design',
-  kitchen: '/kitchen-interior-design',
-  bathroom: '/bathroom-interior-design',
-  bedroom: '/bedroom-interior-design',
+  contact: '/contact/',
+  about: '/about/',
+  services: '/services/',
+  portfolio: '/portfolio/',
+  blog: '/blog/',
+  faq: '/faq/',
+  terms: '/terms/',
+  privacy: '/privacy-policy/',
+  disclaimer: '/disclaimer/',
+  cookies: '/cookie-policy/',
+  '1bhk': '/1-bhk-interior-design/',
+  '2bhk': '/2-bhk-interior-design/',
+  '3bhk': '/3-bhk-interior-design/',
+  '4bhk': '/4-bhk-interior-design/',
+  kitchen: '/kitchen-interior-design/',
+  bathroom: '/bathroom-interior-design/',
+  bedroom: '/bedroom-interior-design/',
   notfound: '/404.html',
 };
 
@@ -125,7 +125,7 @@ function getPageFromLocation(pathname?: string, hash?: string): PageRoute {
   const currentHash =
     hash ?? (typeof window === 'undefined' ? '' : window.location.hash);
   const path = currentPath.replace(/\/+$/, '') || '/';
-  const match = Object.entries(PAGE_PATHS).find(([, routePath]) => routePath === path);
+  const match = Object.entries(PAGE_PATHS).find(([, routePath]) => (routePath.replace(/\/+$/, '') || '/') === path);
   if (match) return match[0] as PageRoute;
   return path === '/' ? getPageFromHash(currentHash) : 'notfound';
 }

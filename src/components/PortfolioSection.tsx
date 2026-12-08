@@ -36,7 +36,7 @@ export function PortfolioSection({ onNavigate }: PortfolioSectionProps) {
           {PROJECTS.map((project, idx) => (
             <Reveal key={project.title} delay={idx * 0.1}>
               <a
-                href="/portfolio"
+                href="/portfolio/"
                 onClick={(event) => {
                   if (onNavigate) {
                     event.preventDefault();

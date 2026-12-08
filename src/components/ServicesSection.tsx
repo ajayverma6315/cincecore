@@ -43,7 +43,7 @@ export function ServicesSection({ onNavigate }: ServicesSectionProps) {
           {SERVICES.map((service, idx) => (
             <Reveal key={service.title} delay={idx * 0.08} className={idx === SERVICES.length - 1 ? 'md:col-span-2 lg:col-span-1' : ''}>
               <a
-                href={`/${service.pageId}-interior-design`}
+                href={`/${service.pageId}-interior-design/`}
                 onClick={(event) => {
                   if (onNavigate) {
                     event.preventDefault();

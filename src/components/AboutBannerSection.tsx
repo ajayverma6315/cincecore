@@ -23,7 +23,7 @@ export function AboutBannerSection() {
               walls and layout already in place.
             </p>
             <a
-              href="/contact"
+              href="/contact/"
               className="mt-6 inline-flex h-[52px] items-center justify-center rounded-full bg-white px-8 text-[13px] font-medium text-primary transition-colors hover:bg-secondary"
             >
               Talk about your home

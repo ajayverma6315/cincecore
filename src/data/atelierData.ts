@@ -55,10 +55,10 @@ export const IMAGES = {
 
 export const NAV_LINKS = [
   { label: 'Home', href: '/', page: 'home' as const },
-  { label: 'About Us', href: '/about', page: 'about' as const },
-  { label: 'Services', href: '/services', page: 'services' as const },
-  { label: 'Portfolio', href: '/portfolio', page: 'portfolio' as const },
-  { label: 'Contact Us', href: '/contact', page: 'contact' as const },
+  { label: 'About Us', href: '/about/', page: 'about' as const },
+  { label: 'Services', href: '/services/', page: 'services' as const },
+  { label: 'Portfolio', href: '/portfolio/', page: 'portfolio' as const },
+  { label: 'Contact Us', href: '/contact/', page: 'contact' as const },
 ] as const;
 
 export const FOOTER_SERVICE_LINKS: {
@@ -66,13 +66,13 @@ export const FOOTER_SERVICE_LINKS: {
   href: string;
   page: ServicePageId;
 }[] = [
-  { label: '1 BHK Design', href: '/1-bhk-interior-design', page: '1bhk' },
-  { label: '2 BHK Design', href: '/2-bhk-interior-design', page: '2bhk' },
-  { label: '3 BHK Design', href: '/3-bhk-interior-design', page: '3bhk' },
-  { label: '4 BHK Design', href: '/4-bhk-interior-design', page: '4bhk' },
-  { label: 'Kitchen Design', href: '/kitchen-interior-design', page: 'kitchen' },
-  { label: 'Bathroom Design', href: '/bathroom-interior-design', page: 'bathroom' },
-  { label: 'Bedroom Design', href: '/bedroom-interior-design', page: 'bedroom' },
+  { label: '1 BHK Design', href: '/1-bhk-interior-design/', page: '1bhk' },
+  { label: '2 BHK Design', href: '/2-bhk-interior-design/', page: '2bhk' },
+  { label: '3 BHK Design', href: '/3-bhk-interior-design/', page: '3bhk' },
+  { label: '4 BHK Design', href: '/4-bhk-interior-design/', page: '4bhk' },
+  { label: 'Kitchen Design', href: '/kitchen-interior-design/', page: 'kitchen' },
+  { label: 'Bathroom Design', href: '/bathroom-interior-design/', page: 'bathroom' },
+  { label: 'Bedroom Design', href: '/bedroom-interior-design/', page: 'bedroom' },
 ];
 
 export interface ServicePageContent {

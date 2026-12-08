@@ -133,7 +133,7 @@ export function BhkWrittenGuide({ onNavigate }: BhkWrittenGuideProps) {
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
               Planning your 1BHK flat interior design? Send us your floor plan to get custom layout options, a free 3D preview, and a transparent cost estimate.{' '}
               <a
-                href="/contact"
+                href="/contact/"
                 onClick={(event) => {
                   event.preventDefault();
                   onNavigate('contact');

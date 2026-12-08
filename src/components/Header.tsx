@@ -86,7 +86,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
 
         <div className="flex items-center gap-3 lg:justify-end">
           <a
-            href="/contact"
+            href="/contact/"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('contact', '/contact');
@@ -127,7 +127,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             ))}
           </nav>
           <a
-            href="/contact"
+            href="/contact/"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('contact', '/contact');
