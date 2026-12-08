@@ -127,6 +127,49 @@ export default defineConfig(() => {
             '/bedroom-interior-design': { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Explore bedroom interior design in Jaipur, with layouts and details planned around how you use the room.' },
           };
           const routeTitle = (pathname: string) => routeSeo[pathname]?.title ?? `${pathname.split('/').filter(Boolean).join(' ').replace(/(\d) bhk/i, '$1 BHK').replace(/\b\w/g, (letter) => letter.toUpperCase())} | Interior Design in Jaipur | Cinecore`;
+          const breadcrumbLabels: Record<string, string> = {
+            '/about': 'About Us',
+            '/services': 'Services',
+            '/portfolio': 'Portfolio',
+            '/contact': 'Contact Us',
+            '/blog': 'Blog',
+            '/faq': 'FAQ',
+            '/terms': 'Terms & Conditions',
+            '/privacy-policy': 'Privacy Policy',
+            '/disclaimer': 'Disclaimer',
+            '/cookie-policy': 'Cookie Policy',
+            '/1-bhk-interior-design': '1 BHK Interior Design',
+            '/2-bhk-interior-design': '2 BHK Interior Design',
+            '/3-bhk-interior-design': '3 BHK Interior Design',
+            '/4-bhk-interior-design': '4 BHK Interior Design',
+            '/kitchen-interior-design': 'Kitchen Interior Design',
+            '/bathroom-interior-design': 'Bathroom Interior Design',
+            '/bedroom-interior-design': 'Bedroom Interior Design',
+          };
+          const createBreadcrumbScript = (pathname: string, routeUrl: string) => {
+            const origin = new URL(routeUrl).origin;
+            const label = breadcrumbLabels[pathname] ?? routeTitle(pathname).split(' | ')[0];
+            const breadcrumb = {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Home',
+                  item: `${origin}/`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: label,
+                  item: routeUrl,
+                },
+              ],
+            };
+            const jsonLd = JSON.stringify(breadcrumb).replace(/</g, '\\u003c');
+            return `<script type="application/ld+json" id="breadcrumb-schema">${jsonLd}</script>`;
+          };
           for (const routeUrl of routeUrls) {
             const route = new URL(routeUrl);
             const pathname = route.pathname.replace(/\/$/, '') || '/';
@@ -145,7 +188,9 @@ export default defineConfig(() => {
               .replace(/(name="twitter:description"\s+content=")[^"]+(")/, `$1${description}$2`);
             const routeDir = path.join(distDir, pathname.slice(1));
             fs.mkdirSync(routeDir, {recursive: true});
-            fs.writeFileSync(path.join(routeDir, 'index.html'), routeHtml, 'utf8');
+            const breadcrumbScript = createBreadcrumbScript(pathname, routeUrl);
+            const htmlWithBreadcrumb = routeHtml.replace('</head>', `${breadcrumbScript}</head>`);
+            fs.writeFileSync(path.join(routeDir, 'index.html'), htmlWithBreadcrumb, 'utf8');
           }
         },
       },
