@@ -143,7 +143,7 @@ export function BhkTwoWrittenGuide({ onNavigate }: BhkTwoWrittenGuideProps) {
               2 BHK Interior Design Cost – Jaipur
             </h3>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              Your apartment size, number of property areas to be redesigned, together with material, furniture and installation related choices, will determine the cost of your 2 BHK interior design.
+              Your apartment size, number of property areas to be redesigned, together with material, furniture and installation related choices, will determine the 2 BHK interior design cost in Jaipur.
             </p>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
               We analyse:
