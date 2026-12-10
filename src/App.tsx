@@ -196,6 +196,77 @@ export default function App() {
     setMeta('meta[property="og:url"]', canonicalUrl);
     setMeta('meta[name="twitter:title"]', seo.title);
     setMeta('meta[name="twitter:description"]', seo.description);
+
+    const upsertJsonLd = (id: string, data: Record<string, unknown> | null) => {
+      let script = document.getElementById(id) as HTMLScriptElement | null;
+      if (!data) {
+        script?.remove();
+        return;
+      }
+      if (!script) {
+        script = document.createElement('script');
+        script.id = id;
+        script.type = 'application/ld+json';
+        document.head.append(script);
+      }
+      script.textContent = JSON.stringify(data);
+    };
+
+    if (currentPage === 'home' || currentPage === 'notfound') {
+      upsertJsonLd('breadcrumb-schema', null);
+      upsertJsonLd('service-schema', null);
+      return;
+    }
+
+    const breadcrumbNames: Partial<Record<PageRoute, string>> = {
+      contact: 'Contact Us',
+      about: 'About Us',
+      services: 'Services',
+      portfolio: 'Portfolio',
+      blog: 'Blog',
+      faq: 'FAQ',
+      terms: 'Terms & Conditions',
+      privacy: 'Privacy Policy',
+      disclaimer: 'Disclaimer',
+      cookies: 'Cookie Policy',
+      '1bhk': '1 BHK Interior Design',
+      '2bhk': '2 BHK Interior Design',
+      '3bhk': '3 BHK Interior Design',
+      '4bhk': '4 BHK Interior Design',
+      kitchen: 'Kitchen Interior Design',
+      bathroom: 'Bathroom Interior Design',
+      bedroom: 'Bedroom Interior Design',
+    };
+    upsertJsonLd('breadcrumb-schema', {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cinecoreinteriordesign.in/' },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: breadcrumbNames[currentPage] ?? seo.title.split(' | ')[0],
+          item: canonicalUrl,
+        },
+      ],
+    });
+
+    upsertJsonLd(
+      'service-schema',
+      currentPage === '1bhk'
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            '@id': `${canonicalUrl}#service`,
+            name: '1 BHK Interior Design in Jaipur',
+            serviceType: '1 BHK home interior design',
+            description: seo.description,
+            url: canonicalUrl,
+            areaServed: { '@type': 'City', name: 'Jaipur' },
+            provider: { '@id': 'https://cinecoreinteriordesign.in/#jaipur-service' },
+          }
+        : null,
+    );
   }, [currentPage]);
 
   useEffect(() => {
