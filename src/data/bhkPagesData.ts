@@ -59,7 +59,7 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     id: '1bhk',
     badge: '1 BHK Compact Residence',
     shortName: '1 BHK',
-    heroTitle: 'Creating Beautiful 1BHK Spaces That Feel Bigger, Warmer and More Like Home',
+    heroTitle: 'Expert 1 BHK Interior Design in Jaipur for Modern & Functional Homes',
     heroSubtitle:
       "A well-designed 1BHK is more than just a beautiful space. It's a place where everything feels right, from the way your rooms look to how comfortably you live in them. We bring together thoughtful designs and everyday comfort to make your flat feel like home.",
     primaryCta: 'Get a Free 1 BHK Design Consultation',
