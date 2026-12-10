@@ -170,6 +170,24 @@ export default defineConfig(() => {
             const jsonLd = JSON.stringify(breadcrumb).replace(/</g, '\\u003c');
             return `<script type="application/ld+json" id="breadcrumb-schema">${jsonLd}</script>`;
           };
+
+          const createServiceSchemaScript = (pathname: string, routeUrl: string) => {
+            if (pathname !== '/1-bhk-interior-design') return '';
+            const origin = new URL(routeUrl).origin;
+            const service = {
+              '@context': 'https://schema.org',
+              '@type': 'Service',
+              '@id': `${routeUrl}#service`,
+              name: '1 BHK Interior Design in Jaipur',
+              serviceType: '1 BHK home interior design',
+              description: routeSeo[pathname]?.description ?? '',
+              url: routeUrl,
+              areaServed: { '@type': 'City', name: 'Jaipur' },
+              provider: { '@id': `${origin}/#jaipur-service` },
+            };
+            const jsonLd = JSON.stringify(service).replace(/</g, '\\u003c');
+            return `<script type="application/ld+json" id="service-schema">${jsonLd}</script>`;
+          };
           for (const routeUrl of routeUrls) {
             const route = new URL(routeUrl);
             const pathname = route.pathname.replace(/\/$/, '') || '/';
@@ -190,8 +208,9 @@ export default defineConfig(() => {
             const routeDir = path.join(distDir, pathname.slice(1));
             fs.mkdirSync(routeDir, {recursive: true});
             const breadcrumbScript = createBreadcrumbScript(pathname, canonicalUrl);
-            const htmlWithBreadcrumb = routeHtml.replace('</head>', `${breadcrumbScript}</head>`);
-            fs.writeFileSync(path.join(routeDir, 'index.html'), htmlWithBreadcrumb, 'utf8');
+            const serviceScript = createServiceSchemaScript(pathname, canonicalUrl);
+            const htmlWithStructuredData = routeHtml.replace('</head>', `${breadcrumbScript}${serviceScript}</head>`);
+            fs.writeFileSync(path.join(routeDir, 'index.html'), htmlWithStructuredData, 'utf8');
           }
         },
       },
