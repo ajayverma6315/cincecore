@@ -119,7 +119,7 @@ export default defineConfig(() => {
             '/disclaimer': { title: 'Disclaimer | Cinecore Interior Design', description: 'Read the website and design information disclaimer for Cinecore Interior Design.' },
             '/cookie-policy': { title: 'Cookie Policy | Cinecore Interior Design', description: 'Read how this website uses cookies and similar browser technologies.' },
             '/1-bhk-interior-design': { title: 'Design Your Dream 1BHK Flat with Expert Interior Designers in Jaipur', description: 'Get expert 1 BHK interior design in Jaipur with smart layouts, modular kitchens, custom wardrobes and practical home interiors. Book a free consultation with Cinecore interior design.' },
-            '/2-bhk-interior-design': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 2 BHK home in Jaipur with practical room layouts and interior design choices for your family.' },
+            '/2-bhk-interior-design': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan your 2 BHK home in Jaipur with room layouts, kitchen and wardrobe design, 2D/3D plans and an itemised quote before work begins.' },
             '/3-bhk-interior-design': { title: '3 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
             '/4-bhk-interior-design': { title: '4 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 4 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
             '/kitchen-interior-design': { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
@@ -172,14 +172,16 @@ export default defineConfig(() => {
           };
 
           const createServiceSchemaScript = (pathname: string, routeUrl: string) => {
-            if (pathname !== '/1-bhk-interior-design') return '';
+            const bhkMatch = pathname.match(/^\/(1|2)-bhk-interior-design$/);
+            if (!bhkMatch) return '';
+            const bhkNumber = bhkMatch[1];
             const origin = new URL(routeUrl).origin;
             const service = {
               '@context': 'https://schema.org',
               '@type': 'Service',
               '@id': `${routeUrl}#service`,
-              name: '1 BHK Interior Design in Jaipur',
-              serviceType: '1 BHK home interior design',
+              name: `${bhkNumber} BHK Interior Design in Jaipur`,
+              serviceType: `${bhkNumber} BHK home interior design`,
               description: routeSeo[pathname]?.description ?? '',
               url: routeUrl,
               areaServed: { '@type': 'City', name: 'Jaipur' },

@@ -254,9 +254,9 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
     id: '2bhk',
     badge: '2 BHK Balanced Residence',
     shortName: '2 BHK',
-    heroTitle: 'Two bedrooms, seamless dining flow — designed for real life and strong resale value.',
+    heroTitle: '2 BHK Interior Design in Jaipur for Modern Family Homes',
     heroSubtitle:
-      'Whether it is a young family home or a developer show flat, we balance generous social living with two genuinely calm, hard-working bedrooms.',
+      "We plan your living and dining area, kitchen, and both bedrooms around your family's needs. Review the layouts, materials, and itemised quote before work begins.",
     primaryCta: 'Get tailored 2 BHK scope & quote',
     heroImage: IMAGES.casa,
     heroImageAlt: 'Warm 2 BHK open living and dining apartment interior',
@@ -433,8 +433,8 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
         a: 'Yes. Share dimensions and photos during our discovery call — we incorporate heirloom or existing pieces directly into the 3D layout so nothing clashes.',
       },
       {
-        q: 'What is included in your 2 BHK fixed-stage pricing?',
-        a: 'You receive an itemised Bill of Quantities covering every cabinet, countertop, light fixture and furniture piece before fabrication starts — zero surprise add-ons.',
+        q: 'How much does 2 BHK interior design cost in Jaipur?',
+        a: 'The cost depends on the rooms, materials, storage and furniture in your project. We prepare an itemised quote for the agreed work before it begins so you can review the cost before deciding.',
       },
     ],
   },

@@ -164,7 +164,7 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   disclaimer: { title: 'Disclaimer | Cinecore Interior Design', description: 'Read the website and design information disclaimer for Cinecore Interior Design.' },
   cookies: { title: 'Cookie Policy | Cinecore Interior Design', description: 'Read how this website uses cookies and similar browser technologies.' },
   '1bhk': { title: 'Design Your Dream 1BHK Flat with Expert Interior Designers in Jaipur', description: 'Get expert 1 BHK interior design in Jaipur with smart layouts, modular kitchens, custom wardrobes and practical home interiors. Book a free consultation with Cinecore interior design.' },
-  '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 2 BHK home in Jaipur with practical room layouts and interior design choices for your family.' },
+  '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan your 2 BHK home in Jaipur with room layouts, kitchen and wardrobe design, 2D/3D plans and an itemised quote before work begins.' },
   '3bhk': { title: '3 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
   '4bhk': { title: '4 BHK Interior Design in Jaipur | Cinecore', description: 'Plan a 4 BHK home in Jaipur with room layouts and interior design choices shaped around your needs.' },
   kitchen: { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
@@ -253,13 +253,13 @@ export default function App() {
 
     upsertJsonLd(
       'service-schema',
-      currentPage === '1bhk'
+      currentPage === '1bhk' || currentPage === '2bhk'
         ? {
             '@context': 'https://schema.org',
             '@type': 'Service',
             '@id': `${canonicalUrl}#service`,
-            name: '1 BHK Interior Design in Jaipur',
-            serviceType: '1 BHK home interior design',
+            name: `${currentPage === '1bhk' ? '1' : '2'} BHK Interior Design in Jaipur`,
+            serviceType: `${currentPage === '1bhk' ? '1' : '2'} BHK home interior design`,
             description: seo.description,
             url: canonicalUrl,
             areaServed: { '@type': 'City', name: 'Jaipur' },
