@@ -572,9 +572,9 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
         {/* 6. Tier-Matched Social Proof + Specific FAQs */}
         <section className="bg-secondary">
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24 lg:px-0">
-            <div className="grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14">
+            <div className={page.proofQuote ? "grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14" : "grid gap-10"}>
               {/* Client Proof Card */}
-              <Reveal>
+              {page.proofQuote && <Reveal>
                 <div className="flex h-full flex-col justify-between rounded-[20px] bg-white p-7 md:p-9">
                   <div>
                     <p className="eyebrow text-primary/70">Client outcome</p>
@@ -604,7 +604,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     </div>
                   </div>
                 </div>
-              </Reveal>
+              </Reveal>}
 
               {/* Tier-Specific FAQs */}
               <div>
