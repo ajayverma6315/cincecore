@@ -109,7 +109,7 @@ export default defineConfig(() => {
           ])];
           const routeSeo: Record<string, { title: string; description: string }> = {
             '/about': { title: 'About Cinecore | Interior Design in Jaipur', description: 'Meet Cinecore, an interior design studio planning homes around the needs of the people who live in them in Jaipur.' },
-            '/services': { title: 'Interior Design Services in Jaipur | Cinecore', description: 'Explore Cinecore interior design services in Jaipur, from complete 1–4 BHK homes to kitchens, bathrooms and bedrooms.' },
+            '/services': { title: 'Interior Design Services in Jaipur | Cinecore', description: 'See home and room interior design services in Jaipur. We plan 1–4 BHK homes, kitchens, bathrooms and bedrooms around your needs.' },
             '/portfolio': { title: 'Interior Design Portfolio | Cinecore Jaipur', description: 'View interior design work by Cinecore, including home interiors, kitchens, bedrooms and bathrooms.' },
             '/contact': { title: 'Book a Free First Home Design Consultation | Cinecore', description: 'Planning a home in Jaipur? Book a free first consultation with Cinecore to discuss your room plans, design needs and what you want to change.' },
             '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
