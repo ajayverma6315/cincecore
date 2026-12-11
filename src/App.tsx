@@ -145,7 +145,7 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   },
   services: {
     title: 'Interior Design Services in Jaipur | Cinecore',
-    description: 'Explore Cinecore interior design services in Jaipur, from complete 1–4 BHK homes to kitchens, bathrooms and bedrooms.',
+    description: 'See home and room interior design services in Jaipur. We plan 1–4 BHK homes, kitchens, bathrooms and bedrooms around your needs.',
   },
   portfolio: {
     title: 'Interior Design Portfolio | Cinecore Jaipur',
