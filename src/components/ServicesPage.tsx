@@ -30,13 +30,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                   Our Services
                 </p>
                 <h1 className="mt-4 max-w-[580px] font-display text-[40px] font-semibold leading-[1.06] tracking-[-0.025em] text-foreground sm:text-[52px] lg:text-[62px]">
-                  Every home scale. Every room, considered.
+                  Interior design services for homes in Jaipur.
                 </h1>
                 <p className="mt-5 max-w-[500px] text-[15px] leading-[1.75] text-muted-foreground">
-                  From compact 1 BHK apartments to expansive 4 BHK penthouses,
-                  plus dedicated kitchens, bathrooms and bedrooms — explore our
-                  tailored interior design scopes built from concept to turnkey
-                  handover.
+                  From 1–4 BHK homes to kitchens, bathrooms and bedrooms, we
+                  plan layouts and help you choose furniture, colours and
+                  finishes. You’ll receive design plans and drawings to share
+                  with your contractor. Construction is handled separately.
                 </p>
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
@@ -74,7 +74,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
         <section className="border-y border-primary/10 bg-background">
           <div className="mx-auto flex max-w-[1240px] flex-wrap items-center gap-2.5 px-5 py-5 md:px-8 lg:px-0">
             <span className="mr-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-primary/70">
-              Jump to space:
+              Explore a service:
             </span>
             {FOOTER_SERVICE_LINKS.map((link) => (
               <button
@@ -96,15 +96,15 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="eyebrow text-primary/70">
-                    Full Home Interiors
+                    Home Interiors
                   </p>
                   <h2 className="mt-4 max-w-[560px] font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[44px]">
-                    Designed by home size: 1 BHK to 4 BHK.
+                    Home interiors from 1 BHK to 4 BHK.
                   </h2>
                 </div>
                 <p className="max-w-[360px] text-[14px] leading-[1.7] text-muted-foreground">
-                  Select your home configuration to view floor-area scope,
-                  joinery deliverables and expected completion timelines.
+                  Choose your home size to see the rooms, design work and
+                  typical timelines covered.
                 </p>
               </div>
             </Reveal>
@@ -172,14 +172,14 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
             <Reveal>
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
-                  <p className="eyebrow text-primary/70">Specialist Spaces</p>
+                  <p className="eyebrow text-primary/70">Room Design</p>
                   <h2 className="mt-4 max-w-[560px] font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[44px]">
-                    Kitchen, Bathroom &amp; Bedroom design.
+                    Kitchen, bathroom and bedroom design.
                   </h2>
                 </div>
                 <p className="max-w-[360px] text-[14px] leading-[1.7] text-muted-foreground">
-                  Renovating a single room or specifying a development? Open any
-                  room scope for full layouts and finish specs.
+                  Need help with one room? See the layouts, materials and details
+                  we can plan for kitchens, bathrooms and bedrooms.
                 </p>
               </div>
             </Reveal>
@@ -248,21 +248,23 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16">
                 <div>
                   <p className="eyebrow text-primary-foreground/65">
-                    Included in every project
+                    How We Work
                   </p>
                   <h2 className="mt-4 font-display text-[30px] font-semibold leading-[1.14] tracking-[-0.02em] text-white md:text-[40px]">
-                    One calm process from floor plan to handover.
+                    From first conversation to approved drawings.
                   </h2>
                   <p className="mt-4 max-w-[420px] text-[14.5px] leading-[1.75] text-primary-foreground/75">
-                    Whether you need a single bespoke kitchen or a complete
-                    4 BHK residence, every stage is clearly costed and managed.
+                    We discuss how you use your home, make a plan around your
+                    needs and revise it with you. After you approve the design,
+                    we share the final drawings for your contractor. Construction
+                    is handled separately.
                   </p>
                   <button
                     type="button"
                     onClick={() => onNavigate('contact')}
                     className="mt-7 inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-white px-7 text-[13px] font-medium text-primary transition-colors hover:bg-secondary"
                   >
-                    <span>Discuss your brief</span>
+                    <span>Talk about your project</span>
                     <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
