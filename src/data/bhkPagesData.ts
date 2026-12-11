@@ -41,7 +41,7 @@ export interface BhkPageConfig {
   rooms: BhkRoomSpec[];
   packages: BhkPackage[];
   phases: { step: string; weeks: string; title: string; detail: string }[];
-  proofQuote: {
+  proofQuote?: {
     quote: string;
     author: string;
     role: string;
