@@ -167,9 +167,9 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan your 2 BHK home in Jaipur with room layouts, kitchen and wardrobe design, 2D/3D plans and an itemised quote before work begins.' },
   '3bhk': { title: 'Design Your 3 BHK Interior design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
   '4bhk': { title: '4 BHK Home Design in Jaipur | Cinecore', description: 'Plan your 4 BHK home in Jaipur with room layouts, furniture plans and interior design drawings shaped around your family. Ask Cinecore about your design brief.' },
-  kitchen: { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
-  bathroom: { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Explore bathroom design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
-  bedroom: { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Explore bedroom interior design in Jaipur, with layouts and details planned around how you use the room.' },
+  kitchen: { title: 'Modular Kitchen Design in Jaipur | Cinecore', description: 'Plan a modular kitchen in Jaipur around your cooking habits, layout and storage needs. Get clear design options and drawings for your contractor.' },
+  bathroom: { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Plan bathroom interiors in Jaipur with a clear wet area, useful vanity storage, lighting and finishes suited to your space. Get drawings for your contractor.' },
+  bedroom: { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Plan bedroom interiors in Jaipur around your routine, with wardrobe storage, furniture layouts, lighting and finishes. Get drawings for your contractor.' },
   notfound: { title: 'Page not found | Cinecore', description: 'The page you are looking for could not be found.' },
 };
 
