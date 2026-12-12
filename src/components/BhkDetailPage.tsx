@@ -17,6 +17,7 @@ import { SiteImage } from './SiteImage';
 import { BhkWrittenGuide } from './BhkWrittenGuide';
 import { BhkTwoWrittenGuide } from './BhkTwoWrittenGuide';
 import { BhkThreeWrittenGuide } from './BhkThreeWrittenGuide';
+import { BhkFourWrittenGuide } from './BhkFourWrittenGuide';
 
 interface BhkDetailPageProps {
   bhkId: BhkId;
@@ -701,6 +702,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
         {bhkId === '1bhk' && <BhkWrittenGuide onNavigate={onNavigate} />}
         {bhkId === '2bhk' && <BhkTwoWrittenGuide onNavigate={onNavigate} />}
         {bhkId === '3bhk' && <BhkThreeWrittenGuide onNavigate={onNavigate} />}
+        {bhkId === '4bhk' && <BhkFourWrittenGuide onNavigate={onNavigate} />}
       </main>
 
       {/* Mobile Sticky Bottom CRO Bar */}
