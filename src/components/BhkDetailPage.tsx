@@ -205,10 +205,10 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="eyebrow text-primary/70">
-                    {bhkId === '1bhk' ? 'Designed around real-life needs' : 'Why structured design pays for itself'}
+                    {bhkId === '1bhk' ? 'Designed around real-life needs' : bhkId === '4bhk' ? 'Plan each room around your family' : 'Why structured design pays for itself'}
                   </p>
                   <h2 className="mt-3 max-w-[600px] font-display text-[28px] font-semibold leading-[1.14] tracking-[-0.02em] text-foreground md:text-[38px]">
-                    {bhkId === '1bhk' ? 'Common 1BHK Design Mistakes and How We Avoid Them' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
+                    {bhkId === '1bhk' ? 'Common 1BHK Design Mistakes and How We Avoid Them' : bhkId === '4bhk' ? 'Common 4 BHK planning mistakes and how to avoid them.' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
                   </h2>
                 </div>
                 <button
@@ -243,7 +243,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </div>
                   <div className="border-t border-primary/10 pt-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                      {bhkId === '1bhk' ? 'Our design approach' : 'Atelier Verde fix'}
+                      {bhkId === '1bhk' || bhkId === '4bhk' ? 'Our design approach' : 'Atelier Verde fix'}
                     </p>
                     <p className="mt-1.5 text-[14.5px] font-semibold leading-[1.65] text-foreground">
                       {row.solution}
@@ -270,12 +270,12 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     Room-by-room breakdown
                   </p>
                   <h2 className="mt-3 max-w-[560px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[42px]">
-                    Inspect every room inside your {page.shortName} scheme.
+                    {bhkId === '4bhk' ? '4 BHK design, room by room.' : `Inspect every room inside your ${page.shortName} scheme.`}
                   </h2>
                 </div>
                 <p className="max-w-[340px] text-[13.5px] leading-[1.7] text-muted-foreground">
-                  Select a space below to inspect joinery inclusions, spatial
-                  focus and our recommended finish palette.
+                  {bhkId === '4bhk' ? 'See how layouts, furniture and storage can work in each room.' : <>Select a space below to inspect joinery inclusions, spatial
+                    focus and our recommended finish palette.</>}
                 </p>
               </div>
             </Reveal>
@@ -401,12 +401,12 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                 <div>
                   <p className="eyebrow text-primary/70">Scope &amp; Packages</p>
                   <h2 className="mt-3 max-w-[560px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[42px]">
-                    Two clear ways to execute your {page.shortName}.
+                    {bhkId === '4bhk' ? 'Choose full-home or selected-room design.' : `Two clear ways to execute your ${page.shortName}.`}
                   </h2>
                 </div>
                 <p className="max-w-[350px] text-[13.5px] leading-[1.7] text-muted-foreground">
-                  Every commission receives an itemised written Bill of
-                  Quantities before any site work or fabrication begins.
+                  {bhkId === '4bhk' ? 'We confirm the rooms, drawings and fee in your written proposal before work begins.' : <>Every commission receives an itemised written Bill of
+                  Quantities before any site work or fabrication begins.</>}
                 </p>
               </div>
             </Reveal>
@@ -489,10 +489,10 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <p className="eyebrow text-primary-foreground/65">
-                    {bhkId === '1bhk' ? 'A clear plan from start to finish' : 'Predictable execution'}
+                    {bhkId === '1bhk' ? 'A clear plan from start to finish' : bhkId === '4bhk' ? 'From first conversation to final drawings' : 'Predictable execution'}
                   </p>
                   <h2 className="mt-4 max-w-[620px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-white md:text-[42px]">
-                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey, From First Measurements to Final Handover' : `Plan your ${page.shortName} timeline from concept to handover.`}
+                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey, From First Measurements to Final Handover' : bhkId === '4bhk' ? 'Your 4 BHK design, from first conversation to final drawings.' : `Plan your ${page.shortName} timeline from concept to handover.`}
                   </h2>
                   {bhkId === '1bhk' && (
                     <p className="mt-4 max-w-[620px] text-[14px] leading-[1.7] text-primary-foreground/80">
@@ -712,7 +712,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
             {page.shortName} Interiors
           </p>
           <p className="text-[11px] text-muted-foreground">
-            {page.metrics[1]?.value} · Free review
+            {bhkId === '4bhk' ? page.metrics[1]?.value : `${page.metrics[1]?.value} · Free review`}
           </p>
         </div>
         <button
