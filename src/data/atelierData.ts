@@ -88,6 +88,7 @@ export interface ServicePageContent {
   secondaryImageAlt: string;
   highlights: { index: string; title: string; body: string }[];
   specs: [string, string][];
+  faqs?: { question: string; answer: string }[];
 }
 
 export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
@@ -235,10 +236,10 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     id: 'kitchen',
     category: 'room',
     eyebrow: 'Specialist Spaces',
-    title: 'Kitchen Interior Design',
+    title: 'Modular Kitchen Design in Jaipur',
     shortLabel: 'Kitchen Design',
     intro:
-      'Hard-working kitchens designed around natural workflow, durable stone worktops and warm timber cabinetry that anchors the entire home.',
+      'We plan a modular kitchen in Jaipur around your cooking habits, room size and storage needs. The design can cover kitchen layouts, cabinets, appliances, worktops, lighting and finishes. We prepare drawings for your contractor.',
     mainImage: IMAGES.serviceTurnkey,
     mainImageAlt: 'Modern kitchen with marble island and warm timber joinery',
     secondaryImage: IMAGES.processMaterial,
@@ -247,33 +248,47 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
       {
         index: '01',
         title: 'Ergonomic work triangle',
-        body: 'Prep, cooking, sink and refrigeration zones arranged for effortless movement whether cooking solo or hosting.',
+        body: 'We plan the sink, hob, fridge and prep area around the space you have and how you cook.',
       },
       {
         index: '02',
-        title: 'Honest surfaces',
-        body: 'Honed marble or quartz worktops, matte lacquered or oak cabinetry and integrated appliance housing.',
+        title: 'Cabinets & kitchen storage',
+        body: 'Plan drawers, corner units and modular kitchen cabinets around the cookware and groceries you need to store.',
       },
       {
         index: '03',
-        title: 'Layered task lighting',
-        body: 'Warm under-cabinet strips paired with statement island pendants for both precision prep and evening ambience.',
+        title: 'Worktops, lighting & finishes',
+        body: 'Compare worktop and cabinet finishes, backsplash and task lighting to suit your style, routine and budget.',
       },
     ],
     specs: [
-      ['Layouts covered', 'L-shaped, parallel, U-shaped & island kitchens'],
-      ['Design & installation', '4 – 7 weeks'],
-      ['Scope', '3D elevations, MEP points, cabinetry, stone & hardware'],
+      ['Layouts covered', 'L-shaped, parallel, U-shaped & island layouts'],
+      ['Design timeline', 'Confirmed in your written proposal'],
+      ['Included in design', 'Layout, cabinet elevations, storage, appliance placement & finish choices'],
+    ],
+    faqs: [
+      {
+        question: 'What does modular kitchen design include?',
+        answer: 'We can plan the layout, cabinets, storage, appliance positions, worktop and finishes. Your written proposal lists the drawings and work included.',
+      },
+      {
+        question: 'Can you help plan kitchen storage?',
+        answer: 'Yes. We plan drawers, corner units and cabinet storage around your cookware, groceries and available space.',
+      },
+      {
+        question: 'Do you install the kitchen?',
+        answer: 'We provide the interior design and drawings. Your contractor handles the building and installation work.',
+      },
     ],
   },
   bathroom: {
     id: 'bathroom',
     category: 'room',
     eyebrow: 'Specialist Spaces',
-    title: 'Bathroom Design',
+    title: 'Bathroom Interior Design in Jaipur',
     shortLabel: 'Bathroom Design',
     intro:
-      'Calm, spa-like bathrooms built with crisp waterproofing details, concealed storage and timeless stone and ceramic finishes.',
+      'We plan bathroom interiors in Jaipur around your room size and daily routine. The design can cover wet and dry areas, vanity storage, fittings, lighting and easy-care finishes. We prepare drawings for your contractor.',
     mainImage: IMAGES.bathroom2,
     mainImageAlt: 'Minimalist bathroom with freestanding tub and vessel basin',
     secondaryImage: IMAGES.bathroom,
@@ -281,34 +296,48 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     highlights: [
       {
         index: '01',
-        title: 'Dry & wet zoning',
-        body: 'Thoughtful shower screens, floor slopes and drainage layouts that keep vanity areas dry and uncluttered.',
+        title: 'Separate wet & dry areas',
+        body: 'We plan the shower and vanity areas to suit the room and help keep everyday use practical.',
       },
       {
         index: '02',
-        title: 'Vanity & mirror storage',
-        body: 'Floating stone vanities, recessed mirror cabinets and wall niches for daily essentials.',
+        title: 'Useful vanity storage',
+        body: 'Plan a mirror cabinet, under-sink storage or wall niche for the items you use each day.',
       },
       {
         index: '03',
-        title: 'Moisture-safe finishes',
-        body: 'Slip-resistant porcelain tiles, PVD-coated brassware and soft indirect mirror lighting.',
+        title: 'Tiles, fittings & lighting',
+        body: 'Choose easy-care finishes, suitable fittings and lighting that works for your bathroom.',
       },
     ],
     specs: [
-      ['Spaces covered', 'Master ensuites, family bathrooms & powder rooms'],
-      ['Design & fit-out', '3 – 5 weeks'],
-      ['Scope', 'Tile layouts, plumbing schedule, vanity joinery & fixtures'],
+      ['Spaces covered', 'Ensuite, family bathrooms & powder rooms'],
+      ['Design timeline', 'Confirmed in your written proposal'],
+      ['Included in design', 'Layout, vanity storage, fittings, lighting & finish choices'],
+    ],
+    faqs: [
+      {
+        question: 'Can you plan a small bathroom?',
+        answer: 'Yes. We plan the layout around the room size, shower area, vanity storage and the space needed to move comfortably.',
+      },
+      {
+        question: 'What does bathroom interior design include?',
+        answer: 'The agreed design can include a layout, wet and dry areas, vanity storage, fittings, lighting and finish choices.',
+      },
+      {
+        question: 'Do you handle bathroom construction?',
+        answer: 'We provide interior design and drawings. Your contractor carries out the building work.',
+      },
     ],
   },
   bedroom: {
     id: 'bedroom',
     category: 'room',
     eyebrow: 'Specialist Spaces',
-    title: 'Bedroom Interior Design',
+    title: 'Bedroom Interior Design in Jaipur',
     shortLabel: 'Bedroom Design',
     intro:
-      'Restful private suites shaped around quiet acoustics, custom wardrobes, warm bedside lighting and soft natural textiles.',
+      'We plan bedroom interiors in Jaipur around how you rest, dress and use the room. The design can include furniture placement, bedroom wardrobe design, bedside lighting and finish choices. You receive drawings to share with your contractor.',
     mainImage: IMAGES.bedroom,
     mainImageAlt:
       'Neutral luxury bedroom with upholstered bed, fluted panelling and warm sconce lighting',
@@ -317,24 +346,38 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     highlights: [
       {
         index: '01',
-        title: 'Fitted wardrobe walls',
-        body: 'Floor-to-ceiling joinery with internal drawers, linen organisers and integrated dressing mirrors.',
+        title: 'Bedroom wardrobe design',
+        body: 'We plan shelves, drawers and hanging space around your clothes, bedding and room size.',
       },
       {
         index: '02',
-        title: 'Warm evening lighting',
-        body: 'Dimmable reading sconces, cove accents and blackout drapery channels built cleanly into the ceiling.',
+        title: 'Lighting for rest & reading',
+        body: 'We plan bedside lights and other lighting to suit how you use the room in the evening.',
       },
       {
         index: '03',
-        title: 'Tactile rest palette',
-        body: 'Fluted timber headboards, breathable cotton-linen bedding and plush underfoot rugs for calm mornings.',
+        title: 'Colours & finishes',
+        body: 'Choose colours, materials and fabrics that work with your furniture and how you want the room to feel.',
       },
     ],
     specs: [
-      ['Spaces covered', 'Primary suites, guest bedrooms & kids’ rooms'],
-      ['Design & handover', '3 – 6 weeks'],
-      ['Scope', 'Bed backdrops, wardrobe elevations, lighting & soft furnishings'],
+      ['Spaces covered', 'Main bedrooms, guest rooms & children’s rooms'],
+      ['Design timeline', 'Confirmed in your written proposal'],
+      ['Included in design', 'Furniture layout, wardrobe elevations, lighting & finish choices'],
+    ],
+    faqs: [
+      {
+        question: 'Can you plan a bedroom wardrobe to fit my room?',
+        answer: 'Yes. We plan wardrobe sizes and storage around your room, clothes and other things you need to store.',
+      },
+      {
+        question: 'What does bedroom interior design include?',
+        answer: 'The agreed design can include furniture placement, wardrobes, bedside lighting, colours and finish choices.',
+      },
+      {
+        question: 'Who carries out the work?',
+        answer: 'We prepare the design and drawings. Your contractor completes the building and installation work.',
+      },
     ],
   },
 };
