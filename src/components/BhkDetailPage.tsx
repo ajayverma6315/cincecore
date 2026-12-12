@@ -426,7 +426,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     <div>
                       <div className="flex items-center justify-between gap-3">
                         <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-                          {pkg.recommended ? 'Most chosen · Complete' : 'Fixed Scope'}
+                          {bhkId === '4bhk' ? (pkg.recommended ? 'Full Home Design' : 'Selected Rooms') : (pkg.recommended ? 'Most chosen · Complete' : 'Fixed Scope')}
                         </span>
                         <span className="rounded-full bg-secondary px-3 py-1 text-[11.5px] font-medium text-primary">
                           {pkg.timeline}
