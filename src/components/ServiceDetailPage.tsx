@@ -128,6 +128,29 @@ export function ServiceDetailPage({
           </dl>
         </Reveal>
 
+        {page.faqs?.length ? (
+          <Reveal delay={0.1} className="mt-14">
+            <section className="rounded-[20px] bg-white p-7 md:p-11" aria-labelledby="service-faq-heading">
+              <p className="eyebrow text-primary/70">Helpful details</p>
+              <h2 id="service-faq-heading" className="mt-3 font-display text-[28px] font-semibold text-foreground md:text-[34px]">
+                Common questions about {page.shortLabel.toLowerCase()}
+              </h2>
+              <div className="mt-5 divide-y divide-primary/15">
+                {page.faqs.map((faq) => (
+                  <div key={faq.question} className="py-5 first:pt-0 last:pb-0">
+                    <h3 className="font-display text-[18px] font-medium text-foreground">
+                      {faq.question}
+                    </h3>
+                    <p className="mt-2 text-[14px] leading-[1.75] text-muted-foreground">
+                      {faq.answer}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+        ) : null}
+
         {/* Other Services Switcher */}
         <Reveal delay={0.12} className="mt-14 border-t border-primary/15 pt-10">
           <p className="eyebrow text-primary/70">Other spaces we design</p>
