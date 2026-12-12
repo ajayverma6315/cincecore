@@ -268,8 +268,8 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     ],
     faqs: [
       {
-        question: 'What does modular kitchen design include?',
-        answer: 'We can plan the layout, cabinets, storage, appliance positions, worktop and finishes. Your written proposal lists the drawings and work included.',
+        question: 'How much does modular kitchen design in Jaipur cost?',
+        answer: 'The fee depends on the rooms and design work you need. We confirm the scope and fee in your written proposal before you decide.'
       },
       {
         question: 'Can you help plan kitchen storage?',
@@ -317,8 +317,8 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     ],
     faqs: [
       {
-        question: 'Can you plan a small bathroom?',
-        answer: 'Yes. We plan the layout around the room size, shower area, vanity storage and the space needed to move comfortably.',
+        question: 'How much does bathroom interior design in Jaipur cost?',
+        answer: 'The fee depends on the room and design work you need. We confirm the scope and fee in your written proposal before you decide.'
       },
       {
         question: 'What does bathroom interior design include?',
@@ -367,8 +367,8 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     ],
     faqs: [
       {
-        question: 'Can you plan a bedroom wardrobe to fit my room?',
-        answer: 'Yes. We plan wardrobe sizes and storage around your room, clothes and other things you need to store.',
+        question: 'How much does bedroom interior design in Jaipur cost?',
+        answer: 'The fee depends on the rooms and drawings you need. We confirm the scope and fee in your written proposal before you decide.'
       },
       {
         question: 'What does bedroom interior design include?',
