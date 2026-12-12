@@ -122,9 +122,9 @@ export default defineConfig(() => {
             '/2-bhk-interior-design': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan your 2 BHK home in Jaipur with room layouts, kitchen and wardrobe design, 2D/3D plans and an itemised quote before work begins.' },
             '/3-bhk-interior-design': { title: 'Design Your 3 BHK Interior design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
             '/4-bhk-interior-design': { title: '4 BHK Home Design in Jaipur | Cinecore', description: 'Plan your 4 BHK home in Jaipur with room layouts, furniture plans and interior design drawings shaped around your family. Ask Cinecore about your design brief.' },
-            '/kitchen-interior-design': { title: 'Kitchen Interior Design in Jaipur | Cinecore', description: 'Explore kitchen interior design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
-            '/bathroom-interior-design': { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Explore bathroom design in Jaipur, with layouts, storage and finish choices planned around your needs.' },
-            '/bedroom-interior-design': { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Explore bedroom interior design in Jaipur, with layouts and details planned around how you use the room.' },
+            '/kitchen-interior-design': { title: 'Modular Kitchen Design in Jaipur | Cinecore', description: 'Plan a modular kitchen in Jaipur around your cooking habits, layout and storage needs. Get clear design options and drawings for your contractor.' },
+            '/bathroom-interior-design': { title: 'Bathroom Interior Design in Jaipur | Cinecore', description: 'Plan bathroom interiors in Jaipur with a clear wet area, useful vanity storage, lighting and finishes suited to your space. Get drawings for your contractor.' },
+            '/bedroom-interior-design': { title: 'Bedroom Interior Design in Jaipur | Cinecore', description: 'Plan bedroom interiors in Jaipur around your routine, with wardrobe storage, furniture layouts, lighting and finishes. Get drawings for your contractor.' },
           };
           const routeTitle = (pathname: string) => routeSeo[pathname]?.title ?? `${pathname.split('/').filter(Boolean).join(' ').replace(/(\d) bhk/i, '$1 BHK').replace(/\b\w/g, (letter) => letter.toUpperCase())} | Interior Design in Jaipur | Cinecore`;
           const breadcrumbLabels: Record<string, string> = {
