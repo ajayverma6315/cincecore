@@ -225,15 +225,6 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
         detail: 'Furniture installation, hardware checks, lighting setup and final finishing are completed before a quality inspection and deep-clean handover.',
       },
     ],
-    proofQuote: {
-      quote:
-        'Our 560 sq ft apartment felt narrow on handover day. After Atelier Verde re-zoned the kitchen and built full-wall storage, friends regularly think it is over 800 sq ft.',
-      author: 'Maya & Tom',
-      role: '1 BHK Homeowners, Porto',
-      result: 'Delivered in 7 weeks · Zero budget variation',
-      image: IMAGES.clientMayaTom,
-      imageAlt: 'Portrait of Maya and Tom',
-    },
     faqs: [
       {
         q: 'Can you design a 1 BHK without making the living room feel cramped?',
@@ -246,6 +237,14 @@ export const BHK_PAGES: Record<BhkId, BhkPageConfig> = {
       {
         q: 'Can you design a 1 BHK specifically for rental income or Airbnb?',
         a: 'Yes. We focus on durable materials, easy-to-maintain finishes, and practical furniture that keep the space guest-ready and simple to reset between stays.',
+      },
+      {
+        q: 'What affects the cost of a 1 BHK interior?',
+        a: 'The flat layout, rooms and furniture in the agreed scope, material choices, and any extra electrical, plumbing or civil work can affect the cost. We list the agreed work and materials in the BOQ before production begins.',
+      },
+      {
+        q: 'How long does 1 BHK interior work take?',
+        a: 'Core Joinery & Kitchen is planned for 5–6 weeks. Complete 1 BHK Turnkey is planned for 7–9 weeks. The planned phases are listed above.',
       },
     ],
   },
