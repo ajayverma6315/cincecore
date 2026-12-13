@@ -36,6 +36,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
       <div className="mx-auto grid h-[72px] max-w-[1240px] grid-cols-[1fr_auto] items-center px-5 md:px-8 lg:h-[76px] lg:grid-cols-[1fr_auto_1fr] xl:px-0">
         <a
           href="/"
+          aria-label="Cinecore Interior Design home"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('home', '/');
@@ -44,10 +45,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
         >
           <img
             src="/images/cinecore-mark.webp"
-            alt=""
+            alt="Cinecore Interior Design logo"
             className="h-10 w-[76px] object-contain md:h-12 md:w-[92px]"
           />
-          <span className="leading-none">
+          <span className="leading-none" aria-hidden="true">
             <span className="block font-display text-[14px] tracking-[0.1em] md:text-[17px] md:tracking-[0.14em]">
               CINECORE
             </span>
