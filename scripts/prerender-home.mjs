@@ -109,18 +109,18 @@ try {
       if (missingAlt.length > 0) {
         throw new Error('Found ' + missingAlt.length + ' image(s) without alt attributes on ' + routePath);
       }
-      const inlineScriptTags = [...markup.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>/gi)].map((match) => match[0]);
-      if (inlineScriptTags.some((tag) => !/\\bnonce="/i.test(tag))) {
+      const inlineScriptTags = [...markup.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>/gi)].map((match) => match[0]);
+      if (inlineScriptTags.some((tag) => !/\bnonce="/i.test(tag))) {
         throw new Error('Found an inline script without a CSP nonce on ' + routePath);
       }
       let html = await fs.readFile(htmlPath, 'utf8');
       let cspMetaCount = 0;
       html = html.replace(
-        /(<meta\\b[^>]*http-equiv="Content-Security-Policy"[^>]*content=")([^"]*)(")/i,
+        /(<meta\b[^>]*http-equiv="Content-Security-Policy"[^>]*content=")([^"]*)(")/i,
         (_match, before, policy, after) => {
           cspMetaCount += 1;
           const updatedPolicy = policy.replace(
-            /script-src\\s+([^;]+)/i,
+            /script-src\s+([^;]+)/i,
             (_directive, sources) => `script-src ${sources} 'nonce-${nonce}'`,
           );
           if (updatedPolicy === policy) {
