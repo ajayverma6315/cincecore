@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {randomBytes} from 'node:crypto';
 import {Writable} from 'node:stream';
 import React from 'react';
 import {renderToPipeableStream} from 'react-dom/server';
@@ -31,7 +32,7 @@ async function findHtmlFiles(directory) {
   return files;
 }
 
-function renderAppToHtml(App) {
+function renderAppToHtml(App, nonce) {
   return new Promise((resolve, reject) => {
     let settled = false;
     let didError = false;
@@ -51,6 +52,7 @@ function renderAppToHtml(App) {
     };
 
     stream = renderToPipeableStream(React.createElement(App), {
+      nonce,
       onAllReady() {
         const chunks = [];
         const output = new Writable({
@@ -96,7 +98,8 @@ try {
     globalThis.window = {location: {pathname: routePath, hash: ''}};
 
     try {
-      const markup = await renderAppToHtml(App);
+      const nonce = randomBytes(18).toString('base64');
+      const markup = await renderAppToHtml(App, nonce);
       const h1Count = (markup.match(/<h1/gi) || []).length;
       if (h1Count !== 1) {
         throw new Error('Expected exactly one H1 on ' + routePath + ', found ' + h1Count);
@@ -106,7 +109,29 @@ try {
       if (missingAlt.length > 0) {
         throw new Error('Found ' + missingAlt.length + ' image(s) without alt attributes on ' + routePath);
       }
-      const html = await fs.readFile(htmlPath, 'utf8');
+      const inlineScriptTags = [...markup.matchAll(/<script\\b(?![^>]*\\bsrc=)[^>]*>/gi)].map((match) => match[0]);
+      if (inlineScriptTags.some((tag) => !/\\bnonce="/i.test(tag))) {
+        throw new Error('Found an inline script without a CSP nonce on ' + routePath);
+      }
+      let html = await fs.readFile(htmlPath, 'utf8');
+      let cspMetaCount = 0;
+      html = html.replace(
+        /(<meta\\b[^>]*http-equiv="Content-Security-Policy"[^>]*content=")([^"]*)(")/i,
+        (_match, before, policy, after) => {
+          cspMetaCount += 1;
+          const updatedPolicy = policy.replace(
+            /script-src\\s+([^;]+)/i,
+            (_directive, sources) => `script-src ${sources} 'nonce-${nonce}'`,
+          );
+          if (updatedPolicy === policy) {
+            throw new Error('CSP script-src directive was not found on ' + routePath);
+          }
+          return before + updatedPolicy + after;
+        },
+      );
+      if (cspMetaCount !== 1) {
+        throw new Error('Expected exactly one CSP meta tag on ' + routePath);
+      }
       const rootPattern = /<div id="root"><\/div>/;
       if (!rootPattern.test(html)) {
         throw new Error('Could not find an empty app root in ' + path.relative(distDir, htmlPath));
