@@ -97,6 +97,15 @@ try {
 
     try {
       const markup = await renderAppToHtml(App);
+      const h1Count = (markup.match(/<h1\\b/gi) || []).length;
+      if (h1Count !== 1) {
+        throw new Error('Expected exactly one H1 on ' + routePath + ', found ' + h1Count);
+      }
+      const imageTags = [...markup.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
+      const missingAlt = imageTags.filter((tag) => !/\\balt\\s*=/.test(tag));
+      if (missingAlt.length > 0) {
+        throw new Error('Found ' + missingAlt.length + ' image(s) without alt attributes on ' + routePath);
+      }
       const html = await fs.readFile(htmlPath, 'utf8');
       const rootPattern = /<div id="root"><\/div>/;
       if (!rootPattern.test(html)) {
