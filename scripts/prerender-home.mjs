@@ -1,36 +1,118 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import {Writable} from 'node:stream';
 import React from 'react';
-import { renderToString } from 'react-dom/server';
+import {renderToPipeableStream} from 'react-dom/server';
 import react from '@vitejs/plugin-react';
-import { createServer } from 'vite';
+import {createServer} from 'vite';
 
 const projectRoot = process.cwd();
+const distDir = path.join(projectRoot, 'dist');
 const vite = await createServer({
   configFile: false,
   plugins: [react()],
-  resolve: { alias: { '@': projectRoot } },
-  server: { middlewareMode: true },
+  resolve: {alias: {'@': projectRoot}},
+  server: {middlewareMode: true},
   appType: 'custom',
   logLevel: 'error',
 });
 
-try {
-  const { default: App } = await vite.ssrLoadModule('/src/App.tsx');
-  const markup = renderToString(React.createElement(App));
-  const indexPath = path.join(projectRoot, 'dist', 'index.html');
-  const html = await fs.readFile(indexPath, 'utf8');
-
-  if (!html.includes('<div id="root"></div>')) {
-    throw new Error('Could not find the empty app root in dist/index.html.');
+async function findHtmlFiles(directory) {
+  const entries = await fs.readdir(directory, {withFileTypes: true});
+  const files = [];
+  for (const entry of entries) {
+    const fullPath = path.join(directory, entry.name);
+    if (entry.isDirectory()) {
+      files.push(...await findHtmlFiles(fullPath));
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      files.push(fullPath);
+    }
   }
+  return files;
+}
 
-  await fs.writeFile(
-    indexPath,
-    html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`),
-    'utf8',
+function renderAppToHtml(App) {
+  return new Promise((resolve, reject) => {
+    let settled = false;
+    let didError = false;
+    let stream;
+    const timeout = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      stream?.abort();
+      reject(new Error('Timed out while waiting for a page, including lazy-loaded content, to render.'));
+    }, 30000);
+
+    const fail = (error) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timeout);
+      reject(error);
+    };
+
+    stream = renderToPipeableStream(React.createElement(App), {
+      onAllReady() {
+        const chunks = [];
+        const output = new Writable({
+          write(chunk, _encoding, callback) {
+            chunks.push(Buffer.from(chunk));
+            callback();
+          },
+        });
+        output.on('error', fail);
+        output.on('finish', () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          if (didError) {
+            reject(new Error('A page failed during server rendering. See the build log for the rendering error.'));
+            return;
+          }
+          resolve(Buffer.concat(chunks).toString('utf8'));
+        });
+        stream.pipe(output);
+      },
+      onShellError: fail,
+      onError(error) {
+        didError = true;
+        console.error('Static render error:', error);
+      },
+    });
+  });
+}
+
+try {
+  const {default: App} = await vite.ssrLoadModule('/src/App.tsx');
+  const htmlFiles = (await findHtmlFiles(distDir)).filter(
+    (file) => path.resolve(file) !== path.resolve(distDir, '404.html'),
   );
+
+  for (const htmlPath of htmlFiles) {
+    const relativeDir = path.relative(distDir, path.dirname(htmlPath));
+    const routePath = relativeDir
+      ? '/' + relativeDir.split(path.sep).join('/') + '/'
+      : '/';
+    const previousWindow = globalThis.window;
+    globalThis.window = {location: {pathname: routePath, hash: ''}};
+
+    try {
+      const markup = await renderAppToHtml(App);
+      const html = await fs.readFile(htmlPath, 'utf8');
+      const rootPattern = /<div id="root"><\/div>/;
+      if (!rootPattern.test(html)) {
+        throw new Error('Could not find an empty app root in ' + path.relative(distDir, htmlPath));
+      }
+      await fs.writeFile(
+        htmlPath,
+        html.replace(rootPattern, '<div id="root">' + markup + '</div>'),
+        'utf8',
+      );
+      console.log('Prerendered ' + routePath);
+    } finally {
+      if (previousWindow === undefined) delete globalThis.window;
+      else globalThis.window = previousWindow;
+    }
+  }
 } finally {
   await vite.close();
 }
-
