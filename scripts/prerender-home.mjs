@@ -97,12 +97,12 @@ try {
 
     try {
       const markup = await renderAppToHtml(App);
-      const h1Count = (markup.match(/<h1\\b/gi) || []).length;
+      const h1Count = (markup.match(/<h1/gi) || []).length;
       if (h1Count !== 1) {
         throw new Error('Expected exactly one H1 on ' + routePath + ', found ' + h1Count);
       }
-      const imageTags = [...markup.matchAll(/<img\\b[^>]*>/gi)].map((match) => match[0]);
-      const missingAlt = imageTags.filter((tag) => !/\\balt\\s*=/.test(tag));
+      const imageTags = [...markup.matchAll(/<img[^>]*>/gi)].map((match) => match[0]);
+      const missingAlt = imageTags.filter((tag) => !/alt=/i.test(tag));
       if (missingAlt.length > 0) {
         throw new Error('Found ' + missingAlt.length + ' image(s) without alt attributes on ' + routePath);
       }
