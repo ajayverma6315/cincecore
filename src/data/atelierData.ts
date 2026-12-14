@@ -416,7 +416,7 @@ export const SERVICES: {
       title: 'Bathroom Design',
       body: 'See how a modern bathroom can make your daily routine more relaxing and refreshing.',
     image: IMAGES.homeBathroom,
-    imageAlt: 'Contemporary Gurugram bathroom with marble walls, a vanity and glass shower',
+    imageAlt: 'Contemporary Jaipur bathroom with marble walls, a vanity and glass shower',
   },
   {
     index: '03',
@@ -424,7 +424,7 @@ export const SERVICES: {
       title: 'Bedroom Design',
       body: 'See how a beautiful bedroom can give you a peaceful space to relax and enjoy your personal time.',
     image: IMAGES.homeBedroom,
-    imageAlt: 'Modern bedroom in Kerala with an upholstered bed and a large window',
+    imageAlt: 'Modern Jaipur bedroom with an upholstered bed and a large window',
   },
 ];
 

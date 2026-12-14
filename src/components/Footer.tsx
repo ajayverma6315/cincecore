@@ -30,12 +30,28 @@ export function Footer({ onNavigate }: FooterProps) {
             <img
               src="/images/cinecore-secondary.webp"
               alt="Cinecore Interior Design — We design for the life inside the building."
+              width={1100}
+              height={733}
+              loading="lazy"
+              decoding="async"
               className="w-[240px] max-w-full rounded-[4px]"
             />
             <p className="mt-5 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
               Interior design for property developers and private clients. Every
               property type, every stage, considered in detail.
             </p>
+            <div className="mt-4 space-y-1 text-[13.5px] leading-[1.6] text-primary-foreground/85">
+              <p className="font-medium text-primary-foreground">Ajay Verma</p>
+              <p>Jaipur, Rajasthan</p>
+              <p>
+                <a
+                  href="tel:9660389898"
+                  className="transition-colors hover:text-primary-foreground"
+                >
+                  9660389898
+                </a>
+              </p>
+            </div>
           </div>
 
           <div>

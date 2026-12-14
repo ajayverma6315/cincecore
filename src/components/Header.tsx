@@ -46,6 +46,10 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
           <img
             src="/images/cinecore-mark.webp"
             alt="Cinecore Interior Design logo"
+            width={560}
+            height={276}
+            decoding="async"
+            fetchPriority="high"
             className="h-10 w-[76px] object-contain md:h-12 md:w-[92px]"
           />
           <span className="leading-none" aria-hidden="true">

@@ -84,7 +84,7 @@ export function ContactFaqSection() {
                 onSubmit={handleSubmit}
                 className="mt-8 rounded-[18px] bg-white p-4 md:p-5"
               >
-                <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
+                <div aria-hidden="true" className="hidden">
                   <label htmlFor="home-contact-website">Leave this field empty</label>
                   <input id="home-contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
                 </div>
