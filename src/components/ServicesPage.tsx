@@ -61,7 +61,7 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
               <div className="overflow-hidden rounded-[14px] bg-accent">
                 <SiteImage
                   src={IMAGES.contactServicesRoom}
-                  alt="Bright residential lounge and dining interior designed by Atelier Verde"
+                  alt="Bright lounge and dining room with warm wood accents"
                   eager
                   className="aspect-[16/11] w-full"
                 />
