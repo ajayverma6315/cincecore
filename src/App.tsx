@@ -132,7 +132,7 @@ function getPageFromLocation(pathname?: string, hash?: string): PageRoute {
 
 const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   home: {
-    title: 'Looking for the best interior designer to design your home in Jaipur?',
+    title: 'Looking for the best interior designer your home in Jaipur?',
     description: 'Cinecore plans Jaipur home interiors around how your family uses each room. We agree on the fee before work starts and share final drawings for your contractor.',
   },
   contact: {
