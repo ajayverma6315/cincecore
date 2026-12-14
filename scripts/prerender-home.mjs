@@ -105,9 +105,11 @@ try {
         throw new Error('Expected exactly one H1 on ' + routePath + ', found ' + h1Count);
       }
       const imageTags = [...markup.matchAll(/<img[^>]*>/gi)].map((match) => match[0]);
-      const missingAlt = imageTags.filter((tag) => !/alt=/i.test(tag));
+      const missingAlt = imageTags.filter(
+        (tag) => !/\balt\s*=\s*"[^"]*\S[^"]*"/i.test(tag),
+      );
       if (missingAlt.length > 0) {
-        throw new Error('Found ' + missingAlt.length + ' image(s) without alt attributes on ' + routePath);
+        throw new Error('Found ' + missingAlt.length + ' image(s) with missing or empty alt text on ' + routePath);
       }
       const inlineScriptTags = [...markup.matchAll(/<script\b(?![^>]*\bsrc=)[^>]*>/gi)].map((match) => match[0]);
       if (inlineScriptTags.some((tag) => !/\bnonce="/i.test(tag))) {

@@ -181,7 +181,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
                 <div className="overflow-hidden rounded-[12px] bg-accent">
                   <SiteImage
                     src={IMAGES.studio}
-                    alt="Interior detail from an Atelier Verde design scheme"
+                    alt="Interior design studio detail with natural materials and warm finishes"
                     imgClassName="object-top"
                     className="aspect-[4/4.2] w-full"
                   />
