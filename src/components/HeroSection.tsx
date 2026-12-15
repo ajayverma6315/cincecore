@@ -10,11 +10,11 @@ export function HeroSection() {
           {/* Intro: Single-line H1, Copy, and CTA */}
           <div className="order-1 lg:col-start-1 lg:row-start-1">
             <h1 className="max-w-full font-display text-[clamp(2.25rem,10vw,4.875rem)] font-normal leading-[1.02] tracking-[-0.03em] text-foreground sm:text-[48px] lg:text-[45px] xl:text-[45px]">
-              Interiors Designed Around the Way You Live in Jaipur
+              Interior Designers in Jaipur for Homes Designed Around You
             </h1>
 
             <p className="mt-5 max-w-[390px] text-[15px] leading-[1.7] text-muted-foreground lg:mt-8">
-              We plan Jaipur homes around your family, your needs and how you use each room.
+              Cinecore Interior Design works on home interiors across Jaipur from complete 1–4 BHK homes to individual kitchens, bathrooms and bedrooms. We help plan room layouts, furniture placement and design details to make the best use of your available space.
             </p>
 
             <button

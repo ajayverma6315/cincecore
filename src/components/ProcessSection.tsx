@@ -54,10 +54,10 @@ export function ProcessSection() {
         <Reveal className="mx-auto max-w-[980px] text-center">
           <p className="eyebrow text-primary/70">How we work</p>
           <h2 className="mt-4 font-display text-[34px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground md:text-[46px]">
-            How We Plan Home Interiors in Jaipur
+            How We Plan Your Home Interiors in Jaipur
           </h2>
           <p className="mx-auto mt-4 max-w-[580px] text-[15px] leading-[1.8] text-muted-foreground md:text-[16px]">
-            We start by learning how your family uses each room. Then we plan the layouts, review design choices with you and share the final drawings after your approval.
+            We start by understanding your space, budget and design preferences. Then we prepare the layouts, discuss furniture placement and work on the design drawings. You can review the plans and suggest changes at each stage before we finalise the design.
           </p>
         </Reveal>
 

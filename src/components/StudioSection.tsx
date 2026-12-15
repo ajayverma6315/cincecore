@@ -28,7 +28,7 @@ export function StudioSection({ onOpenAbout }: StudioSectionProps) {
               A Studio That Listens Before It Designs
             </h2>
             <p className="mt-4 max-w-[580px] text-[15px] leading-[1.8] text-muted-foreground">
-              We plan interiors around your needs. We listen to what you want for your home and help create a space where your family can feel comfortable and at ease.
+              At Cinecore Interior Design, we design residential spaces across Jaipur. We start by understanding your requirements, room sizes and budget. From furniture placement and space planning to individual room designs, we plan each part of your home to make better use of the available space. Whether you need interiors for your entire home or just one room, we help you plan it right.
             </p>
             <button
               type="button"
