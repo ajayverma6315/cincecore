@@ -182,4 +182,34 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smWidth: 480,
     smSrc: '/images/studio-sm.webp',
   },
+  '/images/kitchen-l-shaped.webp': {
+    width: 960,
+    height: 717,
+    smWidth: 520,
+    smSrc: '/images/kitchen-l-shaped-sm.webp',
+  },
+  '/images/kitchen-parallel.webp': {
+    width: 960,
+    height: 717,
+    smWidth: 520,
+    smSrc: '/images/kitchen-parallel-sm.webp',
+  },
+  '/images/kitchen-u-shaped.webp': {
+    width: 960,
+    height: 717,
+    smWidth: 520,
+    smSrc: '/images/kitchen-u-shaped-sm.webp',
+  },
+  '/images/kitchen-island.webp': {
+    width: 960,
+    height: 717,
+    smWidth: 520,
+    smSrc: '/images/kitchen-island-sm.webp',
+  },
+  '/images/kitchen-straight.webp': {
+    width: 960,
+    height: 717,
+    smWidth: 520,
+    smSrc: '/images/kitchen-straight-sm.webp',
+  },
 };

@@ -86,7 +86,13 @@ export interface ServicePageContent {
   mainImageAlt: string;
   secondaryImage: string;
   secondaryImageAlt: string;
-  highlights: { index: string; title: string; body: string }[];
+  highlights: {
+    index: string;
+    title: string;
+    body: string;
+    image?: string;
+    imageAlt?: string;
+  }[];
   specs: [string, string][];
   faqs?: { question: string; answer: string }[];
 }
@@ -236,10 +242,10 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     id: 'kitchen',
     category: 'room',
     eyebrow: 'Specialist Spaces',
-    title: 'Modular Kitchen Design in Jaipur',
+    title: 'Modular Kitchen Design in Jaipur: Layouts, Materials, Vastu & Cost Guide',
     shortLabel: 'Kitchen Design',
     intro:
-      'We plan a modular kitchen in Jaipur around your cooking habits, room size and storage needs. The design can cover kitchen layouts, cabinets, appliances, worktops, lighting and finishes. We prepare drawings for your contractor.',
+      'Planning a modular kitchen involves far more than just picking cabinet colours and glossy finishes. Whether you live in a compact 2BHK apartment in Jagatpura or Mansarovar or an independent villa in Vaishali Nagar or C-Scheme, the right kitchen design depends on your floor dimensions, Indian cooking habits, storage needs and Jaipur’s climate.',
     mainImage: IMAGES.serviceTurnkey,
     mainImageAlt: 'Modern kitchen with marble island and warm timber joinery',
     secondaryImage: IMAGES.processMaterial,
@@ -247,18 +253,38 @@ export const SERVICE_PAGES: Record<ServicePageId, ServicePageContent> = {
     highlights: [
       {
         index: '01',
-        title: 'Ergonomic work triangle',
-        body: 'We plan the sink, hob, fridge and prep area around the space you have and how you cook.',
+        title: 'L-Shaped Kitchen',
+        body: 'An L-shaped kitchen uses two adjoining walls for cabinets and countertops. It is the most popular layout for 2BHK and 3BHK apartments in Jaipur, keeping the cooking zone organised while leaving the central floor area open for easy movement.',
+        image: '/images/kitchen-l-shaped.webp',
+        imageAlt: 'L-shaped modular kitchen in a Jaipur apartment with sage green and warm oak cabinets',
       },
       {
         index: '02',
-        title: 'Cabinets & kitchen storage',
-        body: 'Plan drawers, corner units and modular kitchen cabinets around the cookware and groceries you need to store.',
+        title: 'Parallel (Galley) Kitchen',
+        body: 'A parallel kitchen features two opposite countertops facing each other. It works exceptionally well in narrow rectangular builder flats, allowing you to separate the wet zone (sink and dishwasher) from the dry cooking zone (hob and prep area).',
+        image: '/images/kitchen-parallel.webp',
+        imageAlt: 'Parallel galley modular kitchen with two opposite countertops separating wet and dry zones',
       },
       {
         index: '03',
-        title: 'Worktops, lighting & finishes',
-        body: 'Compare worktop and cabinet finishes, backsplash and task lighting to suit your style, routine and budget.',
+        title: 'U-Shaped Kitchen',
+        body: 'Using three connected walls, a U-shaped layout offers maximum countertop space and storage capacity. It is best suited for spacious kitchens (at least 9–10 feet wide) where two people can work comfortably without bumping into each other.',
+        image: '/images/kitchen-u-shaped.webp',
+        imageAlt: 'Spacious U-shaped modular kitchen with three connected walls of taupe and wood cabinets',
+      },
+      {
+        index: '04',
+        title: 'Island Kitchen',
+        body: 'An island kitchen adds a freestanding counter in the centre for extra prep space, a breakfast counter, or additional storage. It requires generous floor clearance (at least 3.5 to 4 feet around all sides) and works best in large open-plan villas and penthouses.',
+        image: '/images/kitchen-island.webp',
+        imageAlt: 'Luxury island modular kitchen in an open-plan Jaipur villa with marble island and stools',
+      },
+      {
+        index: '05',
+        title: 'Straight (Single-Wall) Kitchen',
+        body: 'All cabinets, the sink, and the hob are aligned along a single wall. This is a smart, space-saving choice for studio apartments, compact flats, and secondary pantries.',
+        image: '/images/kitchen-straight.webp',
+        imageAlt: 'Compact straight single-wall modular kitchen with glossy white and teak cabinets',
       },
     ],
     specs: [
