@@ -213,8 +213,8 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smSrc: '/images/kitchen-straight-sm.webp',
   },
   '/images/bedroom-blog/hero-ivory-sage.webp': {
-    width: 1100,
-    height: 619,
+    width: 1600,
+    height: 900,
     smWidth: 520,
     smSrc: '/images/bedroom-blog/hero-ivory-sage-sm.webp',
   },

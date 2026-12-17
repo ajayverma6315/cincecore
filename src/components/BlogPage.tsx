@@ -158,10 +158,16 @@ export function BlogPage({
                 }
 
                 if (block.type === 'table') {
-                  return (
+                  const isPaletteTable =
+                    block.headers.length === 4 &&
+                    block.headers[0] === 'Role' &&
+                    block.headers[1] === 'Shade label' &&
+                    block.headers[2] === 'Approx. HEX' &&
+                    block.headers[3] === 'Use';
+
+                  const desktopTable = (
                     <div
-                      key={`table-${index}`}
-                      className="overflow-x-auto rounded-[14px] border border-white/15 bg-white/5"
+                      className={`${isPaletteTable ? 'hidden md:block ' : ''}overflow-x-auto rounded-[14px] border border-white/15 bg-white/5`}
                     >
                       <table className="w-full min-w-[540px] border-collapse text-left text-[14px]">
                         <thead>
@@ -211,6 +217,64 @@ export function BlogPage({
                           ))}
                         </tbody>
                       </table>
+                    </div>
+                  );
+
+                  if (!isPaletteTable) {
+                    return <div key={`table-${index}`}>{desktopTable}</div>;
+                  }
+
+                  return (
+                    <div key={`table-${index}`}>
+                      <div className="space-y-3 md:hidden">
+                        {block.rows.map((row, rowIdx) => {
+                          const role = typeof row[0] === 'string' ? row[0] : row[0].text;
+                          const shade = typeof row[1] === 'string' ? row[1] : row[1].text;
+                          const hexCell = row[2];
+                          const hexText = typeof hexCell === 'string' ? hexCell : hexCell.text;
+                          const hexColor = typeof hexCell === 'string' ? hexCell : hexCell.hex;
+                          const useText = typeof row[3] === 'string' ? row[3] : row[3].text;
+
+                          return (
+                            <div
+                              key={rowIdx}
+                              className="rounded-[12px] border border-white/15 bg-white/5 p-3.5"
+                            >
+                              <div className="flex items-center justify-between gap-3">
+                                <div className="flex min-w-0 items-center gap-3">
+                                  <span
+                                    aria-hidden="true"
+                                    className="h-10 w-10 shrink-0 rounded-[8px] border border-white/20"
+                                    style={{ backgroundColor: hexColor }}
+                                  />
+                                  <div className="min-w-0">
+                                    <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-primary">
+                                      {role}
+                                    </p>
+                                    <p className="truncate text-[15px] font-semibold leading-[1.3] text-foreground">
+                                      {shade}
+                                    </p>
+                                  </div>
+                                </div>
+                                <span
+                                  className="shrink-0 rounded-[6px] border border-white/15 px-2.5 py-1 font-mono text-[12.5px] font-semibold"
+                                  style={{
+                                    backgroundColor: hexColor,
+                                    color: getSwatchTextColor(hexColor),
+                                  }}
+                                >
+                                  {hexText}
+                                </span>
+                              </div>
+                              <p className="mt-2.5 border-t border-white/10 pt-2 text-[13.5px] leading-[1.55] text-muted-foreground">
+                                <span className="font-medium text-foreground">Use: </span>
+                                {useText}
+                              </p>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      {desktopTable}
                     </div>
                   );
                 }

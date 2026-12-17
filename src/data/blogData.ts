@@ -40,6 +40,7 @@ export interface BlogPost {
   id: string;
   title: string;
   metaTitle?: string;
+  metaDescription?: string;
   excerpt: string;
   category: string;
   date: string;
@@ -55,7 +56,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: 'colour-combination-for-bedroom-15-ideas-for-indian-homes',
     title: 'Colour Combination for Bedroom: 15 Ideas for Indian Homes',
-    metaTitle: 'Colour Combination for Bedroom: 15 Ideas for Indian Homes | Cinecore',
+    metaTitle: 'Transform Your Bedroom: 15 Ideas for the Perfect Colour Combination for Bedroom Walls',
+    metaDescription:
+      'Explore 15 inspiring ideas for the perfect colour combination for bedroom walls in Indian homes, with beautiful palettes, furniture pairings, HEX codes and practical design tips.',
     excerpt:
       'Choosing a bedroom colour combination is not just about picking two shades that look good together. This guide brings together 15 practical bedroom colour combinations for Indian homes, with wall-use roles, furniture pairings, HEX references, and room-by-room tips.',
     category: 'Bedroom Design',
@@ -63,7 +66,7 @@ export const BLOG_POSTS: BlogPost[] = [
     readTime: '10 min read',
     image: '/images/bedroom-blog/hero-ivory-sage.webp',
     imageAlt:
-      'An illustrative bedroom palette combining warm ivory, muted sage green and natural walnut tones.',
+      'Bright bedroom with warm ivory side walls, muted sage green headboard wall featuring three botanical leaf prints, upholstered beige bed with olive-green cushions, walnut nightstands, sheer curtains, and warm cove ceiling lighting.',
     heroCaption:
       'An illustrative bedroom palette combining warm ivory, muted sage green and natural walnut tones.',
     featured: true,
@@ -152,7 +155,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/01-warm-white-walnut-brown.webp',
-        alt: 'Illustrative palette: warm white with walnut-brown accents.',
+        alt: 'Sunlit bedroom combining a warm white window wall with a rich walnut-brown accent wall behind a beige upholstered bed, dark brown knit throw, and wooden nightstands.',
         caption: 'Illustrative palette: warm white with walnut-brown accents.',
       },
 
@@ -177,7 +180,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/02-greige-sage-green.webp',
-        alt: 'Illustrative palette: greige and sage green.',
+        alt: 'Contemporary bedroom pairing soft greige side walls with a muted sage green accent wall behind the bed, sage knit throw and cushions, walnut side tables, and warm lamps.',
         caption: 'Illustrative palette: greige and sage green.',
       },
 
@@ -202,7 +205,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/03-powder-blue-warm-white.webp',
-        alt: 'Illustrative palette: powder blue and warm white.',
+        alt: 'Airy bedroom with warm white walls and beige drapes alongside a soft powder blue bed-back accent wall, pale blue throw blanket, oak-toned headboard, and armchair by the window.',
         caption: 'Illustrative palette: powder blue and warm white.',
       },
 
@@ -227,7 +230,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/04-terracotta-ivory.webp',
-        alt: 'Illustrative palette: terracotta and ivory.',
+        alt: 'Warm bedroom featuring ivory walls around a muted terracotta bed-back wall, rust-terracotta fringed throw and pillows, woven rug, and natural walnut furniture.',
         caption: 'Illustrative palette: terracotta and ivory.',
       },
 
@@ -252,7 +255,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/05-olive-green-beige.webp',
-        alt: 'Illustrative palette: olive green and beige.',
+        alt: 'Earthy bedroom with warm beige side walls and sheer curtains contrasting a deeper muted olive green headboard wall, olive knitted blanket, indoor palm, and wood nightstands.',
         caption: 'Illustrative palette: olive green and beige.',
       },
 
@@ -277,7 +280,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/06-blush-pink-warm-grey.webp',
-        alt: 'Illustrative palette: blush pink and warm grey.',
+        alt: 'Softly lit bedroom pairing a warm grey window wall and armchair with a muted blush pink accent wall behind the bed, rose floral prints, and a textured blush throw.',
         caption: 'Illustrative palette: blush pink and warm grey.',
       },
 
@@ -302,7 +305,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/07-deep-teal-almond-white.webp',
-        alt: 'Illustrative palette: deep teal and almond white.',
+        alt: 'High-contrast bedroom with almond white surrounding walls and a deep teal focal wall behind a tufted beige headboard, teal velvet pillows, brass bedside lamps, and walnut wood.',
         caption: 'Illustrative palette: deep teal and almond white.',
       },
 
@@ -327,7 +330,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/08-navy-blue-warm-white.webp',
-        alt: 'Illustrative palette: navy blue and warm white.',
+        alt: 'Classic bedroom combining crisp warm white walls with a rich navy blue bed-back accent wall, navy throw and cushions, indigo leaf frames, and warm wooden side tables.',
         caption: 'Illustrative palette: navy blue and warm white.',
       },
 
@@ -352,7 +355,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/09-charcoal-sand-beige.webp',
-        alt: 'Illustrative palette: charcoal and sand beige.',
+        alt: 'Modern structured bedroom balancing sand beige walls and curtains with a soft charcoal headboard wall, charcoal cushions and throw blanket, and glowing cove ceiling lights.',
         caption: 'Illustrative palette: charcoal and sand beige.',
       },
 
@@ -377,7 +380,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/10-lavender-grey-off-white.webp',
-        alt: 'Illustrative palette: lavender grey and off-white.',
+        alt: 'Calm bedroom with off-white main walls and a muted lavender-grey bed-back wall, framed purple floral art, lavender throw and cushions, soft grey curtains, and beige bed.',
         caption: 'Illustrative palette: lavender grey and off-white.',
       },
 
@@ -402,7 +405,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/11-muted-peach-taupe.webp',
-        alt: 'Illustrative palette: muted peach and taupe.',
+        alt: 'Warm bedroom matching a taupe window wall and drapes with a muted peach accent wall behind the bed, peach knit blanket and pillows, and walnut nightstands.',
         caption: 'Illustrative palette: muted peach and taupe.',
       },
 
@@ -427,7 +430,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/12-forest-green-cream.webp',
-        alt: 'Illustrative palette: forest green and cream.',
+        alt: 'Layered bedroom featuring soft cream walls beside a deep forest green headboard focal wall, dark green pillows and throw, cream bedding, and warm bedside lamps.',
         caption: 'Illustrative palette: forest green and cream.',
       },
 
@@ -452,7 +455,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/13-pale-blue-light-greige.webp',
-        alt: 'Illustrative palette: pale blue and light greige.',
+        alt: 'Light, open bedroom pairing pale greige side walls with a soft dusty-blue headboard wall, slate-blue knitted throw and cushions, black-framed window, and light bedding.',
         caption: 'Illustrative palette: pale blue and light greige.',
       },
 
@@ -482,7 +485,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/14-muted-mustard-warm-white.webp',
-        alt: 'Illustrative palette: muted mustard and warm white.',
+        alt: 'Inviting bedroom with warm white walls and an earthy muted mustard accent wall behind the bed, mustard throw and cushions, golden botanical florals, and walnut furniture.',
         caption: 'Illustrative palette: muted mustard and warm white.',
       },
 
@@ -513,7 +516,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/15-clay-pink-sage-green.webp',
-        alt: 'Illustrative palette: clay-pink and sage-green tones.',
+        alt: 'Balanced bedroom pairing a muted sage green window wall with a warm clay-pink bed-back wall, two framed botanical prints, clay-pink cushions, and an olive-sage throw.',
         caption: 'Illustrative palette: clay-pink and sage-green tones.',
       },
 
@@ -553,7 +556,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/16-visual-coordination-guide.webp',
-        alt: 'A visual guide to coordinating the main wall, accent wall, furniture and soft furnishings.',
+        alt: 'Annotated sage-and-ivory bedroom diagram pointing out five coordinated design elements: Main Wall Colour, Accent Wall, Bed / Headboard, Furniture (Wood Tone), and Soft-Furnishing Accent.',
         caption:
           'A visual guide to coordinating the main wall, accent wall, furniture and soft furnishings.',
         aspectClass: 'aspect-[3/2]',
@@ -590,7 +593,7 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'image',
         src: '/images/bedroom-blog/17-three-ways-two-colours.webp',
-        alt: 'Three ways to apply two colours: a full accent wall, a two-tone layout and a painted panel.',
+        alt: 'Side-by-side three-panel comparison of the same bedroom applying sage green and warm ivory as a full accent wall, a lower half-wall two-tone split, and a centred painted panel.',
         caption:
           'Three ways to apply two colours: a full accent wall, a two-tone layout and a painted panel.',
         aspectClass: 'aspect-[3/2]',

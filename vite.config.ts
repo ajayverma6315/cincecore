@@ -113,7 +113,7 @@ export default defineConfig(() => {
             '/portfolio': { title: 'Interior Design Portfolio | Cinecore Jaipur', description: 'View interior design work by Cinecore, including home interiors, kitchens, bedrooms and bathrooms.' },
             '/contact': { title: 'Book a Free First Home Design Consultation | Cinecore', description: 'Planning a home in Jaipur? Book a free first consultation with Cinecore to discuss your room plans, design needs and what you want to change.' },
             '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
-            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Colour Combination for Bedroom: 15 Ideas for Indian Homes | Cinecore', description: 'Discover 15 practical bedroom colour combinations suited to Indian homes — balancing natural light, compact room sizes, warm wood furniture, and Vastu.' },
+            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Transform Your Bedroom: 15 Ideas for the Perfect Colour Combination for Bedroom Walls', description: 'Explore 15 inspiring ideas for the perfect colour combination for bedroom walls in Indian homes, with beautiful palettes, furniture pairings, HEX codes and practical design tips.' },
             '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
             '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
             '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
@@ -151,26 +151,101 @@ export default defineConfig(() => {
           const createBreadcrumbScript = (pathname: string, routeUrl: string) => {
             const origin = new URL(routeUrl).origin;
             const label = breadcrumbLabels[pathname] ?? routeTitle(pathname).split(' | ')[0];
+            const isBlogArticle = pathname.startsWith('/blog/') && pathname !== '/blog';
             const breadcrumb = {
               '@context': 'https://schema.org',
               '@type': 'BreadcrumbList',
-              itemListElement: [
-                {
-                  '@type': 'ListItem',
-                  position: 1,
-                  name: 'Home',
-                  item: `${origin}/`,
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: label,
-                  item: routeUrl,
-                },
-              ],
+              itemListElement: isBlogArticle
+                ? [
+                    {
+                      '@type': 'ListItem',
+                      position: 1,
+                      name: 'Home',
+                      item: `${origin}/`,
+                    },
+                    {
+                      '@type': 'ListItem',
+                      position: 2,
+                      name: 'Blog',
+                      item: `${origin}/blog/`,
+                    },
+                    {
+                      '@type': 'ListItem',
+                      position: 3,
+                      name: label,
+                      item: routeUrl,
+                    },
+                  ]
+                : [
+                    {
+                      '@type': 'ListItem',
+                      position: 1,
+                      name: 'Home',
+                      item: `${origin}/`,
+                    },
+                    {
+                      '@type': 'ListItem',
+                      position: 2,
+                      name: label,
+                      item: routeUrl,
+                    },
+                  ],
             };
             const jsonLd = JSON.stringify(breadcrumb).replace(/</g, '\\u003c');
             return `<script type="application/ld+json" id="breadcrumb-schema">${jsonLd}</script>`;
+          };
+
+          const articleSeo: Record<
+            string,
+            {
+              headline: string;
+              description: string;
+              imageUrl: string;
+              imageWidth: number;
+              imageHeight: number;
+              imageAlt: string;
+            }
+          > = {
+            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': {
+              headline: 'Colour Combination for Bedroom: 15 Ideas for Indian Homes',
+              description:
+                'Explore 15 inspiring ideas for the perfect colour combination for bedroom walls in Indian homes, with beautiful palettes, furniture pairings, HEX codes and practical design tips.',
+              imageUrl: `${baseOrigin}/images/bedroom-blog/hero-ivory-sage.webp`,
+              imageWidth: 1600,
+              imageHeight: 900,
+              imageAlt:
+                'Bright bedroom with warm ivory side walls, muted sage green headboard wall featuring three botanical leaf prints, upholstered beige bed with olive-green cushions, walnut nightstands, sheer curtains, and warm cove ceiling lighting.',
+            },
+          };
+
+          const createArticleSchemaScript = (pathname: string, routeUrl: string) => {
+            const article = articleSeo[pathname];
+            if (!article) return '';
+            const origin = new URL(routeUrl).origin;
+            const blogPosting = {
+              '@context': 'https://schema.org',
+              '@type': 'BlogPosting',
+              '@id': `${routeUrl}#article`,
+              headline: article.headline,
+              description: article.description,
+              image: {
+                '@type': 'ImageObject',
+                url: article.imageUrl,
+                width: article.imageWidth,
+                height: article.imageHeight,
+              },
+              mainEntityOfPage: {
+                '@type': 'WebPage',
+                '@id': routeUrl,
+              },
+              url: routeUrl,
+              publisher: {
+                '@id': `${origin}/#organization`,
+              },
+              inLanguage: 'en-IN',
+            };
+            const jsonLd = JSON.stringify(blogPosting).replace(/</g, '\\u003c');
+            return `<script type="application/ld+json" id="article-schema">${jsonLd}</script>`;
           };
 
           const createServiceSchemaScript = (pathname: string, routeUrl: string) => {
@@ -200,7 +275,8 @@ export default defineConfig(() => {
 
             const title = routeTitle(pathname);
             const description = routeSeo[pathname]?.description ?? 'Explore Cinecore interior design services for homes in Jaipur.';
-            const routeHtml = appHtml
+            const articleMeta = articleSeo[pathname];
+            let routeHtml = appHtml
               .replace(/\s*<link\s+rel="preload"\s+as="image"\s+href="\/images\/homeHeroMain-sm\.webp"[\s\S]*?\/>/i, '')
               .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
               .replace(/(<meta\s+name="description"\s+content=")[^"]+("\s*\/>)/, `$1${description}$2`)
@@ -210,11 +286,24 @@ export default defineConfig(() => {
               .replace(/(property="og:description"\s+content=")[^"]+(")/, `$1${description}$2`)
               .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`)
               .replace(/(name="twitter:description"\s+content=")[^"]+(")/, `$1${description}$2`);
+            if (articleMeta) {
+              const ogImageExtras = [
+                `<meta property="og:image" content="${articleMeta.imageUrl}" />`,
+                `<meta property="og:image:width" content="${articleMeta.imageWidth}" />`,
+                `<meta property="og:image:height" content="${articleMeta.imageHeight}" />`,
+                `<meta property="og:image:alt" content="${articleMeta.imageAlt}" />`,
+              ].join('\n    ');
+              routeHtml = routeHtml
+                .replace(/(property="og:type"\s+content=")[^"]+(")/, '$1article$2')
+                .replace(/<meta\s+property="og:image"\s+content="[^"]+"\s*\/>/, ogImageExtras)
+                .replace(/(name="twitter:image"\s+content=")[^"]+(")/, `$1${articleMeta.imageUrl}$2`);
+            }
             const routeDir = path.join(distDir, pathname.slice(1));
             fs.mkdirSync(routeDir, {recursive: true});
             const breadcrumbScript = createBreadcrumbScript(pathname, canonicalUrl);
+            const articleScript = createArticleSchemaScript(pathname, canonicalUrl);
             const serviceScript = createServiceSchemaScript(pathname, canonicalUrl);
-            const htmlWithStructuredData = routeHtml.replace('</head>', `${breadcrumbScript}${serviceScript}</head>`);
+            const htmlWithStructuredData = routeHtml.replace('</head>', `${breadcrumbScript}${articleScript}${serviceScript}</head>`);
             fs.writeFileSync(path.join(routeDir, 'index.html'), htmlWithStructuredData, 'utf8');
           }
         },

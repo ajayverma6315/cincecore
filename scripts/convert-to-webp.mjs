@@ -35,14 +35,14 @@ function collectImageFiles(dir, extensions) {
   return results;
 }
 
-async function encodeWithinLimit(filePath, { animated = false } = {}) {
+async function encodeWithinLimit(filePath, { animated = false, maxDimension = MAX_DIMENSION } = {}) {
   const input = sharp(filePath, { animated });
   const metadata = await input.metadata();
   if (!metadata.width || !metadata.height) {
     throw new Error(`Could not read image dimensions: ${filePath}`);
   }
 
-  const scale = Math.min(1, MAX_DIMENSION / Math.max(metadata.width, metadata.height));
+  const scale = Math.min(1, maxDimension / Math.max(metadata.width, metadata.height));
   let width = Math.max(1, Math.round(metadata.width * scale));
   let height = Math.max(1, Math.round(metadata.height * scale));
 
@@ -88,18 +88,22 @@ async function runConvertImagesToWebp(rootDir) {
       const extension = parsed.ext.toLowerCase();
       const isWebp = extension === '.webp';
       const webpPath = path.join(parsed.dir, `${parsed.name}.webp`);
+      const maxDimension = filePath.endsWith(path.join('bedroom-blog', 'hero-ivory-sage.webp'))
+        ? 1600
+        : MAX_DIMENSION;
 
       try {
         if (isWebp) {
           const stats = fs.statSync(filePath);
           const metadata = await sharp(filePath).metadata();
           const tooLarge = stats.size > MAX_OUTPUT_BYTES;
-          const tooWide = Math.max(metadata.width ?? 0, metadata.height ?? 0) > MAX_DIMENSION;
+          const tooWide = Math.max(metadata.width ?? 0, metadata.height ?? 0) > maxDimension;
           if (!tooLarge && !tooWide) continue;
         }
 
         const buffer = await encodeWithinLimit(filePath, {
           animated: extension === '.gif',
+          maxDimension,
         });
         fs.writeFileSync(webpPath, buffer);
 

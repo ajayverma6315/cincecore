@@ -197,14 +197,31 @@ export default function App() {
     const seo = activePost
       ? {
           title: activePost.metaTitle ?? `${activePost.title} | Cinecore`,
-          description: activePost.excerpt,
+          description: activePost.metaDescription ?? activePost.excerpt,
         }
       : PAGE_SEO[currentPage];
     const targetPath = activePost ? `/blog/${activePost.id}/` : PAGE_PATHS[currentPage];
     const canonicalUrl = new URL(targetPath, window.location.origin).href;
+    const defaultImageUrl = new URL('/images/heroMain.webp', window.location.origin).href;
+    const articleImageUrl = activePost
+      ? new URL(activePost.image, window.location.origin).href
+      : defaultImageUrl;
     document.title = seo.title;
     const setMeta = (selector: string, content: string) => {
       document.querySelector<HTMLMetaElement>(selector)?.setAttribute('content', content);
+    };
+    const upsertPropertyMeta = (property: string, content: string | null) => {
+      let el = document.querySelector<HTMLMetaElement>(`meta[property="${property}"]`);
+      if (content === null) {
+        el?.remove();
+        return;
+      }
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute('property', property);
+        document.head.append(el);
+      }
+      el.setAttribute('content', content);
     };
     let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
@@ -214,11 +231,17 @@ export default function App() {
     }
     canonical.href = canonicalUrl;
     setMeta('meta[name="description"]', seo.description);
+    setMeta('meta[property="og:type"]', activePost ? 'article' : 'website');
     setMeta('meta[property="og:title"]', seo.title);
     setMeta('meta[property="og:description"]', seo.description);
     setMeta('meta[property="og:url"]', canonicalUrl);
+    setMeta('meta[property="og:image"]', articleImageUrl);
+    upsertPropertyMeta('og:image:width', activePost ? '1600' : null);
+    upsertPropertyMeta('og:image:height', activePost ? '900' : null);
+    upsertPropertyMeta('og:image:alt', activePost ? activePost.imageAlt : null);
     setMeta('meta[name="twitter:title"]', seo.title);
     setMeta('meta[name="twitter:description"]', seo.description);
+    setMeta('meta[name="twitter:image"]', articleImageUrl);
 
     const upsertJsonLd = (id: string, data: Record<string, unknown> | null) => {
       let script = document.getElementById(id) as HTMLScriptElement | null;
@@ -237,6 +260,7 @@ export default function App() {
 
     if (currentPage === 'home' || currentPage === 'notfound') {
       upsertJsonLd('breadcrumb-schema', null);
+      upsertJsonLd('article-schema', null);
       upsertJsonLd('service-schema', null);
       return;
     }
@@ -285,6 +309,34 @@ export default function App() {
               },
             ],
     });
+
+    upsertJsonLd(
+      'article-schema',
+      activePost
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'BlogPosting',
+            '@id': `${canonicalUrl}#article`,
+            headline: activePost.title,
+            description: seo.description,
+            image: {
+              '@type': 'ImageObject',
+              url: articleImageUrl,
+              width: 1600,
+              height: 900,
+            },
+            mainEntityOfPage: {
+              '@type': 'WebPage',
+              '@id': canonicalUrl,
+            },
+            url: canonicalUrl,
+            publisher: {
+              '@id': 'https://cinecoreinteriordesign.in/#organization',
+            },
+            inLanguage: 'en-IN',
+          }
+        : null,
+    );
 
     upsertJsonLd(
       'service-schema',
