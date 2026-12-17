@@ -3,7 +3,7 @@ import path from 'node:path';
 import {randomBytes} from 'node:crypto';
 import {Writable} from 'node:stream';
 import React from 'react';
-import {renderToPipeableStream} from 'react-dom/server';
+import {renderToPipeableStream, renderToString} from 'react-dom/server';
 import react from '@vitejs/plugin-react';
 import {createServer} from 'vite';
 
@@ -99,7 +99,11 @@ try {
 
     try {
       const nonce = randomBytes(18).toString('base64');
-      const markup = await renderAppToHtml(App, nonce);
+      await renderAppToHtml(App, nonce);
+      const markup = renderToString(React.createElement(App));
+      if (/<div\s+hidden\s+id="S:/i.test(markup)) {
+        throw new Error('Prerendered output still contains a hidden Suspense fallback on ' + routePath);
+      }
       const h1Count = (markup.match(/<h1/gi) || []).length;
       if (h1Count !== 1) {
         throw new Error('Expected exactly one H1 on ' + routePath + ', found ' + h1Count);
