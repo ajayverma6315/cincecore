@@ -4,6 +4,7 @@ import {
   SERVICE_PAGES,
   type ServicePageId,
 } from './data/atelierData';
+import { BLOG_POSTS } from './data/blogData';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { StatementSection } from './components/StatementSection';
@@ -119,12 +120,23 @@ function getPageFromHash(hash: string): PageRoute {
   return 'home';
 }
 
+function getBlogSlugFromPath(pathname?: string): string | null {
+  const currentPath =
+    pathname ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
+  const path = currentPath.replace(/\/+$/, '') || '/';
+  const match = path.match(/^\/blog\/([^/]+)$/);
+  if (!match) return null;
+  const slug = match[1];
+  return BLOG_POSTS.some((post) => post.id === slug) ? slug : null;
+}
+
 function getPageFromLocation(pathname?: string, hash?: string): PageRoute {
   const currentPath =
     pathname ?? (typeof window === 'undefined' ? '/' : window.location.pathname);
   const currentHash =
     hash ?? (typeof window === 'undefined' ? '' : window.location.hash);
   const path = currentPath.replace(/\/+$/, '') || '/';
+  if (getBlogSlugFromPath(path)) return 'blog';
   const match = Object.entries(PAGE_PATHS).find(([, routePath]) => (routePath.replace(/\/+$/, '') || '/') === path);
   if (match) return match[0] as PageRoute;
   return path === '/' ? getPageFromHash(currentHash) : 'notfound';
@@ -175,10 +187,21 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState<PageRoute>(getPageFromLocation);
+  const [blogSlug, setBlogSlug] = useState<string | null>(() => getBlogSlugFromPath());
 
   useEffect(() => {
-    const seo = PAGE_SEO[currentPage];
-    const canonicalUrl = new URL(PAGE_PATHS[currentPage], window.location.origin).href;
+    const activePost =
+      currentPage === 'blog' && blogSlug
+        ? BLOG_POSTS.find((post) => post.id === blogSlug) ?? null
+        : null;
+    const seo = activePost
+      ? {
+          title: activePost.metaTitle ?? `${activePost.title} | Cinecore`,
+          description: activePost.excerpt,
+        }
+      : PAGE_SEO[currentPage];
+    const targetPath = activePost ? `/blog/${activePost.id}/` : PAGE_PATHS[currentPage];
+    const canonicalUrl = new URL(targetPath, window.location.origin).href;
     document.title = seo.title;
     const setMeta = (selector: string, content: string) => {
       document.querySelector<HTMLMetaElement>(selector)?.setAttribute('content', content);
@@ -240,15 +263,27 @@ export default function App() {
     upsertJsonLd('breadcrumb-schema', {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cinecoreinteriordesign.in/' },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: breadcrumbNames[currentPage] ?? seo.title.split(' | ')[0],
-          item: canonicalUrl,
-        },
-      ],
+      itemListElement:
+        currentPage === 'blog' && blogSlug
+          ? [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cinecoreinteriordesign.in/' },
+              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://cinecoreinteriordesign.in/blog/' },
+              {
+                '@type': 'ListItem',
+                position: 3,
+                name: BLOG_POSTS.find((post) => post.id === blogSlug)?.title ?? seo.title,
+                item: canonicalUrl,
+              },
+            ]
+          : [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cinecoreinteriordesign.in/' },
+              {
+                '@type': 'ListItem',
+                position: 2,
+                name: breadcrumbNames[currentPage] ?? seo.title.split(' | ')[0],
+                item: canonicalUrl,
+              },
+            ],
     });
 
     upsertJsonLd(
@@ -267,12 +302,13 @@ export default function App() {
           }
         : null,
     );
-  }, [currentPage]);
+  }, [currentPage, blogSlug]);
 
   useEffect(() => {
     const syncLocation = () => {
       const nextPage = getPageFromLocation();
       setCurrentPage(nextPage);
+      setBlogSlug(getBlogSlugFromPath());
       if (nextPage !== 'home') {
         window.scrollTo({ top: 0, behavior: 'auto' });
       }
@@ -281,8 +317,14 @@ export default function App() {
       if (!window.location.hash) return;
       const targetId = window.location.hash.slice(1);
       const nextPage = getPageFromLocation();
-      window.history.replaceState(null, '', PAGE_PATHS[nextPage]);
+      const nextSlug = getBlogSlugFromPath();
+      window.history.replaceState(
+        null,
+        '',
+        nextSlug ? `/blog/${nextSlug}/` : PAGE_PATHS[nextPage],
+      );
       setCurrentPage(nextPage);
+      setBlogSlug(nextSlug);
       if (nextPage === 'home' && targetId !== 'top') {
         requestAnimationFrame(() => document.getElementById(targetId)?.scrollIntoView());
       } else if (nextPage !== 'home') {
@@ -298,9 +340,20 @@ export default function App() {
     };
   }, []);
 
+  const handleSelectBlogPost = (slug: string | null) => {
+    setCurrentPage('blog');
+    setBlogSlug(slug);
+    const nextPath = slug ? `/blog/${slug}/` : PAGE_PATHS.blog;
+    if (window.location.pathname !== nextPath || window.location.hash) {
+      window.history.pushState(null, '', nextPath);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const handleNavigate = (page: PageRoute, sectionId?: string) => {
     if (page !== 'home') {
       setCurrentPage(page);
+      setBlogSlug(null);
       if (window.location.pathname !== PAGE_PATHS[page] || window.location.hash) {
         window.history.pushState(null, '', PAGE_PATHS[page]);
       }
@@ -379,8 +432,11 @@ export default function App() {
             </>
           ) : currentPage === 'blog' ? (
             <>
-              <BlogPage onNavigate={handleNavigate} />
-              <PageFaqSection />
+              <BlogPage
+                onNavigate={handleNavigate}
+                activeSlug={blogSlug}
+                onSelectPost={handleSelectBlogPost}
+              />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'faq' ? (

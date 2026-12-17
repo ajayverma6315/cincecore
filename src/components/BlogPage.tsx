@@ -1,158 +1,544 @@
-import { useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { IMAGES, type PageRoute } from '../data/atelierData';
+import { useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, Clock, Search } from 'lucide-react';
+import { BLOG_POSTS, type BlogPost } from '../data/blogData';
+import { type PageRoute } from '../data/atelierData';
 import { SiteImage } from './SiteImage';
 
 interface BlogPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
+  activeSlug?: string | null;
+  onSelectPost?: (slug: string | null) => void;
 }
 
-const BLOG_POSTS = [
-  {
-    id: 'light-before-furniture',
-    date: 'October 2026',
-    category: 'Design Notes',
-    title: 'Why daylight plans come before furniture',
-    excerpt:
-      'How mapping morning and afternoon sun shapes room proportions, wall finishes and window dressing across residential schemes.',
-    image: IMAGES.casa,
-    imageAlt: 'Sunlit apartment living area in Casa Sol',
-    body: [
-      'Before a single sofa or dining table is chosen, we trace how natural light moves through a floor plan from seven in the morning until dusk. North-facing rooms ask for warmer mineral plasters and brushed oak, while bright coastal orientations can hold cooler stone and crisp linen.',
-      'In multi-unit developments, small shifts in partition placement or glazed sightlines often add more perceived space than increasing square footage. When architecture and interior finish work together early, apartments photograph cleanly and feel immediately welcoming.',
-    ],
-  },
-  {
-    id: 'materials-that-age',
-    date: 'September 2026',
-    category: 'Materials',
-    title: 'Choosing surfaces that wear well over ten years',
-    excerpt:
-      'A practical look at lime plaster, honed travertine, oiled timber and bouclé in high-traffic show homes and family residences.',
-    image: IMAGES.processMaterial,
-    imageAlt: 'Natural stone and timber kitchen material palette',
-    body: [
-      'Show homes have a short sales window, yet the buyers who move in live with those surfaces for a decade or more. Selecting honest, repairable materials protects both the developer’s reputation and the homeowner’s daily comfort.',
-      'We specify matte oiled timbers that can be spot-renewed, natural stone with subtle veining that hides everyday wear, and woven upholstery fabrics rated for residential longevity.',
-    ],
-  },
-  {
-    id: 'show-home-brief',
-    date: 'August 2026',
-    category: 'Developers',
-    title: 'Writing a clear brief for a multi-unit launch',
-    excerpt:
-      'The four decisions that keep interior design, procurement and installation on schedule ahead of your marketing launch.',
-    image: IMAGES.still,
-    imageAlt: 'Finished residential interior with timber joinery',
-    body: [
-      'Most programme delays happen before site access even begins — usually around late sign-off on kitchen elevations, electrical points or bespoke joinery lead times.',
-      'By locking the target buyer profile, unit mix and key long-lead items in week two, our team can coordinate procurement in parallel with construction so handover happens smoothly ahead of photography day.',
-    ],
-  },
-] as const;
+function getSwatchTextColor(hex: string): string {
+  const clean = hex.replace('#', '');
+  if (clean.length !== 6) return '#111827';
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness >= 145 ? '#111827' : '#FFFFFF';
+}
 
-export function BlogPage({ onNavigate }: BlogPageProps) {
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const activePost = BLOG_POSTS.find((p) => p.id === selectedId) ?? null;
+export function BlogPage({
+  onNavigate,
+  activeSlug = null,
+  onSelectPost,
+}: BlogPageProps) {
+  const [activeCategory, setActiveCategory] = useState<string>('All');
+  const [query, setQuery] = useState('');
+
+  const categories = useMemo(() => {
+    const unique = Array.from(new Set(BLOG_POSTS.map((post) => post.category)));
+    return ['All', ...unique];
+  }, []);
+
+  const filteredPosts = useMemo(() => {
+    const term = query.trim().toLowerCase();
+    return BLOG_POSTS.filter((post) => {
+      const matchesCategory =
+        activeCategory === 'All' || post.category === activeCategory;
+      const matchesSearch =
+        !term ||
+        post.title.toLowerCase().includes(term) ||
+        post.excerpt.toLowerCase().includes(term) ||
+        post.category.toLowerCase().includes(term);
+      return matchesCategory && matchesSearch;
+    });
+  }, [activeCategory, query]);
+
+  const activePost: BlogPost | null = activeSlug
+    ? (BLOG_POSTS.find((post) => post.id === activeSlug) ?? null)
+    : null;
+
+  const openPost = (id: string) => {
+    if (onSelectPost) {
+      onSelectPost(id);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const backToList = () => {
+    if (onSelectPost) {
+      onSelectPost(null);
+    } else {
+      onNavigate('blog');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  if (activePost) {
+    const relatedPosts = BLOG_POSTS.filter(
+      (post) => post.id !== activePost.id,
+    ).slice(0, 3);
+
+    return (
+      <div className="bg-secondary">
+        <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 md:px-8 md:pt-16 lg:px-0">
+          <article className="mx-auto max-w-[860px]">
+            <a
+              href="/blog/"
+              onClick={(e) => {
+                e.preventDefault();
+                backToList();
+              }}
+              className="inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              <span>All articles</span>
+            </a>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="text-primary">{activePost.category}</span>
+              <span aria-hidden="true">·</span>
+              <span>{activePost.date}</span>
+              <span aria-hidden="true">·</span>
+              <span className="inline-flex items-center gap-1.5">
+                <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                {activePost.readTime}
+              </span>
+            </div>
+
+            <h1 className="mt-4 font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[38px] md:text-[44px]">
+              {activePost.title}
+            </h1>
+
+            <figure className="mt-8">
+              <div className="overflow-hidden rounded-[18px] bg-accent">
+                <SiteImage
+                  src={activePost.image}
+                  alt={activePost.imageAlt}
+                  eager
+                  priority="high"
+                  sizes="(max-width: 860px) 92vw, 860px"
+                  className="aspect-[16/9] w-full"
+                />
+              </div>
+              {activePost.heroCaption && (
+                <figcaption className="mt-3 text-center text-[13.5px] italic text-muted-foreground">
+                  {activePost.heroCaption}
+                </figcaption>
+              )}
+            </figure>
+
+            <div className="mt-10 space-y-6 text-[15.5px] leading-[1.85] text-foreground/90">
+              {activePost.content.map((block, index) => {
+                if (block.type === 'heading') {
+                  if (block.level === 3) {
+                    return (
+                      <h3
+                        key={`${block.text}-${index}`}
+                        className="pt-5 font-display text-[20px] font-semibold leading-[1.28] text-foreground md:text-[23px]"
+                      >
+                        {block.text}
+                      </h3>
+                    );
+                  }
+                  return (
+                    <h2
+                      key={`${block.text}-${index}`}
+                      className="border-t border-white/10 pt-8 font-display text-[24px] font-semibold leading-[1.22] text-foreground md:text-[28px]"
+                    >
+                      {block.text}
+                    </h2>
+                  );
+                }
+
+                if (block.type === 'list') {
+                  return (
+                    <ul
+                      key={`list-${index}`}
+                      className="list-disc space-y-2.5 pl-6 text-muted-foreground"
+                    >
+                      {block.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  );
+                }
+
+                if (block.type === 'table') {
+                  return (
+                    <div
+                      key={`table-${index}`}
+                      className="overflow-x-auto rounded-[14px] border border-white/15 bg-white/5"
+                    >
+                      <table className="w-full min-w-[540px] border-collapse text-left text-[14px]">
+                        <thead>
+                          <tr className="border-b border-white/15 bg-[#0f2340] text-foreground">
+                            {block.headers.map((header) => (
+                              <th
+                                key={header}
+                                className="px-4 py-3 font-semibold tracking-[0.01em]"
+                              >
+                                {header}
+                              </th>
+                            ))}
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-white/10">
+                          {block.rows.map((row, rowIdx) => (
+                            <tr key={rowIdx}>
+                              {row.map((cell, cellIdx) => {
+                                if (typeof cell === 'string') {
+                                  return (
+                                    <td
+                                      key={cellIdx}
+                                      className={`px-4 py-3 leading-[1.6] ${
+                                        cellIdx === 0
+                                          ? 'font-medium text-foreground'
+                                          : 'text-muted-foreground'
+                                      }`}
+                                    >
+                                      {cell}
+                                    </td>
+                                  );
+                                }
+                                return (
+                                  <td
+                                    key={cellIdx}
+                                    className="px-4 py-3 font-mono text-[13px] font-medium"
+                                    style={{
+                                      backgroundColor: cell.hex,
+                                      color: getSwatchTextColor(cell.hex),
+                                    }}
+                                  >
+                                    {cell.text}
+                                  </td>
+                                );
+                              })}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+
+                if (block.type === 'image') {
+                  return (
+                    <figure
+                      key={`${block.src}-${index}`}
+                      className="rounded-[18px] border border-white/10 bg-[#f6efe2] p-4 sm:p-6"
+                    >
+                      <div className="overflow-hidden rounded-[12px] bg-accent">
+                        <SiteImage
+                          src={block.src}
+                          alt={block.alt}
+                          sizes="(max-width: 860px) 92vw, 810px"
+                          className={`${block.aspectClass ?? 'aspect-[4/3]'} w-full`}
+                        />
+                      </div>
+                      {block.caption && (
+                        <figcaption className="mt-3 text-center text-[13.5px] italic text-[#3b4252]">
+                          {block.caption}
+                        </figcaption>
+                      )}
+                    </figure>
+                  );
+                }
+
+                if (block.type === 'faq') {
+                  return (
+                    <div
+                      key={`faq-${index}`}
+                      className="divide-y divide-white/10 rounded-[16px] border border-white/10 bg-white/5 px-5 sm:px-7"
+                    >
+                      {block.items.map((faq) => (
+                        <div key={faq.q} className="py-5">
+                          <h3 className="font-display text-[17px] font-semibold leading-[1.35] text-foreground md:text-[18px]">
+                            {faq.q}
+                          </h3>
+                          <p className="mt-2 text-[14.5px] leading-[1.75] text-muted-foreground">
+                            {faq.a}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                }
+
+                return (
+                  <p key={`para-${index}`} className="text-muted-foreground">
+                    {block.text}
+                  </p>
+                );
+              })}
+            </div>
+
+            <div className="mt-12 rounded-[18px] border border-white/15 bg-white/5 p-6 md:p-8">
+              <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
+                Planning a Bedroom Makeover? Talk to Cinecore Interiors
+              </h2>
+              <p className="mt-3 text-[15px] leading-[1.8] text-muted-foreground">
+                A well-planned bedroom brings wall colours, furniture, lighting,
+                storage and finishes together. Cinecore Interiors can help you
+                develop a bedroom design around your space, preferences and
+                practical requirements. Explore our{' '}
+                <a
+                  href="/bedroom-interior-design/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('bedroom');
+                  }}
+                  className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                >
+                  bedroom interior design service
+                </a>{' '}
+                or{' '}
+                <a
+                  href="/contact/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('contact');
+                  }}
+                  className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                >
+                  get in touch
+                </a>{' '}
+                to discuss your project.
+              </p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('contact')}
+                  className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+                >
+                  <span>Book a consultation</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('bedroom')}
+                  className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
+                >
+                  <span>Bedroom Design Service</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          {relatedPosts.length > 0 && (
+            <section className="mt-16 border-t border-white/15 pt-12">
+              <h2 className="font-display text-[24px] font-semibold text-foreground">
+                More articles
+              </h2>
+              <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {relatedPosts.map((post) => (
+                  <BlogCard key={post.id} post={post} onOpen={openPost} />
+                ))}
+              </div>
+            </section>
+          )}
+        </main>
+      </div>
+    );
+  }
+
+  const featuredPost =
+    activeCategory === 'All' && !query.trim()
+      ? (filteredPosts.find((post) => post.featured) ?? filteredPosts[0] ?? null)
+      : null;
+  const gridPosts = featuredPost
+    ? filteredPosts.filter((post) => post.id !== featuredPost.id)
+    : filteredPosts;
 
   return (
     <div className="bg-secondary">
       <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 md:px-8 md:pt-16 lg:px-0">
-        {activePost ? (
-          <article className="mx-auto max-w-[780px]">
-            <button
-              type="button"
-              onClick={() => setSelectedId(null)}
-              className="inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-deep"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>All articles</span>
-            </button>
+        <button
+          type="button"
+          onClick={() => onNavigate('home', '#top')}
+          className="inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to home</span>
+        </button>
 
-            <p className="mt-8 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
-              {activePost.category} · {activePost.date}
-            </p>
-            <h1 className="mt-4 font-display text-[34px] font-light leading-[1.12] tracking-[-0.02em] text-foreground md:text-[48px]">
-              {activePost.title}
-            </h1>
+        <header className="mt-8">
+          <h1 className="font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground sm:text-[40px] md:text-[46px]">
+            Blog
+          </h1>
+        </header>
 
-            <div className="mt-8 overflow-hidden rounded-[18px] bg-accent">
-              <SiteImage
-                src={activePost.image}
-                alt={activePost.imageAlt}
-                eager
-                className="aspect-[16/9] w-full"
-              />
-            </div>
-
-            <div className="mt-8 space-y-5 text-[15.5px] leading-[1.85] text-foreground/85">
-              {activePost.body.map((para) => (
-                <p key={para}>{para}</p>
-              ))}
-            </div>
-          </article>
-        ) : (
+        {BLOG_POSTS.length > 0 ? (
           <>
-            <button
-              type="button"
-              onClick={() => onNavigate('home', '#top')}
-              className="inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-deep"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>Back to home</span>
-            </button>
+            {BLOG_POSTS.length > 1 && (
+              <div className="mt-10 flex flex-col gap-4 border-y border-white/10 py-5 md:flex-row md:items-center md:justify-between">
+                <div className="flex flex-wrap gap-2">
+                  {categories.map((category) => {
+                    const isActive = category === activeCategory;
+                    return (
+                      <button
+                        key={category}
+                        type="button"
+                        onClick={() => setActiveCategory(category)}
+                        className={`rounded-full px-4 py-2 text-[12.5px] font-medium transition-colors ${
+                          isActive
+                            ? 'bg-primary text-primary-foreground'
+                            : 'border border-white/15 bg-white/5 text-foreground/85 hover:bg-white/10'
+                        }`}
+                      >
+                        {category}
+                      </button>
+                    );
+                  })}
+                </div>
 
-            <p className="eyebrow mt-8 text-primary/70">Blog</p>
-            <h1 className="mt-4 max-w-[600px] font-display text-[38px] font-light leading-[1.08] tracking-[-0.02em] text-foreground md:text-[52px]">
-              Studio notes &amp; articles.
-            </h1>
-            <p className="mt-4 max-w-[480px] text-[15px] leading-[1.75] text-muted-foreground">
-              Short essays on interior architecture, material choices and
-              preparing residential developments for handover.
-            </p>
+                <div className="relative w-full md:w-[260px]">
+                  <Search
+                    className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search articles..."
+                    aria-label="Search articles"
+                    className="w-full rounded-full border border-white/15 bg-white/5 py-2.5 pl-10 pr-4 text-[13.5px] text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none"
+                  />
+                </div>
+              </div>
+            )}
 
-            <div className="mt-12 grid gap-8 md:grid-cols-3">
-              {BLOG_POSTS.map((post) => (
-                <article
-                  key={post.id}
-                  className="group flex flex-col overflow-hidden rounded-[18px] bg-white transition-transform duration-300 hover:-translate-y-1"
+            {featuredPost && (
+              <article className="group mt-10 grid overflow-hidden rounded-[20px] border border-white/10 bg-white/5 transition-colors hover:border-white/20 lg:grid-cols-[1.2fr_1fr]">
+                <a
+                  href={`/blog/${featuredPost.id}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPost(featuredPost.id);
+                  }}
+                  className="block overflow-hidden bg-accent text-left"
                 >
-                  <div className="overflow-hidden bg-accent">
-                    <SiteImage
-                      src={post.image}
-                      alt={post.imageAlt}
-                      className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
+                  <SiteImage
+                    src={featuredPost.image}
+                    alt={featuredPost.imageAlt}
+                    eager
+                    sizes="(max-width: 1023px) 92vw, 680px"
+                    className="aspect-[16/10] h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </a>
+                <div className="flex flex-col justify-center p-6 md:p-10">
+                  <div className="flex flex-wrap items-center gap-2.5 text-[11.5px] uppercase tracking-[0.14em] text-muted-foreground">
+                    <span className="text-primary">{featuredPost.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{featuredPost.date}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{featuredPost.readTime}</span>
                   </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="text-[11.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {post.category} · {post.date}
-                    </p>
-                    <h2 className="mt-3 font-display text-[22px] font-semibold leading-snug text-foreground">
-                      {post.title}
-                    </h2>
-                    <p className="mt-3 flex-1 text-[13.5px] leading-[1.75] text-muted-foreground">
-                      {post.excerpt}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setSelectedId(post.id);
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                  <h2 className="mt-4 font-display text-[24px] font-semibold leading-[1.2] text-foreground md:text-[30px]">
+                    <a
+                      href={`/blog/${featuredPost.id}/`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openPost(featuredPost.id);
                       }}
-                      className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-deep"
+                      className="transition-colors hover:text-primary"
                     >
-                      <span>Read article</span>
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
+                      {featuredPost.title}
+                    </a>
+                  </h2>
+                  <p className="mt-4 text-[14.5px] leading-[1.75] text-muted-foreground">
+                    {featuredPost.excerpt}
+                  </p>
+                  <a
+                    href={`/blog/${featuredPost.id}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openPost(featuredPost.id);
+                    }}
+                    className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+                  >
+                    <span>Read article</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                </div>
+              </article>
+            )}
+
+            {gridPosts.length > 0 ? (
+              <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                {gridPosts.map((post) => (
+                  <BlogCard key={post.id} post={post} onOpen={openPost} />
+                ))}
+              </div>
+            ) : !featuredPost ? (
+              <div className="mt-12 rounded-[18px] border border-white/10 bg-white/5 px-6 py-12 text-center">
+                <p className="text-[15px] text-muted-foreground">
+                  No articles match your search.
+                </p>
+              </div>
+            ) : null}
           </>
-        )}
+        ) : null}
       </main>
     </div>
+  );
+}
+
+function BlogCard({
+  post,
+  onOpen,
+}: {
+  post: BlogPost;
+  onOpen: (id: string) => void;
+}) {
+  const href = `/blog/${post.id}/`;
+  return (
+    <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
+      <a
+        href={href}
+        onClick={(e) => {
+          e.preventDefault();
+          onOpen(post.id);
+        }}
+        className="block overflow-hidden bg-accent text-left"
+      >
+        <SiteImage
+          src={post.image}
+          alt={post.imageAlt}
+          sizes="(max-width: 767px) 92vw, (max-width: 1200px) 46vw, 380px"
+          className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+      </a>
+      <div className="flex flex-1 flex-col p-6">
+        <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+          <span className="text-primary">{post.category}</span>
+          <span aria-hidden="true">·</span>
+          <span>{post.date}</span>
+        </div>
+        <h3 className="mt-3 font-display text-[19px] font-semibold leading-[1.3] text-foreground">
+          <a
+            href={href}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpen(post.id);
+            }}
+            className="transition-colors hover:text-primary"
+          >
+            {post.title}
+          </a>
+        </h3>
+        <p className="mt-3 flex-1 text-[14px] leading-[1.7] text-muted-foreground">
+          {post.excerpt}
+        </p>
+        <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4 text-[12.5px]">
+          <span className="text-muted-foreground">{post.readTime}</span>
+          <a
+            href={href}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpen(post.id);
+            }}
+            className="inline-flex items-center gap-1.5 font-medium text-primary transition-colors hover:text-foreground"
+          >
+            <span>Read article</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </article>
   );
 }

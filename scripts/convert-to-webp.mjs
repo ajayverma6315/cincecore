@@ -71,7 +71,9 @@ async function encodeWithinLimit(filePath, { animated = false } = {}) {
   );
 }
 
-export async function convertImagesToWebp(rootDir) {
+let conversionLock = Promise.resolve();
+
+async function runConvertImagesToWebp(rootDir) {
   const targetDirs = [
     path.join(rootDir, 'public', 'images'),
     path.join(rootDir, 'src', 'assets', 'images'),
@@ -81,30 +83,53 @@ export async function convertImagesToWebp(rootDir) {
   for (const dir of targetDirs) {
     const files = collectImageFiles(dir, IMAGE_EXTENSIONS);
     for (const filePath of files) {
+      if (!fs.existsSync(filePath)) continue;
       const parsed = path.parse(filePath);
       const extension = parsed.ext.toLowerCase();
       const isWebp = extension === '.webp';
       const webpPath = path.join(parsed.dir, `${parsed.name}.webp`);
 
-      if (isWebp) {
-        const stats = fs.statSync(filePath);
-        const metadata = await sharp(filePath).metadata();
-        const tooLarge = stats.size > MAX_OUTPUT_BYTES;
-        const tooWide = Math.max(metadata.width ?? 0, metadata.height ?? 0) > MAX_DIMENSION;
-        if (!tooLarge && !tooWide) continue;
+      try {
+        if (isWebp) {
+          const stats = fs.statSync(filePath);
+          const metadata = await sharp(filePath).metadata();
+          const tooLarge = stats.size > MAX_OUTPUT_BYTES;
+          const tooWide = Math.max(metadata.width ?? 0, metadata.height ?? 0) > MAX_DIMENSION;
+          if (!tooLarge && !tooWide) continue;
+        }
+
+        const buffer = await encodeWithinLimit(filePath, {
+          animated: extension === '.gif',
+        });
+        fs.writeFileSync(webpPath, buffer);
+
+        if (!isWebp && fs.existsSync(filePath)) {
+          try {
+            fs.unlinkSync(filePath);
+          } catch (error) {
+            if (error?.code !== 'ENOENT') throw error;
+          }
+        }
+        converted.push({ from: filePath, to: webpPath, bytes: buffer.length });
+      } catch (error) {
+        if (error?.code === 'ENOENT' || /Input file is missing/i.test(String(error?.message))) {
+          continue;
+        }
+        throw error;
       }
-
-      const buffer = await encodeWithinLimit(filePath, {
-        animated: extension === '.gif',
-      });
-      fs.writeFileSync(webpPath, buffer);
-
-      if (!isWebp) fs.unlinkSync(filePath);
-      converted.push({ from: filePath, to: webpPath, bytes: buffer.length });
     }
   }
 
   return converted;
+}
+
+export function convertImagesToWebp(rootDir) {
+  const next = conversionLock.then(
+    () => runConvertImagesToWebp(rootDir),
+    () => runConvertImagesToWebp(rootDir),
+  );
+  conversionLock = next.catch(() => {});
+  return next;
 }
 
 const isMain =
