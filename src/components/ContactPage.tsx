@@ -341,10 +341,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               </p>
             </div>
 
-            <div className="min-h-[260px] lg:min-h-[360px]">
+            <div className="aspect-[4/4.5] lg:aspect-auto lg:min-h-[380px]">
               <SiteImage
                 src={IMAGES.contactServicesRoom}
                 alt="Bright living room with curved sofa, olive tree, and steel-framed windows"
+                sizes="(max-width: 1023px) 92vw, 448px"
                 className="h-full w-full"
               />
             </div>

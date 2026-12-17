@@ -37,8 +37,8 @@ const GUIDE_PILLARS = [
     index: '03',
     title: 'Personal by design',
     body: 'Calm palettes shaped around how you actually live and rest.',
-    image: IMAGES.processDetail,
-    alt: 'Handpicked ceramics and woven natural linen styling',
+    image: IMAGES.bedroom,
+    alt: 'Calm Jaipur bedroom interior designed around daily rest',
     Icon: HeartHandshake,
   },
 ] as const;

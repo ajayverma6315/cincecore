@@ -135,8 +135,7 @@ h4 {
 }
 
 .cv-auto {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 640px;
+  position: relative;
 }
 
 

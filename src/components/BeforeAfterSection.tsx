@@ -89,7 +89,7 @@ export function BeforeAfterSection() {
               }
             }}
             onDragStart={(e) => e.preventDefault()}
-            className={`relative aspect-[4/3] w-full touch-pan-y select-none overflow-hidden rounded-[18px] bg-accent md:aspect-[16/9] ${
+            className={`relative mx-auto aspect-[4/4.2] w-full max-w-[780px] touch-pan-y select-none overflow-hidden rounded-[18px] bg-accent md:aspect-[4/3.6] ${
               dragging ? 'cursor-grabbing' : 'cursor-ew-resize'
             }`}
           >
@@ -97,6 +97,7 @@ export function BeforeAfterSection() {
               src={IMAGES.afterRoomJaipur}
               alt="Illustrative finished Jaipur living room based on the same room layout"
               draggable={false}
+              sizes="(max-width: 767px) 92vw, 780px"
               className="pointer-events-none absolute inset-0 h-full w-full"
             />
             <div
@@ -107,6 +108,7 @@ export function BeforeAfterSection() {
                 src={IMAGES.beforeRoom}
                 alt="Unfinished room before interior work"
                 draggable={false}
+                sizes="(max-width: 767px) 92vw, 780px"
                 className="absolute inset-0 h-full w-full"
               />
             </div>

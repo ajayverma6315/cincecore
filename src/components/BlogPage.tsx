@@ -410,14 +410,14 @@ export function BlogPage({
                     e.preventDefault();
                     openPost(featuredPost.id);
                   }}
-                  className="block overflow-hidden bg-accent text-left"
+                  className="block h-full overflow-hidden bg-accent text-left"
                 >
                   <SiteImage
                     src={featuredPost.image}
                     alt={featuredPost.imageAlt}
                     eager
                     sizes="(max-width: 1023px) 92vw, 680px"
-                    className="aspect-[16/10] h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
+                    className="aspect-[16/10] w-full lg:h-full transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </a>
                 <div className="flex flex-col justify-center p-6 md:p-10">

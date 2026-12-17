@@ -40,14 +40,20 @@ export function SiteImage({
 
   const initialSrc = isAvatar && meta?.xsSrc ? meta.xsSrc : preferredSrc;
   const [activeSrc, setActiveSrc] = useState(initialSrc);
+  const [disableSrcSet, setDisableSrcSet] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     setActiveSrc(isAvatar && meta?.xsSrc ? meta.xsSrc : resolveWebpSrc(src));
+    setDisableSrcSet(false);
     setFailed(false);
   }, [src, isAvatar, meta?.xsSrc]);
 
   const handleError = () => {
+    if (!disableSrcSet && !isAvatar && meta) {
+      setDisableSrcSet(true);
+      return;
+    }
     if (activeSrc !== src) {
       setActiveSrc(src);
     } else {
@@ -56,7 +62,7 @@ export function SiteImage({
   };
 
   const srcSet =
-    !isAvatar && meta && activeSrc === preferredSrc
+    !disableSrcSet && !isAvatar && meta && activeSrc === preferredSrc
       ? `${meta.smSrc} ${meta.smWidth}w, ${preferredSrc} ${meta.width}w`
       : undefined;
 

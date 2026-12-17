@@ -201,6 +201,7 @@ export default defineConfig(() => {
             const title = routeTitle(pathname);
             const description = routeSeo[pathname]?.description ?? 'Explore Cinecore interior design services for homes in Jaipur.';
             const routeHtml = appHtml
+              .replace(/\s*<link\s+rel="preload"\s+as="image"\s+href="\/images\/homeHeroMain-sm\.webp"[\s\S]*?\/>/i, '')
               .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
               .replace(/(<meta\s+name="description"\s+content=")[^"]+("\s*\/>)/, `$1${description}$2`)
               .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, `$1${canonicalUrl}$2`)

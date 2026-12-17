@@ -58,12 +58,13 @@ export function ServicesPage({ onNavigate }: ServicesPageProps) {
                 </div>
               </div>
 
-              <div className="overflow-hidden rounded-[14px] bg-accent">
+              <div className="mx-auto w-full max-w-[440px] overflow-hidden rounded-[14px] bg-accent lg:ml-auto lg:mr-0">
                 <SiteImage
                   src={IMAGES.contactServicesRoom}
                   alt="Bright residential lounge and dining interior designed by Atelier Verde"
                   eager
-                  className="aspect-[16/11] w-full"
+                  sizes="(max-width: 1023px) 92vw, 440px"
+                  className="aspect-[4/4.4] w-full"
                 />
               </div>
             </div>

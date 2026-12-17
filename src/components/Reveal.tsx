@@ -30,7 +30,7 @@ function getObserver(): IntersectionObserver | null {
           }
         }
       },
-      { rootMargin: '60px 0px -30px 0px', threshold: 0.01 },
+      { rootMargin: '180px 0px 180px 0px', threshold: 0 },
     );
   }
   return sharedObserver;
@@ -57,23 +57,56 @@ export function Reveal({
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight + 60) {
+    const isNearOrAboveViewport = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight + 140;
+    };
+
+    if (isNearOrAboveViewport()) {
+      setVisible(true);
       return;
     }
 
     const observer = getObserver();
     if (!observer) {
+      setVisible(true);
       return;
     }
 
-    setVisible(false);
-    callbacks.set(el, () => setVisible(true));
-    observer.observe(el);
-
-    return () => {
+    let revealed = false;
+    let rafId = 0;
+    const show = () => {
+      if (revealed) return;
+      revealed = true;
+      setVisible(true);
       callbacks.delete(el);
       observer.unobserve(el);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
+    };
+
+    const onScrollOrResize = () => {
+      if (revealed || rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        if (isNearOrAboveViewport()) {
+          show();
+        }
+      });
+    };
+
+    setVisible(false);
+    callbacks.set(el, show);
+    observer.observe(el);
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      callbacks.delete(el);
+      observer.unobserve(el);
+      window.removeEventListener('scroll', onScrollOrResize);
+      window.removeEventListener('resize', onScrollOrResize);
     };
   }, []);
 
