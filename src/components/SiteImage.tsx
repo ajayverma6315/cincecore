@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IMAGE_VARIANTS } from '../data/imageVariants';
 
 interface SiteImageProps {
@@ -39,6 +39,7 @@ export function SiteImage({
   const isAvatar = variant === 'avatar' && meta?.xsSrc;
 
   const initialSrc = isAvatar && meta?.xsSrc ? meta.xsSrc : preferredSrc;
+  const imgRef = useRef<HTMLImageElement | null>(null);
   const [activeSrc, setActiveSrc] = useState(initialSrc);
   const [disableSrcSet, setDisableSrcSet] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -50,16 +51,42 @@ export function SiteImage({
   }, [src, isAvatar, meta?.xsSrc]);
 
   const handleError = () => {
+    const failedUrl = imgRef.current?.currentSrc || imgRef.current?.src || activeSrc;
+
     if (!disableSrcSet && !isAvatar && meta) {
       setDisableSrcSet(true);
+      if (meta.smSrc && failedUrl.endsWith(preferredSrc)) {
+        if (src !== preferredSrc) {
+          setActiveSrc(src);
+        } else {
+          setActiveSrc(meta.smSrc);
+        }
+      }
       return;
     }
-    if (activeSrc !== src) {
+
+    if (activeSrc === preferredSrc && src !== preferredSrc) {
       setActiveSrc(src);
-    } else {
-      setFailed(true);
+      return;
     }
+
+    if (meta?.smSrc && activeSrc !== meta.smSrc) {
+      setDisableSrcSet(true);
+      setActiveSrc(meta.smSrc);
+      return;
+    }
+
+    setFailed(true);
   };
+
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img && img.complete && img.naturalWidth === 0 && !failed) {
+      handleError();
+    }
+    // Check once after hydration for eager images that failed before JS attached.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const srcSet =
     !disableSrcSet && !isAvatar && meta && activeSrc === preferredSrc
@@ -76,6 +103,7 @@ export function SiteImage({
         </span>
       ) : (
         <img
+          ref={imgRef}
           src={activeSrc}
           srcSet={srcSet}
           sizes={srcSet ? sizes : undefined}
