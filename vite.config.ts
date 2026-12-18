@@ -113,7 +113,7 @@ export default defineConfig(() => {
             '/portfolio': { title: 'Interior Design Portfolio | Cinecore Jaipur', description: 'View interior design work by Cinecore, including home interiors, kitchens, bedrooms and bathrooms.' },
             '/contact': { title: 'Book a Free First Home Design Consultation | Cinecore', description: 'Planning a home in Jaipur? Book a free first consultation with Cinecore to discuss your room plans, design needs and what you want to change.' },
             '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
-            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Transform Your Bedroom: 15 Ideas for the Perfect Colour Combination for Bedroom Walls', description: 'Explore 15 inspiring ideas for the perfect colour combination for bedroom walls in Indian homes, with beautiful palettes, furniture pairings, HEX codes and practical design tips.' },
+            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Bedroom Colour Combination Ideas: 15 Designs for Indian Homes', description: 'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.' },
             '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
             '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
             '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
@@ -134,7 +134,7 @@ export default defineConfig(() => {
             '/portfolio': 'Portfolio',
             '/contact': 'Contact Us',
             '/blog': 'Blog',
-            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': 'Colour Combination for Bedroom: 15 Ideas for Indian Homes',
+            '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
             '/faq': 'FAQ',
             '/terms': 'Terms & Conditions',
             '/privacy-policy': 'Privacy Policy',
@@ -207,9 +207,9 @@ export default defineConfig(() => {
             }
           > = {
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': {
-              headline: 'Colour Combination for Bedroom: 15 Ideas for Indian Homes',
+              headline: '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
               description:
-                'Explore 15 inspiring ideas for the perfect colour combination for bedroom walls in Indian homes, with beautiful palettes, furniture pairings, HEX codes and practical design tips.',
+                'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.',
               imageUrl: `${baseOrigin}/images/bedroom-blog/hero-ivory-sage.webp`,
               imageWidth: 1600,
               imageHeight: 900,

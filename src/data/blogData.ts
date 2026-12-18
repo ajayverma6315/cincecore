@@ -55,10 +55,10 @@ export interface BlogPost {
 export const BLOG_POSTS: BlogPost[] = [
   {
     id: 'colour-combination-for-bedroom-15-ideas-for-indian-homes',
-    title: 'Colour Combination for Bedroom: 15 Ideas for Indian Homes',
-    metaTitle: 'Transform Your Bedroom: 15 Ideas for the Perfect Colour Combination for Bedroom Walls',
+    title: '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
+    metaTitle: 'Bedroom Colour Combination Ideas: 15 Designs for Indian Homes',
     metaDescription:
-      'Explore 15 inspiring ideas for the perfect colour combination for bedroom walls in Indian homes, with beautiful palettes, furniture pairings, HEX codes and practical design tips.',
+      'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.',
     excerpt:
       'Choosing a bedroom colour combination is not just about picking two shades that look good together. This guide brings together 15 practical bedroom colour combinations for Indian homes, with wall-use roles, furniture pairings, HEX references, and room-by-room tips.',
     category: 'Bedroom Design',
