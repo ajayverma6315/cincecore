@@ -331,54 +331,109 @@ export function BlogPage({
             </div>
 
             <div className="mt-12 rounded-[18px] border border-white/15 bg-white/5 p-6 md:p-8">
-              <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
-                Planning a Bedroom Makeover? Talk to Cinecore Interiors
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.8] text-muted-foreground">
-                A well-planned bedroom brings wall colours, furniture, lighting,
-                storage and finishes together. Cinecore Interiors can help you
-                develop a bedroom design around your space, preferences and
-                practical requirements. Explore our{' '}
-                <a
-                  href="/bedroom-interior-design/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('bedroom');
-                  }}
-                  className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
-                >
-                  bedroom interior design service
-                </a>{' '}
-                or{' '}
-                <a
-                  href="/contact/"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('contact');
-                  }}
-                  className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
-                >
-                  get in touch
-                </a>{' '}
-                to discuss your project.
-              </p>
-              <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('contact')}
-                  className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
-                >
-                  <span>Book a consultation</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('bedroom')}
-                  className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
-                >
-                  <span>Bedroom Design Service</span>
-                </button>
-              </div>
+              {activePost.category === 'Bedroom Design' ? (
+                <>
+                  <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
+                    Planning a Bedroom Makeover? Talk to Cinecore Interiors
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-muted-foreground">
+                    A well-planned bedroom brings wall colours, furniture, lighting,
+                    storage and finishes together. Cinecore Interiors can help you
+                    develop a bedroom design around your space, preferences and
+                    practical requirements. Explore our{' '}
+                    <a
+                      href="/bedroom-interior-design/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('bedroom');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      bedroom interior design service
+                    </a>{' '}
+                    or{' '}
+                    <a
+                      href="/contact/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('contact');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      get in touch
+                    </a>{' '}
+                    to discuss your project.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('contact')}
+                      className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+                    >
+                      <span>Book a consultation</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('bedroom')}
+                      className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
+                    >
+                      <span>Bedroom Design Service</span>
+                    </button>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
+                    Planning Your Living Room? Talk to Cinecore Interiors
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-muted-foreground">
+                    Thoughtful curtains, furniture layouts, wall finishes and lighting
+                    bring a living room together. Cinecore Interiors can help plan
+                    your home around natural light, privacy and everyday comfort.
+                    Explore our{' '}
+                    <a
+                      href="/services/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('services');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      interior design services
+                    </a>{' '}
+                    or{' '}
+                    <a
+                      href="/contact/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('contact');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      get in touch
+                    </a>{' '}
+                    to discuss your project.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('contact')}
+                      className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+                    >
+                      <span>Book a consultation</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('services')}
+                      className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
+                    >
+                      <span>View Design Services</span>
+                    </button>
+                  </div>
+                </>
+              )}
             </div>
           </article>
 

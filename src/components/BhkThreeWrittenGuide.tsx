@@ -10,107 +10,275 @@ export function BhkThreeWrittenGuide({ onNavigate }: BhkThreeWrittenGuideProps) 
       <div className="mx-auto max-w-[1240px] px-5 py-14 md:px-8 md:py-20 lg:px-0">
         <article className="mx-auto max-w-[1040px] rounded-[20px] border border-white/10 bg-white/5 px-6 py-8 md:px-12 md:py-12">
           <h2 className="font-display text-[30px] font-semibold leading-[1.15] text-foreground md:text-[40px]">
-            3 BHK Interior Design in Jaipur
+            3 BHK Interior Design Services in Jaipur
           </h2>
           <p className="mt-5 text-[15px] leading-[1.85] text-muted-foreground">
-            A 3 BHK home has room for the whole family, but each room needs to work well on its own. Cinecore plans the layout, kitchen, wardrobes, storage, colours and lighting around your floor plan and the way your family lives. We prepare the design and drawings for your contractor. The building work is handled separately.
+            We plan 3 BHK home interiors around your floor plan, lifestyle and budget. Cinecore provides design concepts, space planning and detailed drawings for your contractor.
           </p>
 
-          <div className="mt-10 border-t border-white/10 pt-8">
-            <h3 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
-              3 BHK Interior Design Services in Jaipur
-            </h3>
-            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              We can plan the full home or focus on the rooms you want to change. We start with your floor plan, needs and budget, then share a clear design scope before work begins.
-            </p>
-            <ul className="mt-5 list-disc space-y-2 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
-              <li>Living and dining room layouts, furniture and storage</li>
-              <li>Kitchen layout, cabinets, countertop and appliance spaces</li>
-              <li>Bedroom wardrobes, beds, bedside storage and lighting</li>
-              <li>Bathroom storage, tile and fitting choices</li>
-              <li>Colours, materials and lighting planned to suit the home</li>
-            </ul>
+          <div className="mt-8 space-y-6">
+            <div>
+              <h3 className="font-display text-[20px] font-semibold leading-tight text-foreground md:text-[22px]">
+                Living and Dining Room Design
+              </h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+                <li>TV unit and storage planning</li>
+                <li>Furniture layout and seating arrangements</li>
+                <li>Dining area design</li>
+                <li>Lighting and wall finish selection</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-[20px] font-semibold leading-tight text-foreground md:text-[22px]">
+                Master Bedroom Interior Design
+              </h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+                <li>Bed and headboard design</li>
+                <li>Custom wardrobe layouts</li>
+                <li>Dressing unit and bedside storage</li>
+                <li>Colour schemes and lighting plans</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-[20px] font-semibold leading-tight text-foreground md:text-[22px]">
+                Bedroom 2 and Bedroom 3 Design
+              </h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+                <li>Space-saving furniture layouts</li>
+                <li>Wardrobe and storage planning</li>
+                <li>Study table and shelving</li>
+                <li>Bedroom colour and finish selection</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-[20px] font-semibold leading-tight text-foreground md:text-[22px]">
+                Modular Kitchen Design
+              </h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+                <li>Kitchen layout and cabinet planning</li>
+                <li>Countertop and backsplash selection</li>
+                <li>Appliance space planning</li>
+                <li>Drawer and storage arrangements</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-display text-[20px] font-semibold leading-tight text-foreground md:text-[22px]">
+                Bathroom and Utility Design
+              </h3>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+                <li>Vanity and mirror unit planning</li>
+                <li>Tile and fitting selection</li>
+                <li>Storage and accessory placement</li>
+                <li>Utility area layout</li>
+              </ul>
+            </div>
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-8">
-            <h3 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
               How Much Does 3 BHK Interior Design Cost in Jaipur?
-            </h3>
+            </h2>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              There is no single fee for every 3 BHK home. The cost depends on the rooms you want designed, the amount of detail, and the drawings you need. Furniture, materials and fitting choices also affect the separate cost of the work at your home.
+              The cost of 3 BHK interior design in Jaipur depends on the number of rooms, design details and drawings required. Cinecore provides design services separately from construction and material costs.
             </p>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              We discuss your needs first and share the design scope and fee in writing. Your contractor can quote separately for the building work and materials before you decide what to do.
+              Your design fee may depend on:
             </p>
-          </div>
-
-          <div className="mt-10 border-t border-white/10 pt-8">
-            <h3 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
-              What Is Included in a 3 BHK Design?
-            </h3>
-            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              The work depends on the rooms and services you choose. A full-home design can include:
-            </p>
-            <ul className="mt-5 list-disc space-y-2 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
-              <li>Room layouts and furniture plans</li>
-              <li>Kitchen and wardrobe designs</li>
-              <li>Colour, material and finish choices</li>
-              <li>Lighting plans and key room details</li>
-              <li>Final drawings to share with your contractor</li>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+              <li>Number of rooms included</li>
+              <li>2D layouts and technical drawings</li>
+              <li>3D visualisation requirements</li>
+              <li>Custom furniture and storage planning</li>
+              <li>Material and finish selection</li>
             </ul>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              We confirm the exact work in your written proposal, so you know what is included before you begin.
+              We discuss your requirements and share the design scope and fee in writing before starting.
             </p>
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-8">
-            <h3 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
-              How the Design Process Works
-            </h3>
-            <ol className="mt-5 list-decimal space-y-4 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
-              <li><strong className="text-foreground">Talk about your home.</strong> Tell us who lives there, what each room needs and what you want to change.</li>
-              <li><strong className="text-foreground">Review the floor plan.</strong> We look at room sizes, furniture needs, storage and how people move through the home.</li>
-              <li><strong className="text-foreground">Review the design together.</strong> We share the proposed layouts and choices, hear your feedback and make the agreed changes.</li>
-              <li><strong className="text-foreground">Approve the final drawings.</strong> Once you are happy with the design, we prepare the final drawings for you to share with your contractor.</li>
-            </ol>
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              What Is Included in a 3 BHK Interior Design Plan?
+            </h2>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              Construction is handled separately by your contractor. The time needed for design depends on the rooms and changes in your brief.
+              A complete home design can include:
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+              <li><strong className="text-foreground">Space Planning:</strong> Room layouts, furniture placement and movement planning.</li>
+              <li><strong className="text-foreground">Kitchen Drawings:</strong> Cabinet layouts, appliance spaces and countertop planning.</li>
+              <li><strong className="text-foreground">Wardrobe Drawings:</strong> Storage layouts and furniture elevations.</li>
+              <li><strong className="text-foreground">Material Selection:</strong> Laminates, veneers, colours and surface finishes.</li>
+              <li><strong className="text-foreground">Lighting Plans:</strong> Light positions and electrical point planning.</li>
+              <li><strong className="text-foreground">3D Visualisation:</strong> Design views to help you understand the proposed interiors.</li>
+            </ul>
+            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
+              The final deliverables depend on your selected design package.
             </p>
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-8">
-            <h3 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
-              Questions About 3 BHK Interior Design
-            </h3>
-            <div className="mt-6 space-y-6">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              2D vs 3D Interior Design: What Do You Need?
+            </h2>
+            <div className="mt-5 space-y-4 text-[15px] leading-[1.85] text-muted-foreground">
               <div>
-                <h4 className="font-semibold text-foreground">Can I get design help for only a few rooms?</h4>
-                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">Yes. You can ask us to plan selected rooms, such as the kitchen, living room or bedrooms. We will confirm the work in your proposal.</p>
+                <p className="font-semibold text-foreground">2D Interior Design</p>
+                <p className="mt-1.5">
+                  2D drawings show room layouts, furniture positions, dimensions and important technical details. Contractors use these drawings to understand the proposed design.
+                </p>
               </div>
               <div>
-                <h4 className="font-semibold text-foreground">Can the design suit my family and budget?</h4>
-                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">Yes. Tell us how your family uses the rooms, what you like and the budget you have in mind. We will plan the design around those needs.</p>
+                <p className="font-semibold text-foreground">3D Interior Design</p>
+                <p className="mt-1.5">
+                  3D views help you visualise furniture, colours, materials, lighting and the overall appearance of your rooms before execution.
+                </p>
+              </div>
+              <p>Both can be included in your project depending on your requirements.</p>
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-8">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              Materials and Finishes for 3 BHK Home Interiors
+            </h2>
+            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
+              Choose materials according to their use, appearance and maintenance requirements.
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+              <li><strong className="text-foreground">Laminate:</strong> Practical surfaces for wardrobes and cabinets.</li>
+              <li><strong className="text-foreground">Acrylic:</strong> Smooth finishes for modern kitchen designs.</li>
+              <li><strong className="text-foreground">Veneer:</strong> Natural wood appearance for selected furniture.</li>
+              <li><strong className="text-foreground">Plywood:</strong> Board material selected according to application and moisture exposure.</li>
+              <li><strong className="text-foreground">Hardware:</strong> Hinges, drawer channels and soft-close accessories.</li>
+              <li><strong className="text-foreground">Countertops:</strong> Kitchen surfaces selected according to usage and budget.</li>
+            </ul>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-8">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              Interior Design Considerations for Jaipur Homes
+            </h2>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+              <li><strong className="text-foreground">Heat and Sunlight:</strong> Plan curtains, blinds and furniture according to natural light.</li>
+              <li><strong className="text-foreground">Dust:</strong> Choose practical surfaces that are easier to clean.</li>
+              <li><strong className="text-foreground">Storage:</strong> Plan wardrobes and cabinets around everyday requirements.</li>
+              <li><strong className="text-foreground">Ventilation:</strong> Consider airflow and window placement in room layouts.</li>
+              <li><strong className="text-foreground">Materials:</strong> Select suitable finishes for kitchens, bathrooms and other high-use areas.</li>
+            </ul>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-8">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              Working Drawings and Contractor Handover
+            </h2>
+            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
+              Cinecore prepares design drawings and specifications that you can share with your contractor.
+            </p>
+            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
+              Depending on the agreed scope, these may include:
+            </p>
+            <ul className="mt-3 list-disc space-y-1.5 pl-5 text-[15px] leading-[1.8] text-muted-foreground">
+              <li>Furniture layout drawings</li>
+              <li>Kitchen and wardrobe elevations</li>
+              <li>Ceiling and lighting layouts</li>
+              <li>Electrical point plans</li>
+              <li>Material and finish specifications</li>
+            </ul>
+            <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
+              Your contractor handles material purchasing, labour, installation and construction work.
+            </p>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-8">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              How the 3 BHK Interior Design Process Works
+            </h2>
+            <div className="mt-5 space-y-4 text-[15px] leading-[1.85] text-muted-foreground">
+              <div>
+                <p className="font-semibold text-foreground">01. Share Your Requirements</p>
+                <p className="mt-1">Send your floor plan, preferred style, budget and room requirements.</p>
               </div>
               <div>
-                <h4 className="font-semibold text-foreground">Do you also carry out construction?</h4>
-                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">We provide the interior design and drawings. You can share the approved drawings with your contractor, who handles the building work.</p>
+                <p className="font-semibold text-foreground">02. Review the Layout</p>
+                <p className="mt-1">We assess room dimensions, furniture placement, storage and movement.</p>
               </div>
               <div>
-                <h4 className="font-semibold text-foreground">What should I share to get a design proposal?</h4>
-                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">Share your floor plan, the rooms you want help with, a few reference photos if you have them, and your budget range. We can then discuss the right scope for your home.</p>
+                <p className="font-semibold text-foreground">03. Develop the Design</p>
+                <p className="mt-1">We prepare design concepts and proposed layouts for your review.</p>
+              </div>
+              <div>
+                <p className="font-semibold text-foreground">04. Finalise the Drawings</p>
+                <p className="mt-1">After approval, we prepare the agreed drawings and specifications for your contractor.</p>
               </div>
             </div>
           </div>
 
           <div className="mt-10 border-t border-white/10 pt-8">
-            <h3 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
-              Planning Your 3 BHK Home?
-            </h3>
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              Frequently Asked Questions About 3 BHK Interior Design in Jaipur
+            </h2>
+            <div className="mt-6 space-y-6">
+              <div>
+                <h3 className="font-semibold text-foreground">How much does 3 BHK interior design cost in Jaipur?</h3>
+                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">
+                  The fee depends on the number of rooms, design details, drawings and visualisation requirements. Construction and material expenses are separate.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Can I get interior design without construction?</h3>
+                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">
+                  Yes. Cinecore provides design concepts, planning and drawings. You can hire your own contractor for execution.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Can I get designs for only the kitchen or bedrooms?</h3>
+                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">
+                  Yes. You can select individual rooms or request a complete 3 BHK home design.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">Do you provide 2D and 3D interior designs?</h3>
+                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">
+                  These services can be included according to your selected design scope.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">How long does 3 BHK interior design take?</h3>
+                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">
+                  The timeline depends on the number of rooms, design complexity and revision requirements.
+                </p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-foreground">What should I share before starting?</h3>
+                <p className="mt-2 text-[15px] leading-[1.85] text-muted-foreground">
+                  Share your floor plan, room dimensions, reference images, preferred style and budget.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-10 border-t border-white/10 pt-8">
+            <h2 className="font-display text-[24px] font-semibold leading-tight text-foreground md:text-[28px]">
+              Planning Your 3 BHK Home in Jaipur?
+            </h2>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              Share your floor plan and tell us what you want each room to do. We can talk through your needs and send a design proposal for your 3 BHK home in Jaipur.
+              Share your floor plan and design requirements with Cinecore. We will discuss the right design scope for your home.
             </p>
             <p className="mt-4 text-[15px] leading-[1.85] text-muted-foreground">
-              <a href="/contact/" onClick={(event) => { event.preventDefault(); onNavigate('contact'); }} className="font-semibold text-primary underline underline-offset-4">Discuss your 3 BHK interior design with Cinecore.</a>
+              <a
+                href="/contact/"
+                onClick={(event) => {
+                  event.preventDefault();
+                  onNavigate('contact');
+                }}
+                className="font-semibold text-primary underline underline-offset-4"
+              >
+                Discuss Your 3 BHK Interior Design
+              </a>
             </p>
           </div>
         </article>

@@ -320,4 +320,58 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smWidth: 520,
     smSrc: '/images/bedroom-blog/17-three-ways-two-colours-sm.webp',
   },
+  '/images/curtain-blog/hero-living-room-curtains.webp': {
+    width: 1600,
+    height: 900,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/hero-living-room-curtains-sm.webp',
+  },
+  '/images/curtain-blog/01-sheer-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/01-sheer-curtains-sm.webp',
+  },
+  '/images/curtain-blog/02-layered-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/02-layered-curtains-sm.webp',
+  },
+  '/images/curtain-blog/03-cotton-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/03-cotton-curtains-sm.webp',
+  },
+  '/images/curtain-blog/04-floor-to-ceiling-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/04-floor-to-ceiling-curtains-sm.webp',
+  },
+  '/images/curtain-blog/05-neutral-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/05-neutral-curtains-sm.webp',
+  },
+  '/images/curtain-blog/06-printed-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/06-printed-curtains-sm.webp',
+  },
+  '/images/curtain-blog/07-blackout-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/07-blackout-curtains-sm.webp',
+  },
+  '/images/curtain-blog/08-choosing-living-room-curtains.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/curtain-blog/08-choosing-living-room-curtains-sm.webp',
+  },
 };

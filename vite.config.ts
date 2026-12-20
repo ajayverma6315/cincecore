@@ -114,6 +114,7 @@ export default defineConfig(() => {
             '/contact': { title: 'Book a Free First Home Design Consultation | Cinecore', description: 'Planning a home in Jaipur? Book a free first consultation with Cinecore to discuss your room plans, design needs and what you want to change.' },
             '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Bedroom Colour Combination Ideas: 15 Designs for Indian Homes', description: 'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.' },
+            '/blog/living-room-curtain-ideas': { title: '7 Living Room Curtain Ideas to Make Your Home Look Stylish', description: 'Discover 7 stylish living room curtain ideas for Indian homes. Explore modern designs, fabric choices and colour combinations to transform your space.' },
             '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
             '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
             '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
@@ -135,6 +136,7 @@ export default defineConfig(() => {
             '/contact': 'Contact Us',
             '/blog': 'Blog',
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
+            '/blog/living-room-curtain-ideas': 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
             '/faq': 'FAQ',
             '/terms': 'Terms & Conditions',
             '/privacy-policy': 'Privacy Policy',
@@ -215,6 +217,16 @@ export default defineConfig(() => {
               imageHeight: 900,
               imageAlt:
                 'Bright bedroom with warm ivory side walls, muted sage green headboard wall featuring three botanical leaf prints, upholstered beige bed with olive-green cushions, walnut nightstands, sheer curtains, and warm cove ceiling lighting.',
+            },
+            '/blog/living-room-curtain-ideas': {
+              headline: 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
+              description:
+                'Discover 7 stylish living room curtain ideas for Indian homes. Explore modern designs, fabric choices and colour combinations to transform your space.',
+              imageUrl: `${baseOrigin}/images/curtain-blog/hero-living-room-curtains.webp`,
+              imageWidth: 1600,
+              imageHeight: 900,
+              imageAlt:
+                'Sunlit contemporary living room with floor-to-ceiling sheer white curtains framed by warm taupe drapes, a beige sectional sofa, round walnut coffee table with white hydrangeas, and wooden flooring.',
             },
           };
 

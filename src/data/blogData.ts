@@ -746,4 +746,187 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    id: 'living-room-curtain-ideas',
+    title: 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
+    metaTitle: '7 Living Room Curtain Ideas to Make Your Home Look Stylish',
+    metaDescription:
+      'Discover 7 stylish living room curtain ideas for Indian homes. Explore modern designs, fabric choices and colour combinations to transform your space.',
+    excerpt:
+      'The right curtains change your living room. They soften sunlight and add privacy. Here are seven ideas for Indian homes.',
+    category: 'Living Room Design',
+    date: 'December 2026',
+    readTime: '4 min read',
+    image: '/images/curtain-blog/hero-living-room-curtains.webp',
+    imageAlt:
+      'Sunlit contemporary living room with floor-to-ceiling sheer white curtains framed by warm taupe drapes, a beige sectional sofa, round walnut coffee table with white hydrangeas, and wooden flooring.',
+    heroCaption:
+      'Layered floor-to-ceiling curtains softening daylight in a warm modern living room.',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'The right curtains change your living room. They soften sunlight and add privacy. Here are seven ideas for Indian homes.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Modern Style Living Room Curtains: 7 Simple Ideas',
+      },
+
+      // 1
+      {
+        type: 'heading',
+        level: 3,
+        text: '1. Sheer Curtains for a Bright Living Room',
+      },
+      {
+        type: 'paragraph',
+        text: 'Sheer curtains use thin fabric that lets daylight enter. White, ivory and beige make a room feel open. They give some privacy during the day, but not at night when indoor lights are on.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/01-sheer-curtains.webp',
+        alt: 'Bright modern living room with full-width ivory sheer curtains letting natural daylight fall across marble flooring, a beige sofa, wooden slat wall panel, indoor palm, and walnut coffee table.',
+        caption: 'Sheer ivory curtains let natural daylight brighten the living room while keeping the space open.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // 2
+      {
+        type: 'heading',
+        level: 3,
+        text: '2. Layered Curtains for Day and Night',
+      },
+      {
+        type: 'paragraph',
+        text: 'Use two layers: a sheer curtain near the glass and a thicker one in front. Keep the sheer closed during the day for soft light. Close the thick curtain at night for more privacy. Many modern style living room curtains use this two-layer look.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/02-layered-curtains.webp',
+        alt: 'Warm neutral living room featuring layered curtains with translucent white sheers behind pleated taupe outer drapes, paired with a beige sofa, olive cushions, round wood coffee table, and cane TV console.',
+        caption: 'Two-layer curtains combine soft daytime light from sheers with evening privacy from thicker drapes.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // 3
+      {
+        type: 'heading',
+        level: 3,
+        text: '3. Living Room Cotton Curtains for Easy Care',
+      },
+      {
+        type: 'paragraph',
+        text: 'Cotton curtains are a simple choice for daily use. They come in many colours and prints and are easy to wash. Choose light cotton for a fresh look or thicker cotton for privacy.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/03-cotton-curtains.webp',
+        alt: 'Sunlit Indian living room with breathable off-white cotton eyelet curtains on a dark wooden rod, framed palace artwork, a patterned wooden sofa with mustard cushions, and fresh flowers on a coffee table.',
+        caption: 'Light cotton eyelet curtains offer an airy, washable option suited to everyday Indian homes.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // 4
+      {
+        type: 'heading',
+        level: 3,
+        text: '4. Floor-to-Ceiling Curtains for a Taller Look',
+      },
+      {
+        type: 'paragraph',
+        text: 'Fix the rod close to the ceiling and let the fabric fall near the floor. This can make a small room look taller. Place the rod wider than the window so open curtains do not cover the glass.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/04-floor-to-ceiling-curtains.webp',
+        alt: 'Living room with floor-to-ceiling beige drapes and white sheer panels mounted right at the ceiling track, three botanical prints above a beige sectional sofa with mustard cushions, and warm wooden flooring.',
+        caption: 'Mounting curtains close to the ceiling and letting them reach the floor adds visual height.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // 5
+      {
+        type: 'heading',
+        level: 3,
+        text: '5. Neutral Curtains That Match Your Furniture',
+      },
+      {
+        type: 'paragraph',
+        text: 'Beige, cream, grey and soft green match many homes. Pick a shade that goes with your wall, sofa or rug. If your sofa has a bold print, choose plain curtains.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/05-neutral-curtains.webp',
+        alt: 'Calm living room matching plain cream and soft beige curtains with a beige sectional sofa, textured neutral rug, three sepia botanical prints, nesting wooden coffee tables, and warm floor lamp.',
+        caption: 'Plain beige and cream curtains blend smoothly with neutral sofas, rugs and wall colours.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // 6
+      {
+        type: 'heading',
+        level: 3,
+        text: '6. Printed Curtains for a Plain Room',
+      },
+      {
+        type: 'paragraph',
+        text: 'Floral, leaf and simple shape prints add colour to a simple living room. Use one strong pattern at a time. If your sofa or rug has a bold design, choose a plain curtain.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/06-printed-curtains.webp',
+        alt: 'Modern living room featuring botanical leaf-printed curtains in sage green and cream hung on a brass eyelet rod, complementing a plain beige sofa, green cushions, framed leaf art, and white lilies.',
+        caption: 'Soft botanical prints bring gentle pattern and colour into a plain, neutral living room.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // 7
+      {
+        type: 'heading',
+        level: 3,
+        text: '7. Blackout Curtains for Strong Sunlight',
+      },
+      {
+        type: 'paragraph',
+        text: 'Blackout curtains block most outside light and add privacy. They help when afternoon sunlight makes the room hot or the TV hard to see. Pair them with sheers for soft daylight.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/07-blackout-curtains.webp',
+        alt: 'Cosy modern living room with thick taupe blackout curtains fully closed across the window wall to block harsh sunlight, warm tripod floor lamp, beige sofa with olive cushion, walnut coffee table, and wall-mounted TV.',
+        caption: 'Thick closed taupe blackout curtains block strong daylight, reduce glare on the TV and add full privacy.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // How to Choose
+      {
+        type: 'heading',
+        level: 2,
+        text: 'How to Choose the Right Curtains for Your Living Room',
+      },
+      {
+        type: 'paragraph',
+        text: 'Measure your window before buying. Think about sunlight, privacy and washing needs. Check the fabric colour in daylight, as it may look different indoors. Choose curtains that work with your room, not just ones that look good in a shop.',
+      },
+      {
+        type: 'image',
+        src: '/images/curtain-blog/08-choosing-living-room-curtains.webp',
+        alt: 'Warm living room showing full-height pleated taupe curtains drawn closed behind a curved beige sectional sofa, abstract wall art, indoor plants, walnut coffee table, and TV console.',
+        caption: 'Checking curtain length, fullness and fabric tone in your own room light helps achieve a balanced look.',
+        aspectClass: 'aspect-[16/9]',
+      },
+
+      // Final Tip
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Final Tip',
+      },
+      {
+        type: 'paragraph',
+        text: 'Start with window size, sunlight and sofa colour. Choose a design that suits your daily life.',
+      },
+    ],
+  },
 ];

@@ -205,10 +205,10 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
               <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
                 <div>
                   <p className="eyebrow text-primary/70">
-                    {bhkId === '1bhk' ? 'Designed around real-life needs' : bhkId === '4bhk' ? 'Plan each room around your family' : 'Why structured design pays for itself'}
+                    {bhkId === '1bhk' ? 'Designed around real-life needs' : bhkId === '3bhk' ? 'Why structured design matters' : bhkId === '4bhk' ? 'Plan each room around your family' : 'Why structured design pays for itself'}
                   </p>
                   <h2 className="mt-3 max-w-[600px] font-display text-[28px] font-semibold leading-[1.14] tracking-[-0.02em] text-foreground md:text-[38px]">
-                    {bhkId === '1bhk' ? 'Common 1BHK Design Mistakes and How We Avoid Them' : bhkId === '4bhk' ? 'Common 4 BHK planning mistakes and how to avoid them.' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
+                    {bhkId === '1bhk' ? 'Common 1BHK Design Mistakes and How We Avoid Them' : bhkId === '3bhk' ? 'What Typically Goes Wrong in a 3BHK and How We Prevent It' : bhkId === '4bhk' ? 'Common 4 BHK planning mistakes and how to avoid them.' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
                   </h2>
                 </div>
                 <button
@@ -243,7 +243,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </div>
                   <div className="border-t border-primary/10 pt-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                      {bhkId === '1bhk' || bhkId === '4bhk' ? 'Our design approach' : 'Atelier Verde fix'}
+                      {bhkId === '1bhk' || bhkId === '3bhk' || bhkId === '4bhk' ? 'Our design approach' : 'Atelier Verde fix'}
                     </p>
                     <p className="mt-1.5 text-[14.5px] font-semibold leading-[1.65] text-foreground">
                       {row.solution}
@@ -489,10 +489,10 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
               <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <p className="eyebrow text-primary-foreground/65">
-                    {bhkId === '1bhk' ? 'A clear plan from start to finish' : bhkId === '4bhk' ? 'From first conversation to final drawings' : 'Predictable execution'}
+                    {bhkId === '1bhk' ? 'A clear plan from start to finish' : bhkId === '3bhk' ? 'A clear design and execution process' : bhkId === '4bhk' ? 'From first conversation to final drawings' : 'Predictable execution'}
                   </p>
                   <h2 className="mt-4 max-w-[620px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-white md:text-[42px]">
-                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey, From First Measurements to Final Handover' : bhkId === '4bhk' ? 'Your 4 BHK design, from first conversation to final drawings.' : `Plan your ${page.shortName} timeline from concept to handover.`}
+                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey, From First Measurements to Final Handover' : bhkId === '3bhk' ? 'Plan Your 3BHK Interior Design from Concept to Handover' : bhkId === '4bhk' ? 'Your 4 BHK design, from first conversation to final drawings.' : `Plan your ${page.shortName} timeline from concept to handover.`}
                   </h2>
                   {bhkId === '1bhk' && (
                     <p className="mt-4 max-w-[620px] text-[14px] leading-[1.7] text-primary-foreground/80">
@@ -566,6 +566,26 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   <ArrowRight className="h-4 w-4" />
                 </button>
               )}
+              {bhkId === '3bhk' && (
+                <div className="mt-10 flex flex-col gap-5 rounded-[18px] border border-primary-foreground/15 bg-deep/55 p-6 md:flex-row md:items-center md:justify-between md:p-8">
+                  <div>
+                    <h3 className="font-display text-[22px] font-semibold text-white md:text-[26px]">
+                      Ready to Plan Your 3BHK Interior in Jaipur?
+                    </h3>
+                    <p className="mt-2 max-w-[600px] text-[14.5px] leading-[1.7] text-primary-foreground/80">
+                      Tell us about your home, design preferences and budget. Let&apos;s plan an interior that works for your everyday life.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate('contact')}
+                    className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13.5px] font-semibold text-primary-foreground transition-colors hover:bg-deep"
+                  >
+                    <span>Discuss Your 3BHK Project</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -573,7 +593,8 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
         {/* 6. Tier-Matched Social Proof + Specific FAQs */}
         <section className="bg-secondary">
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24 lg:px-0">
-            <div className={page.proofQuote ? "grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14" : "grid gap-10"}>
+            {bhkId !== '3bhk' && (
+              <div className={page.proofQuote ? "grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14" : "grid gap-10"}>
               {/* Client Proof Card */}
               {page.proofQuote && <Reveal>
                 <div className="flex h-full flex-col justify-between rounded-[20px] bg-white p-7 md:p-9">
@@ -660,10 +681,11 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </button>
                 )}
               </div>
-            </div>
+              </div>
+            )}
 
             {/* Other Spaces Switcher */}
-            <div className="mt-14 border-t border-primary/15 pt-10">
+            <div className={bhkId === '3bhk' ? '' : 'mt-14 border-t border-primary/15 pt-10'}>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="eyebrow text-primary/70">
                   Compare other configurations &amp; rooms

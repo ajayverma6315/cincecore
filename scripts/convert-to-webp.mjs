@@ -88,9 +88,10 @@ async function runConvertImagesToWebp(rootDir) {
       const extension = parsed.ext.toLowerCase();
       const isWebp = extension === '.webp';
       const webpPath = path.join(parsed.dir, `${parsed.name}.webp`);
-      const maxDimension = filePath.endsWith(path.join('bedroom-blog', 'hero-ivory-sage.webp'))
-        ? 1600
-        : MAX_DIMENSION;
+      const isDiscoverHero =
+        filePath.endsWith(path.join('bedroom-blog', 'hero-ivory-sage.webp')) ||
+        filePath.endsWith(path.join('curtain-blog', 'hero-living-room-curtains.webp'));
+      const maxDimension = isDiscoverHero ? 1600 : MAX_DIMENSION;
 
       try {
         if (isWebp) {
