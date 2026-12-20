@@ -48,6 +48,7 @@ export interface BlogPost {
   image: string;
   imageAlt: string;
   heroCaption?: string;
+  faqs?: { q: string; a: string }[];
   featured?: boolean;
   content: BlogContentBlock[];
 }
@@ -926,6 +927,28 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'paragraph',
         text: 'Start with window size, sunlight and sofa colour. Choose a design that suits your daily life.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What Colour Curtains Look Best in a Living Room?',
+        a: 'Beige, cream and white curtains look good in most living rooms. Choose a colour that matches your sofa, walls or rug.',
+      },
+      {
+        q: 'Which Fabric Is Best for Living Room Curtains?',
+        a: 'Cotton and linen are good for everyday use. They give the room a soft, natural look. Choose thicker fabric when you need more privacy.',
+      },
+      {
+        q: 'Can Sheer Curtains Give Privacy at Night?',
+        a: 'No. People may see inside when your room lights are on. Use sheer curtains with thicker curtains for better privacy.',
+      },
+      {
+        q: 'Should Living Room Curtains Touch the Floor?',
+        a: 'Yes. Floor-length curtains give the room a neat look. Keep them slightly above the floor so they do not collect dust.',
+      },
+      {
+        q: 'How Wide Should Living Room Curtains Be?',
+        a: 'Choose curtains that are about 1.5 to 2 times wider than your curtain rod. This gives them enough folds and helps cover the window properly.',
       },
     ],
   },

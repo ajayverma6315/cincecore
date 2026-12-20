@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, ArrowRight, Clock, Search } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Clock, Plus, Search } from 'lucide-react';
 import { BLOG_POSTS, type BlogPost } from '../data/blogData';
 import { type PageRoute } from '../data/atelierData';
 import { SiteImage } from './SiteImage';
@@ -329,6 +329,31 @@ export function BlogPage({
                 );
               })}
             </div>
+
+            {activePost.faqs && activePost.faqs.length > 0 && (
+              <section className="mt-14 pt-2 md:mt-16" aria-labelledby="blog-faq-heading">
+                <p className="eyebrow text-primary/70">FAQ</p>
+                <h2
+                  id="blog-faq-heading"
+                  className="mt-5 max-w-[560px] font-body text-[30px] font-medium leading-[1.14] tracking-[-0.02em] text-foreground md:text-[40px]"
+                >
+                  Frequently Asked Questions
+                </h2>
+                <div className="mt-8 md:mt-10">
+                  {activePost.faqs.map((item) => (
+                    <details key={item.q} className="group border-b border-primary/20">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-body text-[18px] font-normal text-foreground md:py-6 md:text-[21px]">
+                        <span>{item.q}</span>
+                        <Plus className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45" />
+                      </summary>
+                      <div className="max-w-[760px] pb-6 text-[14px] leading-[1.8] text-muted-foreground">
+                        {item.a}
+                      </div>
+                    </details>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <div className="mt-12 rounded-[18px] border border-white/15 bg-white/5 p-6 md:p-8">
               {activePost.category === 'Bedroom Design' ? (
