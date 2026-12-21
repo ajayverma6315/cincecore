@@ -140,10 +140,10 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </button>
                   <button
                     type="button"
-                    onClick={() => scrollToSection('bhk-rooms')}
+                    onClick={() => scrollToSection(bhkId === '1bhk' ? 'bhk-packages' : 'bhk-rooms')}
                     className="inline-flex h-[52px] items-center justify-center rounded-full border border-primary/25 bg-white/75 px-6 text-[13.5px] font-medium text-primary transition-colors hover:border-primary hover:bg-white"
                   >
-                    Explore room scope
+                    {bhkId === '1bhk' ? 'View Packages & Scope' : 'Explore room scope'}
                   </button>
                 </div>
 
@@ -208,7 +208,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     {bhkId === '1bhk' ? 'Designed around real-life needs' : bhkId === '3bhk' ? 'Why structured design matters' : bhkId === '4bhk' ? 'Plan each room around your family' : 'Why structured design pays for itself'}
                   </p>
                   <h2 className="mt-3 max-w-[600px] font-display text-[28px] font-semibold leading-[1.14] tracking-[-0.02em] text-foreground md:text-[38px]">
-                    {bhkId === '1bhk' ? 'Common 1BHK Design Mistakes and How We Avoid Them' : bhkId === '3bhk' ? 'What Typically Goes Wrong in a 3BHK and How We Prevent It' : bhkId === '4bhk' ? 'Common 4 BHK planning mistakes and how to avoid them.' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
+                    {bhkId === '1bhk' ? 'Common 1 BHK Design Mistakes and How We Fix Them' : bhkId === '3bhk' ? 'What Typically Goes Wrong in a 3BHK and How We Prevent It' : bhkId === '4bhk' ? 'Common 4 BHK planning mistakes and how to avoid them.' : `What typically goes wrong in a ${page.shortName} — and how we prevent it.`}
                   </h2>
                 </div>
                 <button
@@ -216,7 +216,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   onClick={() => scrollToSection('bhk-packages')}
                   className="inline-flex items-center gap-1.5 self-start text-[13px] font-medium text-primary transition-colors hover:text-deep md:self-auto"
                 >
-                  <span>{bhkId === '1bhk' ? 'Compare 1BHK packages' : `Compare ${page.shortName} packages`}</span>
+                  <span>{bhkId === '1bhk' ? 'Compare 1 BHK packages' : `Compare ${page.shortName} packages`}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </div>
@@ -492,11 +492,11 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     {bhkId === '1bhk' ? 'A clear plan from start to finish' : bhkId === '3bhk' ? 'A clear design and execution process' : bhkId === '4bhk' ? 'From first conversation to final drawings' : 'Predictable execution'}
                   </p>
                   <h2 className="mt-4 max-w-[620px] font-display text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-white md:text-[42px]">
-                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey, From First Measurements to Final Handover' : bhkId === '3bhk' ? 'Plan Your 3BHK Interior Design from Concept to Handover' : bhkId === '4bhk' ? 'Your 4 BHK design, from first conversation to final drawings.' : `Plan your ${page.shortName} timeline from concept to handover.`}
+                    {bhkId === '1bhk' ? 'Your 1 BHK Interior Journey: From Site Visit to Final Handover' : bhkId === '3bhk' ? 'Plan Your 3BHK Interior Design from Concept to Handover' : bhkId === '4bhk' ? 'Your 4 BHK design, from first conversation to final drawings.' : `Plan your ${page.shortName} timeline from concept to handover.`}
                   </h2>
                   {bhkId === '1bhk' && (
                     <p className="mt-4 max-w-[620px] text-[14px] leading-[1.7] text-primary-foreground/80">
-                      Whether you're starting with a newly handed-over apartment or renovating an existing home, we plan the work around your property's condition and requirements.
+                      No guesswork or surprise delays. Whether you are moving into a newly handed-over flat or renovating an older one, we follow a clear 3-phase plan built around your property&apos;s actual condition.
                     </p>
                   )}
                 </div>
@@ -526,9 +526,9 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </div>
                   {bhkId === '1bhk' && (
                     <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>New Handover / Bare Shell:</strong> Layout planning and modular interior installation</p>
-                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>Full Home Renovation:</strong> Dismantling, civil updates and complete redesign</p>
-                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>Developer Show Flat:</strong> Turnkey styling and furnishing for property presentation</p>
+                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>New Handover / Bare Shell:</strong> Floor planning, electrical points, and modular interior installation from scratch.</p>
+                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>Full Home Renovation:</strong> Careful dismantling, civil/plumbing upgrades, and a complete modern redesign.</p>
+                      <p className="text-[12px] leading-[1.6] text-primary-foreground/80"><strong>Developer Show Flat:</strong> Fast-track turnkey styling and furnishing ready for site visits and buyers.</p>
                     </div>
                   )}
                 </div>
@@ -593,7 +593,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
         {/* 6. Tier-Matched Social Proof + Specific FAQs */}
         <section className="bg-secondary">
           <div className="mx-auto max-w-[1240px] px-5 py-16 md:px-8 md:py-24 lg:px-0">
-            {bhkId !== '3bhk' && (
+            {bhkId !== '1bhk' && bhkId !== '3bhk' && (
               <div className={page.proofQuote ? "grid gap-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-14" : "grid gap-10"}>
               {/* Client Proof Card */}
               {page.proofQuote && <Reveal>
@@ -634,7 +634,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   {page.shortName} Questions
                 </p>
                 <h2 className="mt-3 font-display text-[28px] font-semibold leading-tight text-foreground md:text-[34px]">
-                  {bhkId === '1bhk' ? 'Before You Book Your Call.' : 'Before you book your call.'}
+                  Before you book your call.
                 </h2>
 
                 <div className="mt-6 divide-y divide-primary/15 rounded-[20px] bg-white px-6 md:px-8">
@@ -670,22 +670,12 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                     );
                   })}
                 </div>
-                {bhkId === '1bhk' && (
-                  <button
-                    type="button"
-                    onClick={() => onNavigate('contact')}
-                    className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-[13px] font-semibold text-primary-foreground"
-                  >
-                    <span>Book Your Call</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                )}
               </div>
               </div>
             )}
 
             {/* Other Spaces Switcher */}
-            <div className={bhkId === '3bhk' ? '' : 'mt-14 border-t border-primary/15 pt-10'}>
+            <div className={bhkId === '1bhk' || bhkId === '3bhk' ? '' : 'mt-14 border-t border-primary/15 pt-10'}>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <p className="eyebrow text-primary/70">
                   Compare other configurations &amp; rooms
