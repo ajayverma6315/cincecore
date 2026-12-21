@@ -44,6 +44,9 @@ export interface BlogPost {
   excerpt: string;
   category: string;
   date: string;
+  datePublished?: string;
+  dateModified?: string;
+  author?: string;
   readTime: string;
   image: string;
   imageAlt: string;
@@ -64,6 +67,9 @@ export const BLOG_POSTS: BlogPost[] = [
       'Choosing a bedroom colour combination is not just about picking two shades that look good together. This guide brings together 15 practical bedroom colour combinations for Indian homes, with wall-use roles, furniture pairings, HEX references, and room-by-room tips.',
     category: 'Bedroom Design',
     date: 'December 2026',
+    datePublished: '2026-12-17',
+    dateModified: '2026-12-21',
+    author: 'Ajay Verma',
     readTime: '10 min read',
     image: '/images/bedroom-blog/hero-ivory-sage.webp',
     imageAlt:
@@ -757,6 +763,9 @@ export const BLOG_POSTS: BlogPost[] = [
       'The right curtains change your living room. They soften sunlight and add privacy. Here are seven ideas for Indian homes.',
     category: 'Living Room Design',
     date: 'December 2026',
+    datePublished: '2026-12-20',
+    dateModified: '2026-12-20',
+    author: 'Ajay Verma',
     readTime: '4 min read',
     image: '/images/curtain-blog/hero-living-room-curtains.webp',
     imageAlt:

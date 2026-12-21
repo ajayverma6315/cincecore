@@ -547,21 +547,21 @@ export function BlogPage({
             )}
 
             {featuredPost && (
-              <article className="group mt-10 grid overflow-hidden rounded-[20px] border border-white/10 bg-white/5 transition-colors hover:border-white/20 lg:grid-cols-[1.2fr_1fr]">
+              <article className="group mt-10 flex flex-col overflow-hidden rounded-[20px] border border-white/10 bg-white/5 transition-colors hover:border-white/20">
                 <a
                   href={`/blog/${featuredPost.id}/`}
                   onClick={(e) => {
                     e.preventDefault();
                     openPost(featuredPost.id);
                   }}
-                  className="block h-full overflow-hidden bg-accent text-left"
+                  className="block overflow-hidden bg-accent text-left"
                 >
                   <SiteImage
                     src={featuredPost.image}
                     alt={featuredPost.imageAlt}
                     eager
-                    sizes="(max-width: 1023px) 92vw, 680px"
-                    className="aspect-[16/10] w-full lg:h-full transition-transform duration-700 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1280px) 92vw, 1240px"
+                    className="aspect-[16/9] w-full transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 </a>
                 <div className="flex flex-col justify-center p-6 md:p-10">

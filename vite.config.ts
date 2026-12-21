@@ -206,6 +206,9 @@ export default defineConfig(() => {
               imageWidth: number;
               imageHeight: number;
               imageAlt: string;
+              datePublished: string;
+              dateModified: string;
+              author: string;
             }
           > = {
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': {
@@ -217,6 +220,9 @@ export default defineConfig(() => {
               imageHeight: 900,
               imageAlt:
                 'Bright bedroom with warm ivory side walls, muted sage green headboard wall featuring three botanical leaf prints, upholstered beige bed with olive-green cushions, walnut nightstands, sheer curtains, and warm cove ceiling lighting.',
+              datePublished: '2026-12-17',
+              dateModified: '2026-12-21',
+              author: 'Ajay Verma',
             },
             '/blog/living-room-curtain-ideas': {
               headline: 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
@@ -227,6 +233,9 @@ export default defineConfig(() => {
               imageHeight: 900,
               imageAlt:
                 'Sunlit contemporary living room with floor-to-ceiling sheer white curtains framed by warm taupe drapes, a beige sectional sofa, round walnut coffee table with white hydrangeas, and wooden flooring.',
+              datePublished: '2026-12-20',
+              dateModified: '2026-12-20',
+              author: 'Ajay Verma',
             },
           };
 
@@ -245,6 +254,12 @@ export default defineConfig(() => {
                 url: article.imageUrl,
                 width: article.imageWidth,
                 height: article.imageHeight,
+              },
+              datePublished: article.datePublished,
+              dateModified: article.dateModified,
+              author: {
+                '@type': 'Person',
+                name: article.author,
               },
               mainEntityOfPage: {
                 '@type': 'WebPage',

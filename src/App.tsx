@@ -325,6 +325,16 @@ export default function App() {
               width: 1600,
               height: 900,
             },
+            ...(activePost.datePublished ? { datePublished: activePost.datePublished } : {}),
+            ...(activePost.dateModified ? { dateModified: activePost.dateModified } : {}),
+            ...(activePost.author
+              ? {
+                  author: {
+                    '@type': 'Person',
+                    name: activePost.author,
+                  },
+                }
+              : {}),
             mainEntityOfPage: {
               '@type': 'WebPage',
               '@id': canonicalUrl,
