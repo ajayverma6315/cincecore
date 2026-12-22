@@ -5,13 +5,13 @@ const CLIENT_REVIEWS = [
   {
     name: 'Dipti Singh',
     quote:
-      'My house used to feel dull and outdated but Endless Design gave it a completely fresh look It’s modern yet still feels like home which is exactly what I wanted They took care of everything from the flooring to the decor Absolutely worth it',
+      'My house used to feel dull and outdated but Cinecore Interior Design gave it a completely fresh look It’s modern yet still feels like home which is exactly what I wanted They took care of everything from the flooring to the decor Absolutely worth it',
     project: 'Home interior · Jaipur',
   },
   {
     name: 'Ashok Kumar',
     quote:
-      'My living room makeover journey with Endless Design was amazing. Everything met my expectations. They are masters at creating stylish, modern, and comfortable spaces!',
+      'My living room makeover journey with Cinecore Interior Design was amazing. Everything met my expectations. They are masters at creating stylish, modern, and comfortable spaces!',
     project: 'Living room makeover · Jaipur',
   },
   {

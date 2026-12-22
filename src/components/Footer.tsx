@@ -28,13 +28,13 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-[1.35fr_0.85fr_0.95fr_1.2fr] lg:gap-10">
           <div className="col-span-2 lg:col-span-1">
             <img
-              src="/images/cinecore-secondary.webp"
+              src="/images/cinecore-secondary-transparent.webp"
               alt="Cinecore Interior Design — We design for the life inside the building."
-              width={1100}
-              height={733}
+              width={942}
+              height={549}
               loading="lazy"
               decoding="async"
-              className="w-[240px] max-w-full rounded-[4px]"
+              className="w-[240px] max-w-full"
             />
             <p className="mt-5 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
               Interior design for property developers and private clients. Every

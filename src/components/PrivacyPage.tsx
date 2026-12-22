@@ -26,6 +26,31 @@ const SECTIONS = [
     title: '5. Questions',
     body: 'For privacy requests or questions, use the contact form or call Cinecore at +91 96603 89898.',
   },
+  {
+    title: '6. Google AdSense & Third-Party Advertising',
+    body: 'We use third-party advertising services, including Google AdSense, to serve ads when you visit our website. Google, as a third-party vendor, uses cookies (including the DoubleClick DART cookie) to serve ads to users based on their prior visits to this website and other websites on the internet.',
+  },
+  {
+    title: '7. Cookies & How to Opt Out',
+    body: (
+      <>
+        Cookies are small text files stored on your device to enhance your browsing experience and display relevant advertisements. You may opt out of personalized advertising by visiting Google Ads Settings (
+        <a
+          href="https://adssettings.google.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary underline underline-offset-4 hover:text-foreground"
+        >
+          https://adssettings.google.com/
+        </a>
+        ). You can also choose to disable cookies directly through your individual web browser settings.
+      </>
+    ),
+  },
+  {
+    title: '8. Log Files & Analytics',
+    body: 'Like most websites, we may use standard log files and analytics tools (such as Google Analytics) to understand visitor traffic, browser types, pages visited, and time spent on the site. This information is non-personally identifiable and is used solely to improve our content and user experience.',
+  },
 ] as const;
 
 export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
@@ -46,7 +71,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
           Privacy Policy
         </h1>
         <p className="mt-3 text-[13px] text-muted-foreground">
-          Last updated: December 6, 2026
+          Last updated: December 2026
         </p>
 
         <div className="mt-10 space-y-8 rounded-[18px] bg-white p-7 md:p-11">
