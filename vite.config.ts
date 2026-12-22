@@ -268,7 +268,16 @@ export default defineConfig(() => {
               },
               url: routeUrl,
               publisher: {
+                '@type': 'Organization',
                 '@id': `${origin}/#organization`,
+                name: 'Cinecore Interior Design',
+                url: `${origin}/`,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${origin}/images/cinecore-secondary.webp`,
+                  width: 1100,
+                  height: 733,
+                },
               },
               inLanguage: 'en-IN',
             };
