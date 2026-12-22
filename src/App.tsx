@@ -5,6 +5,11 @@ import {
   type ServicePageId,
 } from './data/atelierData';
 import { BLOG_POSTS } from './data/blogData';
+import {
+  buildBlogBreadcrumbSchema,
+  buildBlogFaqSchema,
+  buildBlogPostingSchema,
+} from './lib/blogSeo';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { StatementSection } from './components/StatementSection';
@@ -239,6 +244,14 @@ export default function App() {
     upsertPropertyMeta('og:image:width', activePost ? '1600' : null);
     upsertPropertyMeta('og:image:height', activePost ? '900' : null);
     upsertPropertyMeta('og:image:alt', activePost ? activePost.imageAlt : null);
+    upsertPropertyMeta(
+      'article:published_time',
+      activePost?.datePublished ?? null,
+    );
+    upsertPropertyMeta(
+      'article:modified_time',
+      activePost?.dateModified ?? null,
+    );
     setMeta('meta[name="twitter:title"]', seo.title);
     setMeta('meta[name="twitter:description"]', seo.description);
     setMeta('meta[name="twitter:image"]', articleImageUrl);
@@ -261,6 +274,7 @@ export default function App() {
     if (currentPage === 'home' || currentPage === 'notfound') {
       upsertJsonLd('breadcrumb-schema', null);
       upsertJsonLd('article-schema', null);
+      upsertJsonLd('faq-schema', null);
       upsertJsonLd('service-schema', null);
       return;
     }
@@ -284,22 +298,14 @@ export default function App() {
       bathroom: 'Bathroom Interior Design',
       bedroom: 'Bedroom Interior Design',
     };
-    upsertJsonLd('breadcrumb-schema', {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement:
-        currentPage === 'blog' && blogSlug
-          ? [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cinecoreinteriordesign.in/' },
-              { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://cinecoreinteriordesign.in/blog/' },
-              {
-                '@type': 'ListItem',
-                position: 3,
-                name: BLOG_POSTS.find((post) => post.id === blogSlug)?.title ?? seo.title,
-                item: canonicalUrl,
-              },
-            ]
-          : [
+    upsertJsonLd(
+      'breadcrumb-schema',
+      activePost
+        ? buildBlogBreadcrumbSchema(activePost.title, canonicalUrl)
+        : {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
               { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://cinecoreinteriordesign.in/' },
               {
                 '@type': 'ListItem',
@@ -308,44 +314,19 @@ export default function App() {
                 item: canonicalUrl,
               },
             ],
-    });
+          },
+    );
 
     upsertJsonLd(
       'article-schema',
       activePost
-        ? {
-            '@context': 'https://schema.org',
-            '@type': 'BlogPosting',
-            '@id': `${canonicalUrl}#article`,
-            headline: activePost.title,
-            description: seo.description,
-            image: {
-              '@type': 'ImageObject',
-              url: articleImageUrl,
-              width: 1600,
-              height: 900,
-            },
-            ...(activePost.datePublished ? { datePublished: activePost.datePublished } : {}),
-            ...(activePost.dateModified ? { dateModified: activePost.dateModified } : {}),
-            ...(activePost.author
-              ? {
-                  author: {
-                    '@type': 'Person',
-                    name: activePost.author,
-                  },
-                }
-              : {}),
-            mainEntityOfPage: {
-              '@type': 'WebPage',
-              '@id': canonicalUrl,
-            },
-            url: canonicalUrl,
-            publisher: {
-              '@id': 'https://cinecoreinteriordesign.in/#organization',
-            },
-            inLanguage: 'en-IN',
-          }
+        ? buildBlogPostingSchema(activePost, canonicalUrl, articleImageUrl)
         : null,
+    );
+
+    upsertJsonLd(
+      'faq-schema',
+      activePost ? buildBlogFaqSchema(activePost.faqs) : null,
     );
 
     upsertJsonLd(

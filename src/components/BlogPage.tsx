@@ -1,13 +1,115 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Clock, Plus, Search } from 'lucide-react';
 import { BLOG_POSTS, type BlogPost } from '../data/blogData';
 import { type PageRoute } from '../data/atelierData';
 import { SiteImage } from './SiteImage';
+import { BlogBreadcrumbs } from './BlogBreadcrumbs';
+import { BlogTableOfContents } from './BlogTableOfContents';
+import { BlogAuthorCard } from './BlogAuthorCard';
+import {
+  formatBlogDate,
+  getHeadingIdMap,
+  getTocItems,
+} from '../lib/blogSeo';
 
 interface BlogPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
   activeSlug?: string | null;
   onSelectPost?: (slug: string | null) => void;
+}
+
+const INTERNAL_ROUTE_MAP: Record<string, PageRoute> = {
+  '/': 'home',
+  '/about/': 'about',
+  '/services/': 'services',
+  '/portfolio/': 'portfolio',
+  '/contact/': 'contact',
+  '/blog/': 'blog',
+  '/faq/': 'faq',
+  '/terms/': 'terms',
+  '/privacy-policy/': 'privacy',
+  '/disclaimer/': 'disclaimer',
+  '/cookie-policy/': 'cookies',
+  '/1-bhk-interior-design/': '1bhk',
+  '/2-bhk-interior-design/': '2bhk',
+  '/3-bhk-interior-design/': '3bhk',
+  '/4-bhk-interior-design/': '4bhk',
+  '/kitchen-interior-design/': 'kitchen',
+  '/bathroom-interior-design/': 'bathroom',
+  '/bedroom-interior-design/': 'bedroom',
+};
+
+function renderInlineText(
+  text: string,
+  onNavigate: (page: PageRoute, sectionId?: string) => void,
+  onOpenPost?: (slug: string) => void,
+): ReactNode {
+  const linkPattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const nodes: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = linkPattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+    const label = match[1];
+    const href = match[2];
+    const normalized = href.endsWith('/') ? href : `${href}/`;
+    const blogMatch = normalized.match(/^\/blog\/([^/]+)\/$/);
+    const route = INTERNAL_ROUTE_MAP[normalized];
+    const isExternal = /^https?:\/\//i.test(href);
+
+    if (blogMatch && onOpenPost && BLOG_POSTS.some((p) => p.id === blogMatch[1])) {
+      const targetSlug = blogMatch[1];
+      nodes.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={`/blog/${targetSlug}/`}
+          onClick={(e) => {
+            e.preventDefault();
+            onOpenPost(targetSlug);
+          }}
+          className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          {label}
+        </a>,
+      );
+    } else if (route) {
+      nodes.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={normalized}
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate(route);
+          }}
+          className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          {label}
+        </a>,
+      );
+    } else {
+      nodes.push(
+        <a
+          key={`${href}-${match.index}`}
+          href={href}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+          {label}
+        </a>,
+      );
+    }
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex === 0) return text;
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return nodes;
 }
 
 function getSwatchTextColor(hex: string): string {
@@ -71,27 +173,26 @@ export function BlogPage({
     const relatedPosts = BLOG_POSTS.filter(
       (post) => post.id !== activePost.id,
     ).slice(0, 3);
+    const tocItems = getTocItems(activePost);
+    const headingIdMap = getHeadingIdMap(activePost.content);
+    const publishedLabel = formatBlogDate(activePost.datePublished, activePost.date);
+    const updatedLabel =
+      activePost.dateModified && activePost.dateModified !== activePost.datePublished
+        ? formatBlogDate(activePost.dateModified)
+        : null;
 
     return (
       <div className="bg-secondary">
         <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 md:px-8 md:pt-16 lg:px-0">
           <article className="mx-auto max-w-[860px]">
-            <a
-              href="/blog/"
-              onClick={(e) => {
-                e.preventDefault();
-                backToList();
-              }}
-              className="inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              <span>All articles</span>
-            </a>
+            <BlogBreadcrumbs
+              articleTitle={activePost.title}
+              onNavigate={onNavigate}
+              onBackToBlog={backToList}
+            />
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
+            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-2 text-[12px] uppercase tracking-[0.14em] text-muted-foreground">
               <span className="text-primary">{activePost.category}</span>
-              <span aria-hidden="true">·</span>
-              <span>{activePost.date}</span>
               <span aria-hidden="true">·</span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5" aria-hidden="true" />
@@ -102,6 +203,46 @@ export function BlogPage({
             <h1 className="mt-4 font-display text-[30px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground sm:text-[38px] md:text-[44px]">
               {activePost.title}
             </h1>
+
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13.5px] text-muted-foreground">
+              {activePost.author && (
+                <span>
+                  By{' '}
+                  <a
+                    href="/about/"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('about');
+                    }}
+                    className="font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+                  >
+                    {activePost.author}
+                  </a>
+                </span>
+              )}
+              {publishedLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Published{' '}
+                    <time dateTime={activePost.datePublished ?? undefined}>
+                      {publishedLabel}
+                    </time>
+                  </span>
+                </>
+              )}
+              {updatedLabel && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>
+                    Updated{' '}
+                    <time dateTime={activePost.dateModified}>
+                      {updatedLabel}
+                    </time>
+                  </span>
+                </>
+              )}
+            </div>
 
             <figure className="mt-8">
               <div className="overflow-hidden rounded-[18px] bg-accent">
@@ -121,6 +262,8 @@ export function BlogPage({
               )}
             </figure>
 
+            <BlogTableOfContents items={tocItems} />
+
             <div className="mt-10 space-y-6 text-[15.5px] leading-[1.85] text-foreground/90">
               {activePost.content.map((block, index) => {
                 if (block.type === 'heading') {
@@ -134,10 +277,12 @@ export function BlogPage({
                       </h3>
                     );
                   }
+                  const headingId = headingIdMap.get(index);
                   return (
                     <h2
                       key={`${block.text}-${index}`}
-                      className="border-t border-white/10 pt-8 font-display text-[24px] font-semibold leading-[1.22] text-foreground md:text-[28px]"
+                      id={headingId}
+                      className="scroll-mt-24 border-t border-white/10 pt-8 font-display text-[24px] font-semibold leading-[1.22] text-foreground md:text-[28px]"
                     >
                       {block.text}
                     </h2>
@@ -151,7 +296,9 @@ export function BlogPage({
                       className="list-disc space-y-2.5 pl-6 text-muted-foreground"
                     >
                       {block.items.map((item) => (
-                        <li key={item}>{item}</li>
+                        <li key={item}>
+                          {renderInlineText(item, onNavigate, openPost)}
+                        </li>
                       ))}
                     </ul>
                   );
@@ -324,14 +471,18 @@ export function BlogPage({
 
                 return (
                   <p key={`para-${index}`} className="text-muted-foreground">
-                    {block.text}
+                    {renderInlineText(block.text, onNavigate, openPost)}
                   </p>
                 );
               })}
             </div>
 
             {activePost.faqs && activePost.faqs.length > 0 && (
-              <section className="mt-14 pt-2 md:mt-16" aria-labelledby="blog-faq-heading">
+              <section
+                id="frequently-asked-questions"
+                className="mt-14 scroll-mt-24 pt-2 md:mt-16"
+                aria-labelledby="blog-faq-heading"
+              >
                 <p className="eyebrow text-primary/70">FAQ</p>
                 <h2
                   id="blog-faq-heading"
@@ -347,7 +498,7 @@ export function BlogPage({
                         <Plus className="h-4 w-4 shrink-0 text-primary transition-transform duration-300 group-open:rotate-45" />
                       </summary>
                       <div className="max-w-[760px] pb-6 text-[14px] leading-[1.8] text-muted-foreground">
-                        {item.a}
+                        {renderInlineText(item.a, onNavigate, openPost)}
                       </div>
                     </details>
                   ))}
@@ -355,7 +506,9 @@ export function BlogPage({
               </section>
             )}
 
-            <div className="mt-12 rounded-[18px] border border-white/15 bg-white/5 p-6 md:p-8">
+            <BlogAuthorCard name={activePost.author} onNavigate={onNavigate} />
+
+            <div className="mt-10 rounded-[18px] border border-white/15 bg-white/5 p-6 md:p-8">
               {activePost.category === 'Bedroom Design' ? (
                 <>
                   <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
@@ -469,7 +622,12 @@ export function BlogPage({
               </h2>
               <div className="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {relatedPosts.map((post) => (
-                  <BlogCard key={post.id} post={post} onOpen={openPost} />
+                  <BlogCard
+                    key={post.id}
+                    post={post}
+                    onOpen={openPost}
+                    headingLevel="h3"
+                  />
                 ))}
               </div>
             </section>
@@ -490,19 +648,15 @@ export function BlogPage({
   return (
     <div className="bg-secondary">
       <main className="mx-auto max-w-[1240px] px-5 pb-24 pt-10 md:px-8 md:pt-16 lg:px-0">
-        <button
-          type="button"
-          onClick={() => onNavigate('home', '#top')}
-          className="inline-flex items-center gap-2 text-[13px] font-medium text-primary transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          <span>Back to home</span>
-        </button>
+        <BlogBreadcrumbs onNavigate={onNavigate} />
 
-        <header className="mt-8">
+        <header className="mt-6">
           <h1 className="font-display text-[32px] font-semibold leading-[1.12] tracking-[-0.02em] text-foreground sm:text-[40px] md:text-[46px]">
             Blog
           </h1>
+          <p className="mt-3 max-w-[640px] text-[15px] leading-[1.7] text-muted-foreground">
+            Practical guides on wall colours, curtains, layouts, and everyday home interior planning for Indian homes.
+          </p>
         </header>
 
         {BLOG_POSTS.length > 0 ? (
@@ -568,7 +722,9 @@ export function BlogPage({
                   <div className="flex flex-wrap items-center gap-2.5 text-[11.5px] uppercase tracking-[0.14em] text-muted-foreground">
                     <span className="text-primary">{featuredPost.category}</span>
                     <span aria-hidden="true">·</span>
-                    <span>{featuredPost.date}</span>
+                    <time dateTime={featuredPost.datePublished ?? undefined}>
+                      {formatBlogDate(featuredPost.datePublished, featuredPost.date)}
+                    </time>
                     <span aria-hidden="true">·</span>
                     <span>{featuredPost.readTime}</span>
                   </div>
@@ -625,11 +781,14 @@ export function BlogPage({
 function BlogCard({
   post,
   onOpen,
+  headingLevel = 'h2',
 }: {
   post: BlogPost;
   onOpen: (id: string) => void;
+  headingLevel?: 'h2' | 'h3';
 }) {
   const href = `/blog/${post.id}/`;
+  const HeadingTag = headingLevel;
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-white/10 bg-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-white/20">
       <a
@@ -644,16 +803,18 @@ function BlogCard({
           src={post.image}
           alt={post.imageAlt}
           sizes="(max-width: 767px) 92vw, (max-width: 1200px) 46vw, 380px"
-          className="aspect-[16/10] w-full transition-transform duration-700 group-hover:scale-[1.03]"
+          className="aspect-[16/9] w-full transition-transform duration-700 group-hover:scale-[1.03]"
         />
       </a>
       <div className="flex flex-1 flex-col p-6">
         <div className="flex flex-wrap items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
           <span className="text-primary">{post.category}</span>
           <span aria-hidden="true">·</span>
-          <span>{post.date}</span>
+          <time dateTime={post.datePublished ?? undefined}>
+            {formatBlogDate(post.datePublished, post.date)}
+          </time>
         </div>
-        <h3 className="mt-3 font-display text-[19px] font-semibold leading-[1.3] text-foreground">
+        <HeadingTag className="mt-3 font-display text-[19px] font-semibold leading-[1.3] text-foreground">
           <a
             href={href}
             onClick={(e) => {
@@ -664,7 +825,7 @@ function BlogCard({
           >
             {post.title}
           </a>
-        </h3>
+        </HeadingTag>
         <p className="mt-3 flex-1 text-[14px] leading-[1.7] text-muted-foreground">
           {post.excerpt}
         </p>

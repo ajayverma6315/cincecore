@@ -83,8 +83,49 @@ function renderAppToHtml(App, nonce) {
   });
 }
 
+function escapeHtmlAttr(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function serializeJsonLd(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+function upsertHeadScript(html, id, data) {
+  const escapedId = id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`<script\\s+type="application/ld\\+json"\\s+id="${escapedId}">[\\s\\S]*?<\\/script>`, 'i');
+  html = html.replace(pattern, '');
+  if (!data) return html;
+  const tag = `<script type="application/ld+json" id="${id}">${serializeJsonLd(data)}</script>`;
+  return html.replace('</head>', `${tag}</head>`);
+}
+
+function upsertHeadMetaProperty(html, property, content) {
+  const escapedProp = property.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`\\s*<meta\\s+property="${escapedProp}"\\s+content="[^"]*"\\s*\\/?>`, 'gi');
+  html = html.replace(pattern, '');
+  if (!content) return html;
+  const tag = `\n    <meta property="${property}" content="${escapeHtmlAttr(content)}" />`;
+  return html.replace('</head>', `${tag}\n  </head>`);
+}
+
 try {
   const {default: App} = await vite.ssrLoadModule('/src/App.tsx');
+  const {BLOG_POSTS} = await vite.ssrLoadModule('/src/data/blogData.ts');
+  const {IMAGE_VARIANTS} = await vite.ssrLoadModule('/src/data/imageVariants.ts');
+  const {
+    SITE_ORIGIN,
+    buildBlogBreadcrumbSchema,
+    buildBlogFaqSchema,
+    buildBlogPostingSchema,
+    getBlogCanonicalUrl,
+    getBlogImageUrl,
+  } = await vite.ssrLoadModule('/src/lib/blogSeo.ts');
+  const blogPostsBySlug = new Map(BLOG_POSTS.map((post) => [post.id, post]));
   const htmlFiles = (await findHtmlFiles(distDir)).filter(
     (file) => path.resolve(file) !== path.resolve(distDir, '404.html'),
   );
@@ -136,6 +177,71 @@ try {
       if (cspMetaCount !== 1) {
         throw new Error('Expected exactly one CSP meta tag on ' + routePath);
       }
+
+      // Sync blog article head metadata, hero preload, and schemas from blogData.ts
+      const blogSlugMatch = routePath.match(/^\/blog\/([^/]+)\/$/);
+      if (routePath === '/blog/' || blogSlugMatch) {
+        html = html.replace(
+          /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+          (fullMatch, rawJson) => {
+            try {
+              const parsed = JSON.parse(rawJson);
+              if (Array.isArray(parsed['@graph'])) {
+                parsed['@graph'] = parsed['@graph'].filter((node) => node['@type'] !== 'FAQPage');
+                return `<script type="application/ld+json">${serializeJsonLd(parsed)}</script>`;
+              }
+            } catch {
+              // Keep original script if parsing fails.
+            }
+            return fullMatch;
+          },
+        );
+      }
+      if (blogSlugMatch) {
+        const post = blogPostsBySlug.get(blogSlugMatch[1]);
+        if (post) {
+          const canonicalUrl = getBlogCanonicalUrl(post.id, SITE_ORIGIN);
+          const imageUrl = getBlogImageUrl(post.image, SITE_ORIGIN);
+          const variant = IMAGE_VARIANTS[post.image];
+          const heroWidth = variant?.width ?? 1600;
+          const heroHeight = variant?.height ?? 900;
+
+          html = upsertHeadMetaProperty(html, 'og:type', 'article');
+          html = upsertHeadMetaProperty(html, 'og:image', imageUrl);
+          html = upsertHeadMetaProperty(html, 'og:image:width', String(heroWidth));
+          html = upsertHeadMetaProperty(html, 'og:image:height', String(heroHeight));
+          html = upsertHeadMetaProperty(html, 'og:image:alt', post.imageAlt);
+          html = upsertHeadMetaProperty(html, 'article:published_time', post.datePublished ?? null);
+          html = upsertHeadMetaProperty(html, 'article:modified_time', post.dateModified ?? null);
+
+          html = html.replace(
+            /\s*<link\s+rel="preload"\s+as="image"\s+data-blog-hero[^>]*\/?>/gi,
+            '',
+          );
+          const srcSetAttr = variant?.smSrc
+            ? ` imagesrcset="${escapeHtmlAttr(variant.smSrc)} ${variant.smWidth}w, ${escapeHtmlAttr(post.image)} ${heroWidth}w" imagesizes="(max-width: 860px) 92vw, 860px"`
+            : '';
+          const heroPreloadTag = `\n    <link rel="preload" as="image" data-blog-hero href="${escapeHtmlAttr(post.image)}"${srcSetAttr} type="image/webp" fetchpriority="high" />`;
+          html = html.replace('</head>', `${heroPreloadTag}\n  </head>`);
+
+          html = upsertHeadScript(
+            html,
+            'breadcrumb-schema',
+            buildBlogBreadcrumbSchema(post.title, canonicalUrl, SITE_ORIGIN),
+          );
+          html = upsertHeadScript(
+            html,
+            'article-schema',
+            buildBlogPostingSchema(post, canonicalUrl, imageUrl, heroWidth, heroHeight, SITE_ORIGIN),
+          );
+          html = upsertHeadScript(
+            html,
+            'faq-schema',
+            buildBlogFaqSchema(post.faqs),
+          );
+        }
+      }
+
       const rootPattern = /<div id="root"><\/div>/;
       if (!rootPattern.test(html)) {
         throw new Error('Could not find an empty app root in ' + path.relative(distDir, htmlPath));

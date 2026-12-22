@@ -221,7 +221,7 @@ export default defineConfig(() => {
               imageAlt:
                 'Bright bedroom with warm ivory side walls, muted sage green headboard wall featuring three botanical leaf prints, upholstered beige bed with olive-green cushions, walnut nightstands, sheer curtains, and warm cove ceiling lighting.',
               datePublished: '2026-12-17',
-              dateModified: '2026-12-21',
+              dateModified: '2026-12-22',
               author: 'Ajay Verma',
             },
             '/blog/living-room-curtain-ideas': {
@@ -234,7 +234,7 @@ export default defineConfig(() => {
               imageAlt:
                 'Sunlit contemporary living room with floor-to-ceiling sheer white curtains framed by warm taupe drapes, a beige sectional sofa, round walnut coffee table with white hydrangeas, and wooden flooring.',
               datePublished: '2026-12-20',
-              dateModified: '2026-12-20',
+              dateModified: '2026-12-22',
               author: 'Ajay Verma',
             },
           };
@@ -260,6 +260,7 @@ export default defineConfig(() => {
               author: {
                 '@type': 'Person',
                 name: article.author,
+                url: `${origin}/about/`,
               },
               mainEntityOfPage: {
                 '@type': 'WebPage',
@@ -313,12 +314,34 @@ export default defineConfig(() => {
               .replace(/(property="og:description"\s+content=")[^"]+(")/, `$1${description}$2`)
               .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`)
               .replace(/(name="twitter:description"\s+content=")[^"]+(")/, `$1${description}$2`);
+            const isBlogRoute = pathname === '/blog' || pathname.startsWith('/blog/');
+            if (isBlogRoute) {
+              routeHtml = routeHtml.replace(
+                /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+                (fullMatch, rawJson: string) => {
+                  try {
+                    const parsed = JSON.parse(rawJson);
+                    if (Array.isArray(parsed['@graph'])) {
+                      parsed['@graph'] = parsed['@graph'].filter(
+                        (node: { '@type'?: string }) => node['@type'] !== 'FAQPage',
+                      );
+                      return `<script type="application/ld+json">${JSON.stringify(parsed).replace(/</g, '\\u003c')}</script>`;
+                    }
+                  } catch {
+                    // Leave untouched if JSON fails to parse.
+                  }
+                  return fullMatch;
+                },
+              );
+            }
             if (articleMeta) {
               const ogImageExtras = [
                 `<meta property="og:image" content="${articleMeta.imageUrl}" />`,
                 `<meta property="og:image:width" content="${articleMeta.imageWidth}" />`,
                 `<meta property="og:image:height" content="${articleMeta.imageHeight}" />`,
                 `<meta property="og:image:alt" content="${articleMeta.imageAlt}" />`,
+                `<meta property="article:published_time" content="${articleMeta.datePublished}" />`,
+                `<meta property="article:modified_time" content="${articleMeta.dateModified}" />`,
               ].join('\n    ');
               routeHtml = routeHtml
                 .replace(/(property="og:type"\s+content=")[^"]+(")/, '$1article$2')
