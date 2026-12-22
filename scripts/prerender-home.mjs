@@ -197,6 +197,9 @@ try {
           },
         );
       }
+      let cleanedMarkup = markup;
+      const hoistedHeroSrcSet = new Set();
+
       if (blogSlugMatch) {
         const post = blogPostsBySlug.get(blogSlugMatch[1]);
         if (post) {
@@ -218,10 +221,14 @@ try {
             /\s*<link\s+rel="preload"\s+as="image"\s+data-blog-hero[^>]*\/?>/gi,
             '',
           );
-          const srcSetAttr = variant?.smSrc
-            ? ` imagesrcset="${escapeHtmlAttr(variant.smSrc)} ${variant.smWidth}w, ${escapeHtmlAttr(post.image)} ${heroWidth}w" imagesizes="(max-width: 860px) 92vw, 860px"`
+          const srcSetValue = variant?.smSrc
+            ? `${variant.smSrc} ${variant.smWidth}w, ${post.image} ${heroWidth}w`
             : '';
-          const heroPreloadTag = `\n    <link rel="preload" as="image" data-blog-hero href="${escapeHtmlAttr(post.image)}"${srcSetAttr} type="image/webp" fetchpriority="high" />`;
+          if (srcSetValue) hoistedHeroSrcSet.add(srcSetValue);
+          const srcSetAttr = srcSetValue
+            ? ` imagesrcset="${escapeHtmlAttr(srcSetValue)}" imagesizes="(max-width: 860px) 92vw, 860px"`
+            : '';
+          const heroPreloadTag = `\n    <link rel="preload" as="image" data-blog-hero href="${escapeHtmlAttr(post.image)}"${srcSetAttr} type="image/webp" fetchpriority="high" referrerpolicy="no-referrer" />`;
           html = html.replace('</head>', `${heroPreloadTag}\n  </head>`);
 
           html = upsertHeadScript(
@@ -242,13 +249,47 @@ try {
         }
       }
 
+      // Move React 19 hoisted image preload tags from <div id="root"> into <head>,
+      // dropping any duplicate hero preload already emitted via data-blog-hero.
+      if (routePath === '/blog/' || blogSlugMatch) {
+        const hoistedTags = [];
+        cleanedMarkup = cleanedMarkup.replace(
+          /<link\s+rel="preload"\s+as="image"[^>]*\/?>/gi,
+          (tag) => {
+            const srcSetMatch = tag.match(/imageSrcSet="([^"]+)"/i);
+            const hrefMatch = tag.match(/href="([^"]+)"/i);
+            if (srcSetMatch && hoistedHeroSrcSet.has(srcSetMatch[1])) {
+              return '';
+            }
+            if (hrefMatch && html.includes(`href="${hrefMatch[1]}"`)) {
+              return '';
+            }
+            hoistedTags.push(
+              tag
+                .replace(/imageSrcSet=/gi, 'imagesrcset=')
+                .replace(/imageSizes=/gi, 'imagesizes=')
+                .replace(/fetchPriority=/gi, 'fetchpriority=')
+                .replace(/referrerPolicy=/gi, 'referrerpolicy=')
+                .replace(/\/>$/, ' />'),
+            );
+            return '';
+          },
+        );
+        if (hoistedTags.length > 0) {
+          html = html.replace(
+            '</head>',
+            `    ${hoistedTags.join('\n    ')}\n  </head>`,
+          );
+        }
+      }
+
       const rootPattern = /<div id="root"><\/div>/;
       if (!rootPattern.test(html)) {
         throw new Error('Could not find an empty app root in ' + path.relative(distDir, htmlPath));
       }
       await fs.writeFile(
         htmlPath,
-        html.replace(rootPattern, '<div id="root">' + markup + '</div>'),
+        html.replace(rootPattern, '<div id="root">' + cleanedMarkup + '</div>'),
         'utf8',
       );
       console.log('Prerendered ' + routePath);
