@@ -5,6 +5,7 @@ import {
   type ServicePageId,
 } from './data/atelierData';
 import { BLOG_POSTS } from './data/blogData';
+import { IMAGE_VARIANTS } from './data/imageVariants';
 import {
   buildBlogBreadcrumbSchema,
   buildBlogFaqSchema,
@@ -241,8 +242,11 @@ export default function App() {
     setMeta('meta[property="og:description"]', seo.description);
     setMeta('meta[property="og:url"]', canonicalUrl);
     setMeta('meta[property="og:image"]', articleImageUrl);
-    upsertPropertyMeta('og:image:width', activePost ? '1600' : null);
-    upsertPropertyMeta('og:image:height', activePost ? '900' : null);
+    const activeHeroVariant = activePost ? IMAGE_VARIANTS[activePost.image] : undefined;
+    const activeHeroWidth = activeHeroVariant?.width ?? 1600;
+    const activeHeroHeight = activeHeroVariant?.height ?? 900;
+    upsertPropertyMeta('og:image:width', activePost ? String(activeHeroWidth) : null);
+    upsertPropertyMeta('og:image:height', activePost ? String(activeHeroHeight) : null);
     upsertPropertyMeta('og:image:alt', activePost ? activePost.imageAlt : null);
     upsertPropertyMeta(
       'article:published_time',
@@ -320,7 +324,13 @@ export default function App() {
     upsertJsonLd(
       'article-schema',
       activePost
-        ? buildBlogPostingSchema(activePost, canonicalUrl, articleImageUrl)
+        ? buildBlogPostingSchema(
+            activePost,
+            canonicalUrl,
+            articleImageUrl,
+            activeHeroWidth,
+            activeHeroHeight,
+          )
         : null,
     );
 

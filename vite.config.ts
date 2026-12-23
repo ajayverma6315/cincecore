@@ -115,6 +115,7 @@ export default defineConfig(() => {
             '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Bedroom Colour Combination Ideas: 15 Designs for Indian Homes', description: 'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.' },
             '/blog/living-room-curtain-ideas': { title: '7 Living Room Curtain Ideas to Make Your Home Look Stylish', description: 'Discover 7 stylish living room curtain ideas for Indian homes. Explore modern designs, fabric choices and colour combinations to transform your space.' },
+            '/blog/5-modern-false-ceiling-designs-for-hall': { title: '5 Modern False Ceiling Designs for Hall: 2026 Guide', description: 'Explore 5 modern false ceiling designs for halls, POP vs gypsum comparison, India cost range (₹75–₹150/sq. ft.), small hall ideas and installation checks.' },
             '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
             '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
             '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
@@ -137,6 +138,7 @@ export default defineConfig(() => {
             '/blog': 'Blog',
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
             '/blog/living-room-curtain-ideas': 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
+            '/blog/5-modern-false-ceiling-designs-for-hall': '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
             '/faq': 'FAQ',
             '/terms': 'Terms & Conditions',
             '/privacy-policy': 'Privacy Policy',
@@ -234,6 +236,19 @@ export default defineConfig(() => {
               imageAlt:
                 'Sunlit contemporary living room with floor-to-ceiling sheer white curtains framed by warm taupe drapes, a beige sectional sofa, round walnut coffee table with white hydrangeas, and wooden flooring.',
               datePublished: '2026-12-20',
+              dateModified: '2026-12-22',
+              author: 'Ajay Verma',
+            },
+            '/blog/5-modern-false-ceiling-designs-for-hall': {
+              headline: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
+              description:
+                'Explore 5 modern false ceiling designs for halls, POP vs gypsum comparison, India cost range (₹75–₹150/sq. ft.), small hall ideas and installation checks.',
+              imageUrl: `${baseOrigin}/images/false-ceiling-blog/hero-false-ceiling-hall.webp`,
+              imageWidth: 1672,
+              imageHeight: 941,
+              imageAlt:
+                'Warm contemporary Indian living room hall featuring a multi-layered geometric tray false ceiling with glowing warm cove lighting, wooden-blade ceiling fan, recessed LED spotlights, beige sectional sofa, metal floral wall art, and marble-clad TV wall.',
+              datePublished: '2026-12-22',
               dateModified: '2026-12-22',
               author: 'Ajay Verma',
             },

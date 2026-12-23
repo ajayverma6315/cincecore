@@ -374,4 +374,40 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smWidth: 520,
     smSrc: '/images/curtain-blog/08-choosing-living-room-curtains-sm.webp',
   },
+  '/images/false-ceiling-blog/hero-false-ceiling-hall.webp': {
+    width: 1672,
+    height: 941,
+    smWidth: 520,
+    smSrc: '/images/false-ceiling-blog/hero-false-ceiling-hall-sm.webp',
+  },
+  '/images/false-ceiling-blog/02-floating-led-ceiling.webp': {
+    width: 1672,
+    height: 941,
+    smWidth: 520,
+    smSrc: '/images/false-ceiling-blog/02-floating-led-ceiling-sm.webp',
+  },
+  '/images/false-ceiling-blog/03-linear-profile-led-ceiling.webp': {
+    width: 1672,
+    height: 941,
+    smWidth: 520,
+    smSrc: '/images/false-ceiling-blog/03-linear-profile-led-ceiling-sm.webp',
+  },
+  '/images/false-ceiling-blog/04-wooden-slat-gypsum-ceiling.webp': {
+    width: 1672,
+    height: 941,
+    smWidth: 520,
+    smSrc: '/images/false-ceiling-blog/04-wooden-slat-gypsum-ceiling-sm.webp',
+  },
+  '/images/false-ceiling-blog/05-geometric-tray-ceiling.webp': {
+    width: 1672,
+    height: 941,
+    smWidth: 520,
+    smSrc: '/images/false-ceiling-blog/05-geometric-tray-ceiling-sm.webp',
+  },
+  '/images/false-ceiling-blog/06-modern-pop-curved-ceiling.webp': {
+    width: 1672,
+    height: 941,
+    smWidth: 520,
+    smSrc: '/images/false-ceiling-blog/06-modern-pop-curved-ceiling-sm.webp',
+  },
 };

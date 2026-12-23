@@ -44,15 +44,26 @@ function renderInlineText(
   onNavigate: (page: PageRoute, sectionId?: string) => void,
   onOpenPost?: (slug: string) => void,
 ): ReactNode {
-  const linkPattern = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  const tokenPattern = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
 
-  while ((match = linkPattern.exec(text)) !== null) {
+  while ((match = tokenPattern.exec(text)) !== null) {
     if (match.index > lastIndex) {
       nodes.push(text.slice(lastIndex, match.index));
     }
+
+    if (match[3] !== undefined) {
+      nodes.push(
+        <strong key={`bold-${match.index}`} className="font-semibold text-foreground">
+          {match[3]}
+        </strong>,
+      );
+      lastIndex = match.index + match[0].length;
+      continue;
+    }
+
     const label = match[1];
     const href = match[2];
     const normalized = href.endsWith('/') ? href : `${href}/`;

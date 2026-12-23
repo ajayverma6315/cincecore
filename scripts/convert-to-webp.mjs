@@ -88,6 +88,12 @@ async function runConvertImagesToWebp(rootDir) {
       const extension = parsed.ext.toLowerCase();
       const isWebp = extension === '.webp';
       const webpPath = path.join(parsed.dir, `${parsed.name}.webp`);
+      const isFalseCeilingOriginal =
+        isWebp &&
+        filePath.includes(`${path.sep}false-ceiling-blog${path.sep}`) &&
+        fs.statSync(filePath).size <= MAX_OUTPUT_BYTES;
+      if (isFalseCeilingOriginal) continue;
+
       const isDiscoverHero =
         filePath.endsWith(path.join('bedroom-blog', 'hero-ivory-sage.webp')) ||
         filePath.endsWith(path.join('curtain-blog', 'hero-living-room-curtains.webp'));
