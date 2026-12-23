@@ -138,7 +138,7 @@ export default defineConfig(() => {
             '/blog': 'Blog',
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
             '/blog/living-room-curtain-ideas': 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
-            '/blog/5-modern-false-ceiling-designs-for-hall': '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
+            '/blog/5-modern-false-ceiling-designs-for-hall': '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2027)',
             '/faq': 'FAQ',
             '/terms': 'Terms & Conditions',
             '/privacy-policy': 'Privacy Policy',
@@ -240,7 +240,7 @@ export default defineConfig(() => {
               author: 'Ajay Verma',
             },
             '/blog/5-modern-false-ceiling-designs-for-hall': {
-              headline: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
+              headline: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2027)',
               description:
                 'Upgrade your hall with these 5 modern false ceiling designs. Explore stylish gypsum, floating LED, linear profile, wooden and geometric ceiling ideas for contemporary homes.',
               imageUrl: `${baseOrigin}/images/false-ceiling-blog/hero-false-ceiling-hall.webp`,

@@ -1055,7 +1055,7 @@ export const BLOG_POSTS: BlogPost[] = [
   },
   {
     id: '5-modern-false-ceiling-designs-for-hall',
-    title: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
+    title: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2027)',
     metaTitle: 'Want a Modern Hall? Try These 5 False Ceiling Designs',
     metaDescription:
       'Upgrade your hall with these 5 modern false ceiling designs. Explore stylish gypsum, floating LED, linear profile, wooden and geometric ceiling ideas for contemporary homes.',
