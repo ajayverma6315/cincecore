@@ -115,7 +115,7 @@ export default defineConfig(() => {
             '/blog': { title: 'Interior Design Tips for Jaipur Homes | Cinecore', description: 'Read simple ideas and guidance for planning home interiors, choosing materials and making rooms work better.' },
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Bedroom Colour Combination Ideas: 15 Designs for Indian Homes', description: 'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.' },
             '/blog/living-room-curtain-ideas': { title: '7 Living Room Curtain Ideas to Make Your Home Look Stylish', description: 'Discover 7 stylish living room curtain ideas for Indian homes. Explore modern designs, fabric choices and colour combinations to transform your space.' },
-            '/blog/5-modern-false-ceiling-designs-for-hall': { title: '5 Modern False Ceiling Designs for Hall: 2026 Guide', description: 'Explore 5 modern false ceiling designs for halls, POP vs gypsum comparison, India cost range (₹75–₹150/sq. ft.), small hall ideas and installation checks.' },
+            '/blog/5-modern-false-ceiling-designs-for-hall': { title: 'Want a Modern Hall? Try These 5 False Ceiling Designs', description: 'Upgrade your hall with these 5 modern false ceiling designs. Explore stylish gypsum, floating LED, linear profile, wooden and geometric ceiling ideas for contemporary homes.' },
             '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
             '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
             '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
@@ -242,7 +242,7 @@ export default defineConfig(() => {
             '/blog/5-modern-false-ceiling-designs-for-hall': {
               headline: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
               description:
-                'Explore 5 modern false ceiling designs for halls, POP vs gypsum comparison, India cost range (₹75–₹150/sq. ft.), small hall ideas and installation checks.',
+                'Upgrade your hall with these 5 modern false ceiling designs. Explore stylish gypsum, floating LED, linear profile, wooden and geometric ceiling ideas for contemporary homes.',
               imageUrl: `${baseOrigin}/images/false-ceiling-blog/hero-false-ceiling-hall.webp`,
               imageWidth: 1672,
               imageHeight: 941,

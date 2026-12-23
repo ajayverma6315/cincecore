@@ -1056,9 +1056,9 @@ export const BLOG_POSTS: BlogPost[] = [
   {
     id: '5-modern-false-ceiling-designs-for-hall',
     title: '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2026)',
-    metaTitle: '5 Modern False Ceiling Designs for Hall: 2026 Guide',
+    metaTitle: 'Want a Modern Hall? Try These 5 False Ceiling Designs',
     metaDescription:
-      'Explore 5 modern false ceiling designs for halls, POP vs gypsum comparison, India cost range (₹75–₹150/sq. ft.), small hall ideas and installation checks.',
+      'Upgrade your hall with these 5 modern false ceiling designs. Explore stylish gypsum, floating LED, linear profile, wooden and geometric ceiling ideas for contemporary homes.',
     excerpt:
       'A false ceiling can change the look of your hall without changing the rest of the room. Explore five modern false ceiling designs, POP vs gypsum comparison, India cost range, and key installation checks.',
     category: 'Living Room Design',
