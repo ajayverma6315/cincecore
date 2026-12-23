@@ -92,14 +92,34 @@ export default defineConfig(() => {
 
           const sitemap = fs.readFileSync(sitemapPath, 'utf8');
           const appHtml = fs.readFileSync(appHtmlPath, 'utf8');
-          const notFoundHtml = appHtml
-            .replace(/<title>[^<]*<\/title>/, '<title>Page not found | Cinecore</title>')
-            .replace(/(<meta\s+name="robots"\s+content=")[^"]+(")/, '$1noindex, follow$2')
-            .replace(/(<meta\s+name="description"\s+content=")[^"]+(")/, '$1The page you are looking for could not be found.$2')
-            .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, '$1https://cinecoreinteriordesign.in/404.html$2')
-            .replace(/(property="og:title"\s+content=")[^"]+(")/, '$1Page not found | Cinecore$2')
-            .replace(/(property="og:url" content=")[^"]+(")/, '$1https://cinecoreinteriordesign.in/404.html$2')
-            .replace(/(name="twitter:title"\s+content=")[^"]+(")/, '$1Page not found | Cinecore$2');
+          const stripGlobalFaqSchema = (html: string) =>
+            html.replace(
+              /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
+              (fullMatch, rawJson: string) => {
+                try {
+                  const parsed = JSON.parse(rawJson);
+                  if (Array.isArray(parsed['@graph'])) {
+                    parsed['@graph'] = parsed['@graph'].filter(
+                      (node: { '@type'?: string }) => node['@type'] !== 'FAQPage',
+                    );
+                    return `<script type="application/ld+json">${JSON.stringify(parsed).replace(/</g, '\\u003c')}</script>`;
+                  }
+                } catch {
+                  // Leave untouched if JSON fails to parse.
+                }
+                return fullMatch;
+              },
+            );
+          const notFoundHtml = stripGlobalFaqSchema(
+            appHtml
+              .replace(/<title>[^<]*<\/title>/, '<title>Page not found | Cinecore</title>')
+              .replace(/(<meta\s+name="robots"\s+content=")[^"]+(")/, '$1noindex, follow$2')
+              .replace(/(<meta\s+name="description"\s+content=")[^"]+(")/, '$1The page you are looking for could not be found.$2')
+              .replace(/(<link rel="canonical" href=")[^"]+(" \/>)/, '$1https://cinecoreinteriordesign.in/404.html$2')
+              .replace(/(property="og:title"\s+content=")[^"]+(")/, '$1Page not found | Cinecore$2')
+              .replace(/(property="og:url" content=")[^"]+(")/, '$1https://cinecoreinteriordesign.in/404.html$2')
+              .replace(/(name="twitter:title"\s+content=")[^"]+(")/, '$1Page not found | Cinecore$2'),
+          );
           fs.writeFileSync(path.join(distDir, '404.html'), notFoundHtml, 'utf8');
           const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
           const baseOrigin = new URL(sitemapUrls[0] ?? 'https://cinecoreinteriordesign.in/').origin;
@@ -300,17 +320,55 @@ export default defineConfig(() => {
             return `<script type="application/ld+json" id="article-schema">${jsonLd}</script>`;
           };
 
+          const serviceSchemaMeta: Record<string, { name: string; serviceType: string }> = {
+            '/1-bhk-interior-design': {
+              name: '1 BHK Interior Design in Jaipur',
+              serviceType: '1 BHK home interior design',
+            },
+            '/2-bhk-interior-design': {
+              name: '2 BHK Interior Design in Jaipur',
+              serviceType: '2 BHK home interior design',
+            },
+            '/3-bhk-interior-design': {
+              name: '3 BHK Interior Design in Jaipur',
+              serviceType: '3 BHK home interior design',
+            },
+            '/4-bhk-interior-design': {
+              name: '4 BHK Interior Design in Jaipur',
+              serviceType: '4 BHK home interior design',
+            },
+            '/kitchen-interior-design': {
+              name: 'Kitchen Interior Design in Jaipur',
+              serviceType: 'Kitchen interior design',
+            },
+            '/bathroom-interior-design': {
+              name: 'Bathroom Interior Design in Jaipur',
+              serviceType: 'Bathroom design',
+            },
+            '/bedroom-interior-design': {
+              name: 'Bedroom Interior Design in Jaipur',
+              serviceType: 'Bedroom interior design',
+            },
+          };
+          const routesWithHomeFaqs = new Set([
+            '/',
+            '/about',
+            '/services',
+            '/portfolio',
+            '/kitchen-interior-design',
+            '/bathroom-interior-design',
+            '/bedroom-interior-design',
+          ]);
           const createServiceSchemaScript = (pathname: string, routeUrl: string) => {
-            const bhkMatch = pathname.match(/^\/(1|2)-bhk-interior-design$/);
-            if (!bhkMatch) return '';
-            const bhkNumber = bhkMatch[1];
+            const meta = serviceSchemaMeta[pathname];
+            if (!meta) return '';
             const origin = new URL(routeUrl).origin;
             const service = {
               '@context': 'https://schema.org',
               '@type': 'Service',
               '@id': `${routeUrl}#service`,
-              name: `${bhkNumber} BHK Interior Design in Jaipur`,
-              serviceType: `${bhkNumber} BHK home interior design`,
+              name: meta.name,
+              serviceType: meta.serviceType,
               description: routeSeo[pathname]?.description ?? '',
               url: routeUrl,
               areaServed: { '@type': 'City', name: 'Jaipur' },
@@ -338,25 +396,8 @@ export default defineConfig(() => {
               .replace(/(property="og:description"\s+content=")[^"]+(")/, `$1${description}$2`)
               .replace(/(name="twitter:title"\s+content=")[^"]+(")/, `$1${title}$2`)
               .replace(/(name="twitter:description"\s+content=")[^"]+(")/, `$1${description}$2`);
-            const isBlogRoute = pathname === '/blog' || pathname.startsWith('/blog/');
-            if (isBlogRoute) {
-              routeHtml = routeHtml.replace(
-                /<script type="application\/ld\+json">([\s\S]*?)<\/script>/i,
-                (fullMatch, rawJson: string) => {
-                  try {
-                    const parsed = JSON.parse(rawJson);
-                    if (Array.isArray(parsed['@graph'])) {
-                      parsed['@graph'] = parsed['@graph'].filter(
-                        (node: { '@type'?: string }) => node['@type'] !== 'FAQPage',
-                      );
-                      return `<script type="application/ld+json">${JSON.stringify(parsed).replace(/</g, '\\u003c')}</script>`;
-                    }
-                  } catch {
-                    // Leave untouched if JSON fails to parse.
-                  }
-                  return fullMatch;
-                },
-              );
+            if (!routesWithHomeFaqs.has(pathname)) {
+              routeHtml = stripGlobalFaqSchema(routeHtml);
             }
             if (articleMeta) {
               const ogImageExtras = [

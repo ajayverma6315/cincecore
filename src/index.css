@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+/* Metric-matched fallbacks from @capsizecss/metrics to prevent font-swap CLS */
+@font-face {
+  font-family: "Unbounded Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 134.59%;
+  ascent-override: 73.93%;
+  descent-override: 18.20%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Work Sans Fallback";
+  src: local("Arial"), local("Roboto"), local("Helvetica Neue"), local("Liberation Sans");
+  size-adjust: 111.93%;
+  ascent-override: 83.09%;
+  descent-override: 21.71%;
+  line-gap-override: 0%;
+}
+
 :root {
   --background: 214 56% 25%;
   --foreground: 0 0% 98%;
@@ -26,9 +45,9 @@
   --section-space-mobile: 3.5rem;
   --section-space-tablet: 4.5rem;
   --section-space-desktop: 5.5rem;
-  --font-display: "Unbounded", Arial, sans-serif;
-  --font-heading: "Unbounded", Arial, sans-serif;
-  --font-body: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", "Unbounded Fallback", Arial, sans-serif;
+  --font-heading: "Unbounded", "Unbounded Fallback", Arial, sans-serif;
+  --font-body: "Work Sans", "Work Sans Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 

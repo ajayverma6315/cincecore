@@ -9,14 +9,12 @@ if (root.hasChildNodes()) {
   createRoot(root).render(<App />);
 }
 
-// The display font is preloaded in HTML, then applied after the first render so
-// its external stylesheet cannot delay the initial page paint.
+// Activate the preloaded Google Fonts stylesheet immediately without an
+// artificial macrotask delay; metric-matched @font-face fallbacks prevent CLS.
 const fontStylesheet = document.querySelector<HTMLLinkElement>(
   'link[data-font-stylesheet]',
 );
 if (fontStylesheet) {
-  window.setTimeout(() => {
-    fontStylesheet.rel = 'stylesheet';
-  }, 0);
+  fontStylesheet.rel = 'stylesheet';
 }
 

@@ -339,15 +339,48 @@ export default function App() {
       activePost ? buildBlogFaqSchema(activePost.faqs) : null,
     );
 
+    const serviceSchemaMap: Partial<
+      Record<PageRoute, { name: string; serviceType: string }>
+    > = {
+      '1bhk': {
+        name: '1 BHK Interior Design in Jaipur',
+        serviceType: '1 BHK home interior design',
+      },
+      '2bhk': {
+        name: '2 BHK Interior Design in Jaipur',
+        serviceType: '2 BHK home interior design',
+      },
+      '3bhk': {
+        name: '3 BHK Interior Design in Jaipur',
+        serviceType: '3 BHK home interior design',
+      },
+      '4bhk': {
+        name: '4 BHK Interior Design in Jaipur',
+        serviceType: '4 BHK home interior design',
+      },
+      kitchen: {
+        name: 'Kitchen Interior Design in Jaipur',
+        serviceType: 'Kitchen interior design',
+      },
+      bathroom: {
+        name: 'Bathroom Interior Design in Jaipur',
+        serviceType: 'Bathroom design',
+      },
+      bedroom: {
+        name: 'Bedroom Interior Design in Jaipur',
+        serviceType: 'Bedroom interior design',
+      },
+    };
+    const activeServiceMeta = serviceSchemaMap[currentPage];
     upsertJsonLd(
       'service-schema',
-      currentPage === '1bhk' || currentPage === '2bhk'
+      activeServiceMeta
         ? {
             '@context': 'https://schema.org',
             '@type': 'Service',
             '@id': `${canonicalUrl}#service`,
-            name: `${currentPage === '1bhk' ? '1' : '2'} BHK Interior Design in Jaipur`,
-            serviceType: `${currentPage === '1bhk' ? '1' : '2'} BHK home interior design`,
+            name: activeServiceMeta.name,
+            serviceType: activeServiceMeta.serviceType,
             description: seo.description,
             url: canonicalUrl,
             areaServed: { '@type': 'City', name: 'Jaipur' },

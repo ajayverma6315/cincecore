@@ -86,6 +86,12 @@
       as="style"
       data-font-stylesheet
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -100,6 +106,12 @@
               "url": "https://cinecoreinteriordesign.in/images/cinecore-secondary.webp",
               "width": 1100,
               "height": 733
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-9660389898",
+              "contactType": "customer service",
+              "areaServed": "IN"
             }
           },
           {
@@ -111,11 +123,16 @@
             "inLanguage": "en-IN"
           },
           {
-            "@type": "InteriorDesigner",
+            "@type": "HomeAndConstructionBusiness",
             "@id": "https://cinecoreinteriordesign.in/#jaipur-service",
             "name": "Cinecore Interior Design",
             "url": "https://cinecoreinteriordesign.in/",
-            "image": "https://cinecoreinteriordesign.in/images/heroMain.webp",
+            "image": {
+              "@type": "ImageObject",
+              "url": "https://cinecoreinteriordesign.in/images/heroMain.webp",
+              "width": 960,
+              "height": 960
+            },
             "telephone": "+91-9660389898",
             "founder": {
               "@type": "Person",
@@ -131,13 +148,41 @@
               "@type": "City",
               "name": "Jaipur"
             },
-            "serviceType": [
-              "Home interior design",
-              "Kitchen interior design",
-              "Bathroom design",
-              "Bedroom interior design"
-            ],
-            "provider": { "@id": "https://cinecoreinteriordesign.in/#organization" }
+            "hasOfferCatalog": {
+              "@type": "OfferCatalog",
+              "name": "Interior Design Services in Jaipur",
+              "itemListElement": [
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Home interior design"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Kitchen interior design"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Bathroom design"
+                  }
+                },
+                {
+                  "@type": "Offer",
+                  "itemOffered": {
+                    "@type": "Service",
+                    "name": "Bedroom interior design"
+                  }
+                }
+              ]
+            },
+            "parentOrganization": { "@id": "https://cinecoreinteriordesign.in/#organization" }
           },
           {
             "@type": "FAQPage",

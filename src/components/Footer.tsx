@@ -34,7 +34,7 @@ export function Footer({ onNavigate }: FooterProps) {
               height={549}
               loading="lazy"
               decoding="async"
-              className="w-[240px] max-w-full"
+              className="aspect-[942/549] h-auto w-[240px] max-w-full"
             />
             <p className="mt-5 max-w-[300px] text-[13.5px] leading-[1.8] text-primary-foreground/75">
               Interior design for property developers and private clients. Every
