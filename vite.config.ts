@@ -352,7 +352,6 @@ export default defineConfig(() => {
           };
           const routesWithHomeFaqs = new Set([
             '/',
-            '/about',
             '/services',
             '/portfolio',
             '/kitchen-interior-design',

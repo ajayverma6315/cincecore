@@ -4,6 +4,7 @@ import {
   SERVICE_PAGES,
   type ServicePageId,
 } from './data/atelierData';
+import { buildAboutFaqSchema } from './data/aboutFaqs';
 import { BLOG_POSTS } from './data/blogData';
 import { IMAGE_VARIANTS } from './data/imageVariants';
 import {
@@ -336,7 +337,11 @@ export default function App() {
 
     upsertJsonLd(
       'faq-schema',
-      activePost ? buildBlogFaqSchema(activePost.faqs) : null,
+      activePost
+        ? buildBlogFaqSchema(activePost.faqs)
+        : currentPage === 'about'
+          ? buildAboutFaqSchema()
+          : null,
     );
 
     const serviceSchemaMap: Partial<
@@ -501,7 +506,6 @@ export default function App() {
           ) : currentPage === 'about' ? (
             <>
               <AboutPage onNavigate={handleNavigate} />
-              <PageFaqSection />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'services' ? (

@@ -125,6 +125,7 @@ try {
     getBlogCanonicalUrl,
     getBlogImageUrl,
   } = await vite.ssrLoadModule('/src/lib/blogSeo.ts');
+  const {buildAboutFaqSchema} = await vite.ssrLoadModule('/src/data/aboutFaqs.ts');
   const blogPostsBySlug = new Map(BLOG_POSTS.map((post) => [post.id, post]));
   const htmlFiles = (await findHtmlFiles(distDir)).filter(
     (file) => path.resolve(file) !== path.resolve(distDir, '404.html'),
@@ -196,6 +197,9 @@ try {
             return fullMatch;
           },
         );
+      }
+      if (routePath === '/about/') {
+        html = upsertHeadScript(html, 'faq-schema', buildAboutFaqSchema());
       }
       let cleanedMarkup = markup;
       const hoistedHeroSrcSet = new Set();
