@@ -199,7 +199,7 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
     description: 'Thank you for contacting Cinecore Interior Design. Your enquiry has been received.',
   },
   '1bhk': { title: 'Design Your Dream 1BHK Flat with Expert Interior Designers in Jaipur', description: 'Get expert 1 BHK interior design in Jaipur with smart layouts, modular kitchens, custom wardrobes and practical home interiors. Book a free consultation with Cinecore interior design.' },
-  '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Explore 2 BHK interior design in Jaipur with practical room layouts, modular kitchen planning, bedroom storage and personalised design drawings by Cinecore.' },
+  '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan your 2 BHK interior design in Jaipur with practical room layouts, modular kitchen planning, bedroom storage and personalised design solutions by Cinecore.' },
   '3bhk': { title: 'Design Your 3 BHK Interior design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
   '4bhk': { title: '4 BHK Home Design in Jaipur | Cinecore', description: 'Plan your 4 BHK home in Jaipur with room layouts, furniture plans and interior design drawings shaped around your family. Ask Cinecore about your design brief.' },
   kitchen: { title: 'Modular Kitchen Design in Jaipur | Cinecore', description: 'Plan a modular kitchen in Jaipur around your cooking habits, layout and storage needs. Get clear design options and drawings for your contractor.' },
