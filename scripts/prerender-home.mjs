@@ -126,6 +126,7 @@ try {
     getBlogImageUrl,
   } = await vite.ssrLoadModule('/src/lib/blogSeo.ts');
   const {buildAboutFaqSchema} = await vite.ssrLoadModule('/src/data/aboutFaqs.ts');
+  const {buildTwoBhkFaqSchema} = await vite.ssrLoadModule('/src/data/twoBhkFaqs.ts');
   const blogPostsBySlug = new Map(BLOG_POSTS.map((post) => [post.id, post]));
   const htmlFiles = (await findHtmlFiles(distDir)).filter(
     (file) => path.resolve(file) !== path.resolve(distDir, '404.html'),
@@ -200,6 +201,9 @@ try {
       }
       if (routePath === '/about/') {
         html = upsertHeadScript(html, 'faq-schema', buildAboutFaqSchema());
+      }
+      if (routePath === '/2-bhk-interior-design/') {
+        html = upsertHeadScript(html, 'faq-schema', buildTwoBhkFaqSchema());
       }
       let cleanedMarkup = markup;
       const hoistedHeroSrcSet = new Set();

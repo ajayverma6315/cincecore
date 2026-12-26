@@ -15,7 +15,6 @@ import { BHK_IDS, BHK_PAGES, type BhkId } from '../data/bhkPagesData';
 import { Reveal } from './Reveal';
 import { SiteImage } from './SiteImage';
 import { BhkWrittenGuide } from './BhkWrittenGuide';
-import { BhkTwoWrittenGuide } from './BhkTwoWrittenGuide';
 import { BhkThreeWrittenGuide } from './BhkThreeWrittenGuide';
 import { BhkFourWrittenGuide } from './BhkFourWrittenGuide';
 
@@ -243,7 +242,7 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
                   </div>
                   <div className="border-t border-primary/10 pt-4 md:border-l md:border-t-0 md:pl-8 md:pt-0">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                      {bhkId === '1bhk' || bhkId === '3bhk' || bhkId === '4bhk' ? 'Our design approach' : 'Atelier Verde fix'}
+                      Our design approach
                     </p>
                     <p className="mt-1.5 text-[14.5px] font-semibold leading-[1.65] text-foreground">
                       {row.solution}
@@ -712,7 +711,6 @@ export function BhkDetailPage({ bhkId, onNavigate }: BhkDetailPageProps) {
         </section>
 
         {bhkId === '1bhk' && <BhkWrittenGuide onNavigate={onNavigate} />}
-        {bhkId === '2bhk' && <BhkTwoWrittenGuide onNavigate={onNavigate} />}
         {bhkId === '3bhk' && <BhkThreeWrittenGuide onNavigate={onNavigate} />}
         {bhkId === '4bhk' && <BhkFourWrittenGuide onNavigate={onNavigate} />}
       </main>
