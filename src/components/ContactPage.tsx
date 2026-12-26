@@ -73,6 +73,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
       });
       setStatus('sent');
       setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
+      onNavigate('thankyou');
     } catch {
       setStatus('error');
     }

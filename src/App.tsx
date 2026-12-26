@@ -30,6 +30,11 @@ import { NotFoundPage } from './components/NotFoundPage';
 const ContactPage = lazy(() =>
   import('./components/ContactPage').then((m) => ({ default: m.ContactPage })),
 );
+const ThankYouPage = lazy(() =>
+  import('./components/ThankYouPage').then((m) => ({
+    default: m.ThankYouPage,
+  })),
+);
 const AboutPage = lazy(() =>
   import('./components/AboutPage').then((m) => ({ default: m.AboutPage })),
 );
@@ -88,6 +93,7 @@ const PAGE_PATHS: Record<PageRoute, string> = {
   privacy: '/privacy-policy/',
   disclaimer: '/disclaimer/',
   cookies: '/cookie-policy/',
+  thankyou: '/thank-you/',
   '1bhk': '/1-bhk-interior-design/',
   '2bhk': '/2-bhk-interior-design/',
   '3bhk': '/3-bhk-interior-design/',
@@ -182,6 +188,10 @@ const PAGE_SEO: Record<PageRoute, { title: string; description: string }> = {
   privacy: { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
   disclaimer: { title: 'Disclaimer | Cinecore Interior Design', description: 'Read the website and design information disclaimer for Cinecore Interior Design.' },
   cookies: { title: 'Cookie Policy | Cinecore Interior Design', description: 'Read how this website uses cookies and similar browser technologies.' },
+  thankyou: {
+    title: 'Thank You | Cinecore Interior Design',
+    description: 'Thank you for contacting Cinecore Interior Design. Your enquiry has been received.',
+  },
   '1bhk': { title: 'Design Your Dream 1BHK Flat with Expert Interior Designers in Jaipur', description: 'Get expert 1 BHK interior design in Jaipur with smart layouts, modular kitchens, custom wardrobes and practical home interiors. Book a free consultation with Cinecore interior design.' },
   '2bhk': { title: '2 BHK Interior Design in Jaipur | Cinecore', description: 'Plan your 2 BHK home in Jaipur with room layouts, kitchen and wardrobe design, 2D/3D plans and an itemised quote before work begins.' },
   '3bhk': { title: 'Design Your 3 BHK Interior design in Jaipur | Cinecore', description: 'Plan a 3 BHK home in Jaipur with interior design choices suited to your rooms and family needs.' },
@@ -237,6 +247,18 @@ export default function App() {
       document.head.append(canonical);
     }
     canonical.href = canonicalUrl;
+    setMeta(
+      'meta[name="robots"]',
+      currentPage === 'thankyou' || currentPage === 'notfound'
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    );
+    setMeta(
+      'meta[name="googlebot"]',
+      currentPage === 'thankyou' || currentPage === 'notfound'
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    );
     setMeta('meta[name="description"]', seo.description);
     setMeta('meta[property="og:type"]', activePost ? 'article' : 'website');
     setMeta('meta[property="og:title"]', seo.title);
@@ -501,6 +523,11 @@ export default function App() {
           {currentPage === 'contact' ? (
             <>
               <ContactPage onNavigate={handleNavigate} />
+              <Footer onNavigate={handleNavigate} />
+            </>
+          ) : currentPage === 'thankyou' ? (
+            <>
+              <ThankYouPage onNavigate={handleNavigate} />
               <Footer onNavigate={handleNavigate} />
             </>
           ) : currentPage === 'about' ? (
