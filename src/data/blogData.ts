@@ -1852,13 +1852,6 @@ export const BLOG_POSTS: BlogPost[] = [
         ],
       },
       {
-        type: 'image',
-        src: '/images/mandir-blog/04-mandir-diya-safety-diagram.webp',
-        alt: 'Illustrated vertical guide titled Ideal Mandir Dimensions and Safety Guide highlighting a lit diya with 12 to 18 inches of safe clearance below the upper shelf, top air vent jaali, concealed wiring, heat-resistant marble platform, depth, height and drawer storage.',
-        caption: 'Quick visual check for diya clearance, stone platform protection, concealed wiring and ventilation.',
-        aspectClass: 'aspect-[3/4]',
-      },
-      {
         type: 'heading',
         level: 2,
         text: '7. Planning for 1 BHK, 2 BHK & 3 BHK Homes',

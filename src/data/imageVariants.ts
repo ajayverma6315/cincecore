@@ -434,10 +434,4 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smWidth: 520,
     smSrc: '/images/mandir-blog/03-mandir-dimensions-safety-guide-sm.webp',
   },
-  '/images/mandir-blog/04-mandir-diya-safety-diagram.webp': {
-    width: 825,
-    height: 1100,
-    smWidth: 520,
-    smSrc: '/images/mandir-blog/04-mandir-diya-safety-diagram-sm.webp',
-  },
 };
