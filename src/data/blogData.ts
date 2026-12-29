@@ -1528,4 +1528,388 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    id: 'mandir-design-for-home',
+    title: 'Mandir Design for Home: Simple Ideas & Planning Guide (2027)',
+    metaTitle: 'Mandir Design for Home: Simple Ideas & Planning Guide (2027)',
+    metaDescription:
+      'Simple mandir design for home ideas for modern flats covering wall-mounted, living room, wooden and folding units with size, material and diya safety tips.',
+    excerpt:
+      'Choosing a good mandir design for home is simple when you focus on your actual space. Explore practical modern, small, living room, wooden and folding mandir ideas with size, material and diya safety tips for Jaipur homes.',
+    category: 'Mandir & Pooja Room',
+    date: 'December 2026',
+    datePublished: '2026-12-29',
+    dateModified: '2026-12-29',
+    author: 'Ajay Verma',
+    readTime: '8 min read',
+    image: '/images/mandir-blog/hero-floating-mandir.webp',
+    imageAlt:
+      'Illustrative minimalist floating wooden wall-mounted home mandir with soft warm backlighting, hanging brass bell, three idols, lit diya on a brass plate, and an open storage drawer below.',
+    heroCaption:
+      'An illustrative wall-mounted wooden mandir keeping the floor open with concealed backlighting and a slim storage drawer.',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'Choosing a good **mandir design for home** is simple when you focus on your actual space. You need a clean spot to pray, safe space for the diya, small drawers for daily items and materials that are easy to clean.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Whether you live in a small flat or a big house in Jaipur, here are practical modern mandir ideas that fit real homes.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '1. Modern Mandir Design for Home',
+      },
+      {
+        type: 'paragraph',
+        text: 'Modern mandirs look clean, save space and hide messy wires.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Minimalist Floating Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'This unit hangs on the wall and leaves the floor open.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Small and modern flats.',
+          '**Size:** 18–24 inches wide and 10–12 inches deep.',
+          '**Material:** Plywood with wood finish or laminate.',
+          '**Tip:** Fix it on a strong brick wall so it holds the weight of your idols safely.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Backlit Corian or Onyx Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'A soft warm light sits behind the back panel to make the prayer corner glow.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Living rooms where you want a calm look without bright ceiling lights.',
+          '**Size:** 30–36 inches wide and 14–16 inches deep.',
+          '**Material:** White Corian or backlit stone with warm LED strips.',
+          '**Tip:** Keep the LED power switch outside the box so you can turn it off or fix it easily.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'CNC Jaali Mandir',
+      },
+      {
+        type: 'image',
+        src: '/images/mandir-blog/01-cnc-jaali-mandir.webp',
+        alt: 'Illustrative wooden home mandir featuring a warm backlit geometric CNC jaali back panel and side panels, stepped idol platform, lit brass diya, and an open pull-out aarti tray above base drawers.',
+        caption: 'Illustrative CNC jaali mandir combining warm backlighting with a pull-out aarti tray and closed drawers.',
+        aspectClass: 'aspect-[1100/619]',
+      },
+      {
+        type: 'paragraph',
+        text: 'A patterned panel sits behind the idols or works as a side wall.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Homes that want a soft traditional look in a modern way.',
+          '**Size:** 24–42 inches wide and 14–18 inches deep.',
+          '**Material:** HDHMR board with clean paint or wood finish.',
+          '**Tip:** Pick simple cuts that are easy to dust.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Modern Quartz & Brass Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'This uses white quartz stone for the shelf and simple brass handles or bells.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Homes that want a bright and stain-free mandir.',
+          '**Size:** 24–36 inches wide and 14–16 inches deep.',
+          '**Material:** Engineered white quartz with plywood drawers below.',
+          '**Tip:** Quartz does not stain from oil or kumkum as fast as natural marble.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '2. Small Mandir Design for Home',
+      },
+      {
+        type: 'paragraph',
+        text: 'If you have very little room, a **small mandir design for home** uses the wall instead of the floor.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Wall-Mounted Niche Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'If your wall already has a small gap or hollow area, turn it into a mandir.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Flats with dead wall space between two pillars.',
+          '**Size:** Made to fit your exact wall gap (usually 20–30 inches wide).',
+          '**Storage:** One slim drawer under the shelf for incense and matchboxes.',
+          '**Tip:** Leave at least 18 inches of space above the idol shelf so diya smoke does not turn the top black.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'L-Shaped Corner Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'This fits neatly into an empty corner so it does not block anyone walking by.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Unused dining or living room corners.',
+          '**Size:** 24 × 24 inches corner space.',
+          '**Storage:** Small closed shelf below the top platform.',
+          '**Tip:** Check that nearby room doors do not hit the mandir when they open.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Foldable (Bi-Fold) Cabinet Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'This looks like a clean wooden cabinet. The doors fold open when you pray and close afterward.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Studio flats or open living rooms.',
+          '**Size:** 30–36 inches wide and 18 inches deep.',
+          '**Storage:** A pull-out tray for the aarti plate plus base drawers.',
+          '**Tip:** Always wait until the diya and incense go out before you close the doors.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '3. Mandir Design in Living Room',
+      },
+      {
+        type: 'paragraph',
+        text: 'When your **mandir design in living room** shares a wall with your sofa or TV, keep the two areas clearly separate.',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Mandir Beside the TV Unit',
+      },
+      {
+        type: 'image',
+        src: '/images/mandir-blog/02-living-room-tv-mandir.webp',
+        alt: 'Illustrative open living room showing a wooden TV wall unit separated from a white backlit stone and marble mandir alcove by a vertical wooden slat divider.',
+        caption: 'Illustrative living room layout separating the TV wall and pooja alcove with a wooden slat divider and contrasting stone back panel.',
+        aspectClass: 'aspect-[1100/619]',
+      },
+      {
+        type: 'paragraph',
+        text: 'You can build the mandir next to your TV wall as long as it looks like its own space.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**How to separate it:** Use a different wall panel (like white stone or wood slats) and add a thin wooden divider between the TV and the mandir.',
+          '**Storage:** Keep TV wires and set-top boxes away from the pooja drawers.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Partition-Style Jaali Mandir',
+      },
+      {
+        type: 'paragraph',
+        text: 'A tall wooden divider sits between your living and dining area and holds the mandir.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Best for:** Open-plan flats that do not have a separate prayer room.',
+          '**Bonus:** Use the front side for pooja items and the back side for dining storage.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '4. Wooden Mandir Design for Home',
+      },
+      {
+        type: 'paragraph',
+        text: 'Wood feels warm and matches most Indian home furniture.',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Clean-Lined Plywood & Veneer:** Best for modern flats. Match the wood colour with your TV unit or dining table so the room looks neat.',
+          '**Modern Teak Wood:** Strong, long-lasting and easy to polish. Choose a matte finish instead of high-gloss so dust and fingerprints show less.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '5. Which Direction Is Best for Mandir at Home?',
+      },
+      {
+        type: 'paragraph',
+        text: 'Many families follow Vastu and place the mandir in the **northeast** corner. **East** and **north** are also common choices. Ideally face east or north when you pray.',
+      },
+      {
+        type: 'paragraph',
+        text: 'At the same time, look at your actual home layout:',
+      },
+      {
+        type: 'list',
+        items: [
+          'Pick a quiet and clean spot with fresh air.',
+          'Leave enough space to stand or sit comfortably.',
+          'Do not break walls just to force a direction if your flat layout does not allow it.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '6. Ideal Mandir Size, Materials & Diya Safety',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Quick Size Guide',
+      },
+      {
+        type: 'paragraph',
+        text: 'Use these numbers as a starting point and measure your own idols first.',
+      },
+      {
+        type: 'table',
+        headers: ['Mandir Type', 'Width', 'Depth', 'Shelf Height'],
+        rows: [
+          ['Wall-Mounted Unit', '18–24 inches', '10–12 inches', '42–48 in (standing) / 28–30 in (seated)'],
+          ['Small Cabinet', '24–36 inches', '14–16 inches', '32–36 inches'],
+          ['Medium Unit', '36–48 inches', '16–20 inches', '30–34 inches'],
+        ],
+      },
+      {
+        type: 'image',
+        src: '/images/mandir-blog/03-mandir-dimensions-safety-guide.webp',
+        alt: 'Architectural diagram titled Ideal Mandir Dimensions and Safety Guide showing top air vent jaali, concealed wiring, 12 to 18 inches safe diya clearance, 10 to 16 inches depth, heat-resistant marble or stone platform, storage drawers below, seated and standing heights, and standard unit widths.',
+        caption: 'Reference diagram for standard home mandir dimensions, ventilation and safe diya clearance.',
+        aspectClass: 'aspect-[1100/619]',
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Best Materials',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Plywood:** Best and strongest choice for custom cabinets and drawers.',
+          '**Solid Wood (Teak/Sheesham):** Strong and traditional even though it costs more.',
+          '**HDHMR:** Good for painted back panels and CNC jaali cuts. Keep it away from water.',
+          '**Quartz / Marble:** Best for the idol shelf because it handles heat well.',
+          '**Glass Doors:** Keep dust out but need regular wiping for smoke and fingerprints.',
+        ],
+      },
+      {
+        type: 'heading',
+        level: 3,
+        text: 'Simple Diya Safety Rules',
+      },
+      {
+        type: 'list',
+        items: [
+          '**Use a metal or stone plate:** Never put a lit diya directly on wood or laminate.',
+          '**Leave top space:** Keep 12–18 inches of empty space above the flame so the top shelf stays safe and clean.',
+          '**Hide wires safely:** Keep all LED wires far away from oil lamps and camphor.',
+          '**Let smoke out:** If your mandir has doors, add a small open vent or jaali at the top.',
+        ],
+      },
+      {
+        type: 'image',
+        src: '/images/mandir-blog/04-mandir-diya-safety-diagram.webp',
+        alt: 'Illustrated vertical guide titled Ideal Mandir Dimensions and Safety Guide highlighting a lit diya with 12 to 18 inches of safe clearance below the upper shelf, top air vent jaali, concealed wiring, heat-resistant marble platform, depth, height and drawer storage.',
+        caption: 'Quick visual check for diya clearance, stone platform protection, concealed wiring and ventilation.',
+        aspectClass: 'aspect-[3/4]',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: '7. Planning for 1 BHK, 2 BHK & 3 BHK Homes',
+      },
+      {
+        type: 'list',
+        items: [
+          '**[1 BHK Flat](/1-bhk-interior-design/):** Pick a small floating wall mandir or a slim folding cabinet. Keep the floor free.',
+          '**[2 BHK Flat](/2-bhk-interior-design/):** Use a wall niche, a living room corner or a divider next to the dining table.',
+          '**[3 BHK Flat](/3-bhk-interior-design/) or House:** Set aside a dedicated prayer corner with full storage drawers and a marble or quartz shelf.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'In **Jaipur homes**, many families like combining white quartz or marble with warm wood drawers. It gives a clean Rajasthan-inspired look and stays easy to wipe down every day.',
+      },
+      {
+        type: 'heading',
+        level: 2,
+        text: 'Build a Mandir That Fits Your Home',
+      },
+      {
+        type: 'paragraph',
+        text: 'A good mandir does not need heavy carving or a huge room. With the right size, safe diya space and simple drawers, even a small corner can feel calm and neat.',
+      },
+      {
+        type: 'paragraph',
+        text: 'At **Cinecore Interior Design**, we help Jaipur homeowners plan smart and clean interiors for [1 BHK](/1-bhk-interior-design/) to [4 BHK](/4-bhk-interior-design/) flats, [kitchens](/kitchen-interior-design/) and living rooms. [Get in touch](/contact/) with our team to plan a home layout that fits your space and daily life.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much space do I need for a home mandir?',
+        a: 'A small wall unit needs just 18–24 inches of wall width. If you want a full prayer corner, plan for 3–4 feet of width plus space to sit or stand in front.',
+      },
+      {
+        q: 'Can I put a mandir next to my TV unit?',
+        a: 'Yes. Just separate the two with a thin wooden divider or a different back panel so they look like two different zones.',
+      },
+      {
+        q: 'Is MDF good for a home mandir?',
+        a: 'Standard MDF does not handle heat or water well. Use **plywood** for the main box, **quartz/marble** for the diya shelf and **HDHMR** only for decorative back panels.',
+      },
+      {
+        q: 'How do I stop yellow oil stains on a white marble mandir?',
+        a: 'Keep your diya on a small brass or steel plate and wipe the shelf daily with a soft wet cloth and mild soap.',
+      },
+      {
+        q: 'Should a home mandir be open or closed?',
+        a: 'Open mandirs feel bright and easy to use. Closed mandirs with folding doors keep dust away and look neat in small flats.',
+      },
+    ],
+  },
 ];

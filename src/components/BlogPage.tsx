@@ -443,11 +443,21 @@ export function BlogPage({
                       key={`${block.src}-${index}`}
                       className="rounded-[18px] border border-white/10 bg-[#f6efe2] p-4 sm:p-6"
                     >
-                      <div className="overflow-hidden rounded-[12px] bg-accent">
+                      <div
+                        className={`overflow-hidden rounded-[12px] bg-accent ${
+                          block.aspectClass?.includes('aspect-[3/4]')
+                            ? 'mx-auto max-w-[520px]'
+                            : ''
+                        }`}
+                      >
                         <SiteImage
                           src={block.src}
                           alt={block.alt}
-                          sizes="(max-width: 860px) 92vw, 810px"
+                          sizes={
+                            block.aspectClass?.includes('aspect-[3/4]')
+                              ? '(max-width: 560px) 90vw, 520px'
+                              : '(max-width: 860px) 92vw, 810px'
+                          }
                           className={`${block.aspectClass ?? 'aspect-[4/3]'} w-full`}
                         />
                       </div>
@@ -568,6 +578,56 @@ export function BlogPage({
                       className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
                     >
                       <span>Bedroom Design Service</span>
+                    </button>
+                  </div>
+                </>
+              ) : activePost.category === 'Mandir & Pooja Room' ? (
+                <>
+                  <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
+                    Planning a Home Mandir? Talk to Cinecore Interiors
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-muted-foreground">
+                    At Cinecore Interior Design, we help Jaipur homeowners plan
+                    smart and clean interiors for 1 BHK to 4 BHK flats, kitchens
+                    and living rooms. Explore our{' '}
+                    <a
+                      href="/services/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('services');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      interior design services
+                    </a>{' '}
+                    or{' '}
+                    <a
+                      href="/contact/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('contact');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      get in touch
+                    </a>{' '}
+                    to plan a home layout that fits your space and daily life.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('contact')}
+                      className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+                    >
+                      <span>Book a consultation</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('services')}
+                      className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
+                    >
+                      <span>Explore Services</span>
                     </button>
                   </div>
                 </>

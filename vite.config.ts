@@ -136,6 +136,7 @@ export default defineConfig(() => {
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': { title: 'Bedroom Colour Combination Ideas: 15 Designs for Indian Homes', description: 'Explore 15 bedroom colour combination ideas for Indian homes. Discover modern two-colour wall designs, soothing palettes and colour ideas for small and master bedrooms.' },
             '/blog/living-room-curtain-ideas': { title: '7 Living Room Curtain Ideas to Make Your Home Look Stylish', description: 'Discover 7 stylish living room curtain ideas for Indian homes. Explore modern designs, fabric choices and colour combinations to transform your space.' },
             '/blog/5-modern-false-ceiling-designs-for-hall': { title: 'Want a Modern Hall? Try These 5 False Ceiling Designs', description: 'Upgrade your hall with these 5 modern false ceiling designs. Explore stylish gypsum, floating LED, linear profile, wooden and geometric ceiling ideas for contemporary homes.' },
+            '/blog/mandir-design-for-home': { title: 'Mandir Design for Home: Simple Ideas & Planning Guide (2027)', description: 'Simple mandir design for home ideas for modern flats covering wall-mounted, living room, wooden and folding units with size, material and diya safety tips.' },
             '/faq': { title: 'Interior Design FAQs | Cinecore Jaipur', description: 'Answers to common questions about interior design fees, timelines, room design, Vastu and construction in Jaipur.' },
             '/terms': { title: 'Terms & Conditions | Cinecore Interior Design', description: 'Read the terms for interior design services provided by Cinecore.' },
             '/privacy-policy': { title: 'Privacy Policy | Cinecore Interior Design', description: 'Read how Cinecore handles the information you share through this website.' },
@@ -160,6 +161,7 @@ export default defineConfig(() => {
             '/blog/colour-combination-for-bedroom-15-ideas-for-indian-homes': '15 Bedroom Colour Combination Ideas for Modern Indian Homes',
             '/blog/living-room-curtain-ideas': 'Living Room Curtain Ideas: 7 Simple Styles for a Beautiful Home',
             '/blog/5-modern-false-ceiling-designs-for-hall': '5 Modern False Ceiling Designs for Hall: Ideas for Contemporary Homes (2027)',
+            '/blog/mandir-design-for-home': 'Mandir Design for Home: Simple Ideas & Planning Guide (2027)',
             '/faq': 'FAQ',
             '/terms': 'Terms & Conditions',
             '/privacy-policy': 'Privacy Policy',
@@ -272,6 +274,19 @@ export default defineConfig(() => {
                 'Warm contemporary Indian living room hall featuring a multi-layered geometric tray false ceiling with glowing warm cove lighting, wooden-blade ceiling fan, recessed LED spotlights, beige sectional sofa, metal floral wall art, and marble-clad TV wall.',
               datePublished: '2026-12-22',
               dateModified: '2026-12-22',
+              author: 'Ajay Verma',
+            },
+            '/blog/mandir-design-for-home': {
+              headline: 'Mandir Design for Home: Simple Ideas & Planning Guide (2027)',
+              description:
+                'Simple mandir design for home ideas for modern flats covering wall-mounted, living room, wooden and folding units with size, material and diya safety tips.',
+              imageUrl: `${baseOrigin}/images/mandir-blog/hero-floating-mandir.webp`,
+              imageWidth: 1600,
+              imageHeight: 900,
+              imageAlt:
+                'Illustrative minimalist floating wooden wall-mounted home mandir with soft warm backlighting, hanging brass bell, three idols, lit diya on a brass plate, and an open storage drawer below.',
+              datePublished: '2026-12-29',
+              dateModified: '2026-12-29',
               author: 'Ajay Verma',
             },
           };

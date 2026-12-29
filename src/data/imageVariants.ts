@@ -410,4 +410,34 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smWidth: 520,
     smSrc: '/images/false-ceiling-blog/06-modern-pop-curved-ceiling-sm.webp',
   },
+  '/images/mandir-blog/hero-floating-mandir.webp': {
+    width: 1600,
+    height: 900,
+    smWidth: 520,
+    smSrc: '/images/mandir-blog/hero-floating-mandir-sm.webp',
+  },
+  '/images/mandir-blog/01-cnc-jaali-mandir.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/mandir-blog/01-cnc-jaali-mandir-sm.webp',
+  },
+  '/images/mandir-blog/02-living-room-tv-mandir.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/mandir-blog/02-living-room-tv-mandir-sm.webp',
+  },
+  '/images/mandir-blog/03-mandir-dimensions-safety-guide.webp': {
+    width: 1100,
+    height: 619,
+    smWidth: 520,
+    smSrc: '/images/mandir-blog/03-mandir-dimensions-safety-guide-sm.webp',
+  },
+  '/images/mandir-blog/04-mandir-diya-safety-diagram.webp': {
+    width: 825,
+    height: 1100,
+    smWidth: 520,
+    smSrc: '/images/mandir-blog/04-mandir-diya-safety-diagram-sm.webp',
+  },
 };
