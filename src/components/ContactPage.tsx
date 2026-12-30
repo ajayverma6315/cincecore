@@ -9,28 +9,20 @@ import {
 import { IMAGES, type PageRoute } from '../data/atelierData';
 import { SiteImage } from './SiteImage';
 import { PageFaqSection } from './PageFaqSection';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  DEFAULT_THANK_YOU_URL,
+  FORM_ACTION_URL,
+  FormSubmitError,
+  normalizeIndianPhone,
+  submitFormNatively,
+  submitToFormSubmit,
+} from '../lib/formSubmit';
 
 interface ContactPageProps {
   onNavigate: (page: PageRoute, sectionId?: string) => void;
-}
-
-const CONTACT_EMAIL = 'Kajay005005@gmail.com';
-const CONTACT_PHONE = '+919660389898';
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
-
-async function sendFormSubmission(data: Record<string, string>) {
-  const response = await fetch(FORM_ENDPOINT, {
-    method: 'POST',
-    headers: {
-      Accept: 'application/json',
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(data),
-  });
-  const result = await response.json().catch(() => null);
-  if (!response.ok || result?.success === false || result?.success === 'false') {
-    throw new Error('Form submission failed.');
-  }
 }
 
 export function ContactPage({ onNavigate }: ContactPageProps) {
@@ -42,6 +34,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleChange =
     (field: keyof typeof form) =>
@@ -50,6 +43,10 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
         HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement
       >,
     ) => {
+      if (status === 'error') {
+        setStatus('idle');
+        setErrorMessage('');
+      }
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
@@ -57,25 +54,53 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     e.preventDefault();
     const honeypot = new FormData(e.currentTarget).get('_honey');
     if (typeof honeypot === 'string' && honeypot.trim()) return;
-    if (!/^[6-9]\d{9}$/.test(form.phone)) {
-      e.currentTarget.querySelector<HTMLInputElement>('#contact-phone')?.reportValidity();
+
+    const firstName = form.firstName.trim();
+    const lastName = form.lastName.trim();
+    const email = form.email.trim();
+    const phone = normalizeIndianPhone(form.phone);
+    const message = form.message.trim();
+
+    if (!firstName || !lastName || !email || !message) {
+      setStatus('error');
+      setErrorMessage('Please fill in all required fields before submitting.');
       return;
     }
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      e.currentTarget.querySelector<HTMLInputElement>('#contact-phone')?.reportValidity();
+      setStatus('error');
+      setErrorMessage('Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');
+      return;
+    }
+    const formElement = e.currentTarget;
     setStatus('sending');
+    setErrorMessage('');
     try {
-      await sendFormSubmission({
-        _honey: '',
-        _subject: `New Cinecore enquiry from ${form.firstName} ${form.lastName}`,
-        name: `${form.firstName} ${form.lastName}`,
-        email: form.email,
-        phone: `+91 ${form.phone}`,
-        message: form.message,
+      await submitToFormSubmit({
+        _subject: `New Cinecore enquiry from ${firstName} ${lastName}`,
+        name: `${firstName} ${lastName}`,
+        email,
+        phone: `+91 ${phone}`,
+        message,
       });
       setStatus('sent');
       setForm({ firstName: '', lastName: '', email: '', phone: '', message: '' });
       onNavigate('thankyou');
-    } catch {
+    } catch (error) {
+      if (
+        error instanceof FormSubmitError &&
+        (error.kind === 'network' || error.kind === 'activation') &&
+        navigator.onLine !== false
+      ) {
+        submitFormNatively(formElement);
+        return;
+      }
       setStatus('error');
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : 'We couldn’t send your enquiry. Please try again or call us directly.',
+      );
     }
   };
 
@@ -103,7 +128,29 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 Planning a home in Jaipur? Tell us about your rooms and design needs, and book a free first consultation.
               </p>
 
-              <form onSubmit={handleSubmit} className="mt-7 space-y-5">
+              <form
+                action={FORM_ACTION_URL}
+                method="POST"
+                onSubmit={handleSubmit}
+                className="mt-7 space-y-5"
+              >
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value={`New Cinecore enquiry from ${form.firstName.trim()} ${form.lastName.trim()}`.trim()}
+                />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
+                <input
+                  type="hidden"
+                  name="_next"
+                  defaultValue={DEFAULT_THANK_YOU_URL}
+                />
+                <input
+                  type="hidden"
+                  name="name"
+                  value={`${form.firstName.trim()} ${form.lastName.trim()}`.trim()}
+                />
                 <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
                   <label htmlFor="contact-website">Leave this field empty</label>
                   <input id="contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
@@ -120,6 +167,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                       <input
                         id="contact-first-name"
+                        name="firstName"
                         required
                         value={form.firstName}
                         onChange={handleChange('firstName')}
@@ -140,6 +188,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                       <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                       <input
                         id="contact-last-name"
+                        name="lastName"
                         required
                         value={form.lastName}
                         onChange={handleChange('lastName')}
@@ -161,6 +210,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                     <input
                       id="contact-email"
+                      name="email"
                       type="email"
                       required
                       value={form.email}
@@ -184,21 +234,25 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                     </span>
                     <input
                       id="contact-phone"
+                      name="phone"
                       type="tel"
                       required
                       minLength={10}
-                      maxLength={10}
                       pattern="[6-9][0-9]{9}"
                       inputMode="numeric"
                       autoComplete="tel-national"
                       aria-describedby="contact-phone-help"
                       value={form.phone}
-                      onChange={(e) =>
+                      onChange={(e) => {
+                        if (status === 'error') {
+                          setStatus('idle');
+                          setErrorMessage('');
+                        }
                         setForm((prev) => ({
                           ...prev,
-                          phone: e.target.value.replace(/\D/g, '').slice(0, 10),
-                        }))
-                      }
+                          phone: normalizeIndianPhone(e.target.value),
+                        }));
+                      }}
                       placeholder="10-digit mobile number"
                       className="w-full bg-transparent px-4 py-3 text-[13.5px] text-foreground placeholder:text-muted-foreground/75 focus:outline-none"
                     />
@@ -218,6 +272,7 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   <div className="relative rounded-[20px] border border-primary/10 bg-white px-5 pb-8 pt-3.5 focus-within:border-primary/40">
                     <textarea
                       id="contact-message"
+                      name="message"
                       required
                       maxLength={300}
                       rows={4}
@@ -247,10 +302,25 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                   </p>
                 )}
                 {status === 'error' && (
-                  <p role="alert" className="text-[13px] font-medium text-red-700">
-                    We couldn’t send your enquiry. Please try again or call{' '}
-                    <a className="underline" href={`tel:${CONTACT_PHONE}`}>+91 96603 89898</a>.
-                  </p>
+                  <div
+                    role="alert"
+                    className="rounded-[14px] border border-rose-300/35 bg-rose-500/15 px-4 py-3 text-[13px] leading-[1.6] text-rose-100"
+                  >
+                    <p className="font-medium">
+                      {errorMessage || 'We couldn’t send your enquiry.'}
+                    </p>
+                    <p className="mt-1 text-rose-100/90">
+                      Call{' '}
+                      <a className="underline underline-offset-2" href={`tel:${CONTACT_PHONE}`}>
+                        {CONTACT_PHONE_DISPLAY}
+                      </a>{' '}
+                      or email{' '}
+                      <a className="underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
+                        {CONTACT_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
                 <p className="text-[12px] leading-[1.6] text-muted-foreground">
                   We’ll use your details to reply to your enquiry.{' '}

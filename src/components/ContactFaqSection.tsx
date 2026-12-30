@@ -3,6 +3,16 @@ import { Plus } from 'lucide-react';
 import { HOME_FAQS, IMAGES, INTEREST_OPTIONS } from '../data/atelierData';
 import { Reveal } from './Reveal';
 import { SiteImage } from './SiteImage';
+import {
+  CONTACT_EMAIL,
+  CONTACT_PHONE,
+  CONTACT_PHONE_DISPLAY,
+  DEFAULT_THANK_YOU_URL,
+  FORM_ACTION_URL,
+  FormSubmitError,
+  submitFormNatively,
+  submitToFormSubmit,
+} from '../lib/formSubmit';
 
 const inputClass =
   'w-full rounded-full border border-primary/10 bg-[#F3F9FB] px-4 py-3 text-[13.5px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:outline-none';
@@ -15,10 +25,15 @@ export function ContactFaqSection() {
     message: '',
   });
   const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
 
   const handleField =
     (field: keyof typeof form) =>
     (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+      if (status === 'error') {
+        setStatus('idle');
+        setErrorMessage('');
+      }
       setForm((prev) => ({ ...prev, [field]: e.target.value }));
     };
 
@@ -28,31 +43,44 @@ export function ContactFaqSection() {
     const honeypot = new FormData(formElement).get('_honey');
     if (typeof honeypot === 'string' && honeypot.trim()) return;
 
+    const name = form.name.trim();
+    const email = form.email.trim();
+    const interest = form.interest.trim();
+    const message = form.message.trim();
+
+    if (!name || !email || !interest) {
+      setStatus('error');
+      setErrorMessage('Please enter your name, email and service interest.');
+      return;
+    }
+
     setStatus('sending');
+    setErrorMessage('');
     try {
-      const response = await fetch('https://formsubmit.co/ajax/Kajay005005@gmail.com', {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          _honey: '',
-          _subject: `Home enquiry — ${form.interest}`,
-          name: form.name,
-          email: form.email,
-          interest: form.interest,
-          message: form.message,
-        }),
+      await submitToFormSubmit({
+        _subject: `Home enquiry — ${interest}`,
+        name,
+        email,
+        interest,
+        message,
       });
-      const result = await response.json().catch(() => null);
-      if (!response.ok || result?.success === false || result?.success === 'false') {
-        throw new Error('Form submission failed.');
-      }
       setStatus('sent');
       setForm({ name: '', email: '', interest: '', message: '' });
-    } catch {
+    } catch (error) {
+      if (
+        error instanceof FormSubmitError &&
+        (error.kind === 'network' || error.kind === 'activation') &&
+        navigator.onLine !== false
+      ) {
+        submitFormNatively(formElement);
+        return;
+      }
       setStatus('error');
+      setErrorMessage(
+        error instanceof Error && error.message
+          ? error.message
+          : 'We could not send your enquiry. Please try again.',
+      );
     }
   };
 
@@ -81,15 +109,30 @@ export function ContactFaqSection() {
               </p>
 
               <form
+                action={FORM_ACTION_URL}
+                method="POST"
                 onSubmit={handleSubmit}
                 className="mt-8 rounded-[18px] bg-white p-4 md:p-5"
               >
+                <input
+                  type="hidden"
+                  name="_subject"
+                  value={form.interest ? `Home enquiry — ${form.interest}` : 'New Cinecore home enquiry'}
+                />
+                <input type="hidden" name="_captcha" value="false" />
+                <input type="hidden" name="_template" value="table" />
+                <input
+                  type="hidden"
+                  name="_next"
+                  defaultValue={DEFAULT_THANK_YOU_URL}
+                />
                 <div aria-hidden="true" className="hidden">
                   <label htmlFor="home-contact-website">Leave this field empty</label>
                   <input id="home-contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
                 </div>
                 <div className="grid gap-3 md:grid-cols-3">
                   <input
+                    name="name"
                     required
                     value={form.name}
                     onChange={handleField('name')}
@@ -98,6 +141,7 @@ export function ContactFaqSection() {
                     className={inputClass}
                   />
                   <input
+                    name="email"
                     required
                     type="email"
                     value={form.email}
@@ -107,15 +151,16 @@ export function ContactFaqSection() {
                     className={inputClass}
                   />
                   <select
+                    name="interest"
                     required
                     value={form.interest}
                     onChange={handleField('interest')}
                     aria-label="I’m interested in"
                     className={inputClass}
                   >
-                    <option value="">I’m interested in…</option>
+                    <option value="" className="bg-[#172f52] text-foreground">I’m interested in…</option>
                     {INTEREST_OPTIONS.map((opt) => (
-                      <option key={opt} value={opt}>
+                      <option key={opt} value={opt} className="bg-[#172f52] text-foreground">
                         {opt}
                       </option>
                     ))}
@@ -124,6 +169,7 @@ export function ContactFaqSection() {
 
                 <div className="mt-3 flex flex-col gap-3 md:flex-row">
                   <textarea
+                    name="message"
                     value={form.message}
                     onChange={handleField('message')}
                     placeholder="Tell us about your space"
@@ -146,9 +192,25 @@ export function ContactFaqSection() {
                   </p>
                 )}
                 {status === 'error' && (
-                  <p role="alert" className="mt-3 text-[13px] text-primary-foreground">
-                    We could not send your enquiry. Please try again.
-                  </p>
+                  <div
+                    role="alert"
+                    className="mt-3 rounded-[14px] border border-rose-300/35 bg-rose-500/15 px-4 py-3 text-[13px] leading-[1.6] text-rose-100"
+                  >
+                    <p className="font-medium">
+                      {errorMessage || 'We could not send your enquiry.'}
+                    </p>
+                    <p className="mt-1 text-rose-100/90">
+                      Call{' '}
+                      <a className="underline underline-offset-2" href={`tel:${CONTACT_PHONE}`}>
+                        {CONTACT_PHONE_DISPLAY}
+                      </a>{' '}
+                      or email{' '}
+                      <a className="underline underline-offset-2" href={`mailto:${CONTACT_EMAIL}`}>
+                        {CONTACT_EMAIL}
+                      </a>
+                      .
+                    </p>
+                  </div>
                 )}
               </form>
             </div>
