@@ -517,7 +517,7 @@ export default function App() {
             <AboutBannerSection />
             <BeforeAfterSection />
             <TestimonialsSection />
-            <ContactFaqSection />
+            <ContactFaqSection onNavigate={handleNavigate} />
           </main>
           <Footer onNavigate={handleNavigate} />
         </>

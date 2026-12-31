@@ -106,7 +106,7 @@ function renderInlineText(
           key={`${href}-${match.index}`}
           href={href}
           target={isExternal ? '_blank' : undefined}
-          rel={isExternal ? 'noopener noreferrer' : undefined}
+          rel={isExternal ? 'noopener noreferrer nofollow' : undefined}
           className="font-medium text-primary underline underline-offset-4 transition-colors hover:text-foreground"
         >
           {label}
@@ -612,6 +612,56 @@ export function BlogPage({
                       get in touch
                     </a>{' '}
                     to plan a home layout that fits your space and daily life.
+                  </p>
+                  <div className="mt-6 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('contact')}
+                      className="inline-flex h-[48px] items-center justify-center gap-2 rounded-full bg-primary px-7 text-[13px] font-medium text-primary-foreground transition-colors hover:bg-deep"
+                    >
+                      <span>Book a consultation</span>
+                      <ArrowRight className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onNavigate('services')}
+                      className="inline-flex h-[48px] items-center justify-center rounded-full border border-white/20 px-7 text-[13px] font-medium text-foreground transition-colors hover:bg-white/10"
+                    >
+                      <span>Explore Services</span>
+                    </button>
+                  </div>
+                </>
+              ) : activePost.category === 'Home Planning' ? (
+                <>
+                  <h2 className="font-display text-[22px] font-semibold text-foreground md:text-[26px]">
+                    Planning Your 2027 Home Interiors? Talk to Cinecore Interiors
+                  </h2>
+                  <p className="mt-3 text-[15px] leading-[1.8] text-muted-foreground">
+                    Smart layouts, warm lighting, full-height storage and clear
+                    electrical drawings cost far less to plan early than to redo
+                    later. Explore our{' '}
+                    <a
+                      href="/services/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('services');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      interior design services
+                    </a>{' '}
+                    or book a{' '}
+                    <a
+                      href="/contact/"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('contact');
+                      }}
+                      className="font-medium text-primary underline underline-offset-4 hover:text-foreground"
+                    >
+                      free first home design consultation
+                    </a>{' '}
+                    if you are planning a home in Jaipur.
                   </p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <button

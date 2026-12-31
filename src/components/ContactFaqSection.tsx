@@ -1,6 +1,6 @@
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 import { Plus } from 'lucide-react';
-import { HOME_FAQS, IMAGES, INTEREST_OPTIONS } from '../data/atelierData';
+import { HOME_FAQS, IMAGES, INTEREST_OPTIONS, type PageRoute } from '../data/atelierData';
 import { Reveal } from './Reveal';
 import { SiteImage } from './SiteImage';
 import {
@@ -10,14 +10,20 @@ import {
   DEFAULT_THANK_YOU_URL,
   FORM_ACTION_URL,
   FormSubmitError,
+  isInIframe,
+  isValidEmail,
   submitFormNatively,
   submitToFormSubmit,
 } from '../lib/formSubmit';
 
+interface ContactFaqSectionProps {
+  onNavigate?: (page: PageRoute, sectionId?: string) => void;
+}
+
 const inputClass =
   'w-full rounded-full border border-primary/10 bg-[#F3F9FB] px-4 py-3 text-[13.5px] text-foreground placeholder:text-muted-foreground/70 focus:border-primary/40 focus:outline-none';
 
-export function ContactFaqSection() {
+export function ContactFaqSection({ onNavigate }: ContactFaqSectionProps) {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -48,9 +54,19 @@ export function ContactFaqSection() {
     const interest = form.interest.trim();
     const message = form.message.trim();
 
-    if (!name || !email || !interest) {
+    if (!name) {
       setStatus('error');
-      setErrorMessage('Please enter your name, email and service interest.');
+      setErrorMessage('Please enter your name.');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setStatus('error');
+      setErrorMessage('Please enter a valid email address.');
+      return;
+    }
+    if (!interest) {
+      setStatus('error');
+      setErrorMessage('Please select what you are interested in.');
       return;
     }
 
@@ -66,11 +82,15 @@ export function ContactFaqSection() {
       });
       setStatus('sent');
       setForm({ name: '', email: '', interest: '', message: '' });
+      onNavigate?.('thankyou');
     } catch (error) {
       if (
         error instanceof FormSubmitError &&
-        (error.kind === 'network' || error.kind === 'activation') &&
-        navigator.onLine !== false
+        (error.kind === 'network' ||
+          error.kind === 'activation' ||
+          error.kind === 'server') &&
+        navigator.onLine !== false &&
+        !isInIframe()
       ) {
         submitFormNatively(formElement);
         return;
@@ -111,24 +131,33 @@ export function ContactFaqSection() {
               <form
                 action={FORM_ACTION_URL}
                 method="POST"
+                noValidate
                 onSubmit={handleSubmit}
                 className="mt-8 rounded-[18px] bg-white p-4 md:p-5"
               >
                 <input
                   type="hidden"
                   name="_subject"
+                  readOnly
                   value={form.interest ? `Home enquiry — ${form.interest}` : 'New Cinecore home enquiry'}
                 />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" readOnly value="false" />
+                <input type="hidden" name="_template" readOnly value="table" />
                 <input
                   type="hidden"
                   name="_next"
                   defaultValue={DEFAULT_THANK_YOU_URL}
                 />
                 <div aria-hidden="true" className="hidden">
-                  <label htmlFor="home-contact-website">Leave this field empty</label>
-                  <input id="home-contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+                  <input
+                    id="home-contact-hp"
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                  />
                 </div>
                 <div className="grid gap-3 md:grid-cols-3">
                   <input

@@ -38,7 +38,7 @@ const SECTIONS = [
         <a
           href="https://adssettings.google.com/"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener noreferrer nofollow"
           className="text-primary underline underline-offset-4 hover:text-foreground"
         >
           https://adssettings.google.com/

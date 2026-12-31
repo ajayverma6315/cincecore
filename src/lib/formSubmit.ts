@@ -19,9 +19,21 @@ export class FormSubmitError extends Error {
   }
 }
 
+export function isInIframe(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.self !== window.top;
+  } catch {
+    return true;
+  }
+}
+
 export function getThankYouUrl(): string {
   if (typeof window === 'undefined') return DEFAULT_THANK_YOU_URL;
   return `${window.location.origin}/thank-you/`;
+}
+
+export function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 }
 
 /**
@@ -38,20 +50,27 @@ export function normalizeIndianPhone(raw: string): string {
 }
 
 /**
- * Submits form fields using FormSubmit's official JSON AJAX endpoint (with lowercase email).
+ * Submits form fields using FormSubmit's AJAX endpoint with FormData (lowercase email).
+ * Uses a CORS simple request (no Content-Type header) so browsers do not fail on OPTIONS preflight.
  */
 export async function submitToFormSubmit(
   fields: Record<string, string>,
 ): Promise<void> {
-  const payload: Record<string, string> = {
-    _honey: '',
-    _captcha: 'false',
-    _template: 'table',
-  };
+  const formData = new FormData();
+  formData.append('_honey', '');
+  formData.append('_captcha', 'false');
+  formData.append('_template', 'table');
 
   for (const [key, value] of Object.entries(fields)) {
-    if (key === '_honey' || key === '_captcha' || key === '_template') continue;
-    payload[key] = value.trim();
+    if (
+      key === '_honey' ||
+      key === '_captcha' ||
+      key === '_template' ||
+      key === '_next'
+    ) {
+      continue;
+    }
+    formData.append(key, value.trim());
   }
 
   const controller = new AbortController();
@@ -61,36 +80,47 @@ export async function submitToFormSubmit(
     const response = await fetch(FORM_AJAX_ENDPOINT, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: formData,
       signal: controller.signal,
     });
 
-    const result = (await response.json().catch(() => null)) as {
-      success?: boolean | string;
-      message?: string;
-    } | null;
+    const rawText = await response.text().catch(() => '');
+    let result: { success?: boolean | string; message?: string } | null = null;
+    if (rawText) {
+      try {
+        result = JSON.parse(rawText) as { success?: boolean | string; message?: string };
+      } catch {
+        result = null;
+      }
+    }
 
     if (!response.ok || result?.success === false || result?.success === 'false') {
       const serverMessage =
         typeof result?.message === 'string' ? result.message.trim() : '';
       if (/activation/i.test(serverMessage)) {
         throw new FormSubmitError(
-          'FormSubmit activation is pending for kajay005005@gmail.com. Check inbox/spam and click Activate Form.',
+          'FormSubmit activation is pending for kajay005005@gmail.com. Open that Gmail inbox (or Spam) and click "Activate Form" once.',
           'activation',
         );
       }
       if (/web server|file:\/\//i.test(serverMessage)) {
         throw new FormSubmitError(
-          'This form must be submitted from the live website URL (https://cinecoreinteriordesign.in/).',
+          'FormSubmit only accepts submissions from a live web server URL (https://cinecoreinteriordesign.in/).',
           'server',
         );
       }
       throw new FormSubmitError(
         serverMessage ||
-          'We couldn’t send your enquiry right now. Please try again.',
+          `Form service responded with status ${response.status}. Please try again.`,
+        'server',
+      );
+    }
+
+    if (result === null && !/thank you|submitted|success/i.test(rawText)) {
+      throw new FormSubmitError(
+        'FormSubmit returned an unexpected response. Please try again or call us directly.',
         'server',
       );
     }
@@ -98,13 +128,15 @@ export async function submitToFormSubmit(
     if (error instanceof FormSubmitError) throw error;
     if (error instanceof DOMException && error.name === 'AbortError') {
       throw new FormSubmitError(
-        'The request timed out. Please check your connection and try again.',
+        'The request timed out. Please check your internet connection and try again.',
         'timeout',
       );
     }
     if (error instanceof TypeError) {
       throw new FormSubmitError(
-        'Network error while sending the form. Retrying directly…',
+        isInIframe()
+          ? 'This preview frame or your browser blocker prevented reaching FormSubmit. Please test on the live website (https://cinecoreinteriordesign.in/contact/).'
+          : 'Could not reach FormSubmit (blocked by network, browser shield, or ad-blocker).',
         'network',
       );
     }
@@ -118,7 +150,7 @@ export async function submitToFormSubmit(
 }
 
 /**
- * Fallback: triggers a direct browser POST to FormSubmit without CORS/AJAX restrictions.
+ * Fallback: triggers a direct browser POST to FormSubmit (live top-level window only).
  */
 export function submitFormNatively(formElement: HTMLFormElement): void {
   const nextInput = formElement.querySelector<HTMLInputElement>('input[name="_next"]');

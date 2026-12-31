@@ -434,4 +434,10 @@ export const IMAGE_VARIANTS: Record<string, ImageVariantInfo> = {
     smWidth: 520,
     smSrc: '/images/mandir-blog/03-mandir-dimensions-safety-guide-sm.webp',
   },
+  '/images/mistakes-blog/indian-living-room-2027-warm-minimal-layout.webp': {
+    width: 1344,
+    height: 756,
+    smWidth: 520,
+    smSrc: '/images/mistakes-blog/indian-living-room-2027-warm-minimal-layout-sm.webp',
+  },
 };

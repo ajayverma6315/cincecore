@@ -16,6 +16,8 @@ import {
   DEFAULT_THANK_YOU_URL,
   FORM_ACTION_URL,
   FormSubmitError,
+  isInIframe,
+  isValidEmail,
   normalizeIndianPhone,
   submitFormNatively,
   submitToFormSubmit,
@@ -61,17 +63,27 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     const phone = normalizeIndianPhone(form.phone);
     const message = form.message.trim();
 
-    if (!firstName || !lastName || !email || !message) {
+    if (!firstName || !lastName) {
       setStatus('error');
-      setErrorMessage('Please fill in all required fields before submitting.');
+      setErrorMessage('Please enter both your first name and last name.');
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setStatus('error');
+      setErrorMessage('Please enter a valid email address (for example, name@example.com).');
       return;
     }
     if (!/^[6-9]\d{9}$/.test(phone)) {
-      e.currentTarget.querySelector<HTMLInputElement>('#contact-phone')?.reportValidity();
       setStatus('error');
       setErrorMessage('Please enter a valid 10-digit Indian mobile number starting with 6, 7, 8 or 9.');
       return;
     }
+    if (!message) {
+      setStatus('error');
+      setErrorMessage('Please tell us briefly about your home or rooms.');
+      return;
+    }
+
     const formElement = e.currentTarget;
     setStatus('sending');
     setErrorMessage('');
@@ -89,8 +101,11 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
     } catch (error) {
       if (
         error instanceof FormSubmitError &&
-        (error.kind === 'network' || error.kind === 'activation') &&
-        navigator.onLine !== false
+        (error.kind === 'network' ||
+          error.kind === 'activation' ||
+          error.kind === 'server') &&
+        navigator.onLine !== false &&
+        !isInIframe()
       ) {
         submitFormNatively(formElement);
         return;
@@ -131,16 +146,18 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
               <form
                 action={FORM_ACTION_URL}
                 method="POST"
+                noValidate
                 onSubmit={handleSubmit}
                 className="mt-7 space-y-5"
               >
                 <input
                   type="hidden"
                   name="_subject"
+                  readOnly
                   value={`New Cinecore enquiry from ${form.firstName.trim()} ${form.lastName.trim()}`.trim()}
                 />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
+                <input type="hidden" name="_captcha" readOnly value="false" />
+                <input type="hidden" name="_template" readOnly value="table" />
                 <input
                   type="hidden"
                   name="_next"
@@ -149,11 +166,19 @@ export function ContactPage({ onNavigate }: ContactPageProps) {
                 <input
                   type="hidden"
                   name="name"
+                  readOnly
                   value={`${form.firstName.trim()} ${form.lastName.trim()}`.trim()}
                 />
-                <div aria-hidden="true" className="absolute left-[-10000px] top-auto h-px w-px overflow-hidden">
-                  <label htmlFor="contact-website">Leave this field empty</label>
-                  <input id="contact-website" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+                <div aria-hidden="true" className="hidden">
+                  <input
+                    id="contact-hp"
+                    type="text"
+                    name="_honey"
+                    tabIndex={-1}
+                    autoComplete="new-password"
+                    data-lpignore="true"
+                    data-1p-ignore="true"
+                  />
                 </div>
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div>
